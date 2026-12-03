@@ -1,0 +1,2 @@
+# Testdaten exakt so speichern wie geliefert (u. a. Windows-Zeilenenden und BOM)
+src/test/resources/**/*.csv -text

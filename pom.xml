@@ -75,6 +75,12 @@
                 </configuration>
             </plugin>
             <plugin>
+                <!-- runs the JUnit 5 tests; the Maven default (2.12) does not find them -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+            <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <configuration>
                     <archive>

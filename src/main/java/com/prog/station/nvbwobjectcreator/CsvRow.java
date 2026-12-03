@@ -37,7 +37,7 @@ public class CsvRow {
     Map<String, Integer> index = new HashMap<>();
     String[] names = split(headerLine);
     for (int i = 0; i < names.length; i++) {
-      String name = names[i].replace("﻿", "").trim();
+      String name = names[i].replace("\uFEFF", "").trim();
       index.putIfAbsent(name, i);
     }
     return index;

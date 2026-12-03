@@ -4,12 +4,10 @@ import com.prog.station.InfoObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.MalformedURLException;
 import java.net.URL;
-import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -562,39 +560,31 @@ public class StationManager {
   }
 
   private ArrayList<CsvRow> readCsv(String url) {
-    ArrayList<CsvRow> listToReturn = new ArrayList<>();
-    Map<String, Integer> header = null;
-    URLConnection nvbwConnect = null;
-    try {
-      URL nvbw = new URL(url);
-      nvbwConnect = nvbw.openConnection();
-    } catch (MalformedURLException e) {
-      e.printStackTrace();
-      System.out.println("URL malformed");
+    try (InputStream inputStream = new URL(url).openStream()) {
+      return parseCsv(inputStream);
     } catch (IOException e) {
+      System.out.println("Datensatz konnte nicht geladen werden: " + url);
       e.printStackTrace();
-      System.out.println("loading problems");
+      return new ArrayList<>();
     }
-    try {
-      assert nvbwConnect != null;
-      try (BufferedReader br =
-          new BufferedReader(
-              new InputStreamReader(nvbwConnect.getInputStream(), StandardCharsets.UTF_8))) {
-        String line;
-        while ((line = br.readLine()) != null) {
-          if (header == null) {
-            header = CsvRow.parseHeader(line);
-          } else if (!line.isBlank()) {
-            listToReturn.add(CsvRow.parse(header, line));
-          }
+  }
+
+  /** Parses an NVBW CSV file: the first line is the header, blank lines are skipped. */
+  static ArrayList<CsvRow> parseCsv(InputStream inputStream) throws IOException {
+    ArrayList<CsvRow> rows = new ArrayList<>();
+    Map<String, Integer> header = null;
+    try (BufferedReader br =
+        new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+      String line;
+      while ((line = br.readLine()) != null) {
+        if (header == null) {
+          header = CsvRow.parseHeader(line);
+        } else if (!line.isBlank()) {
+          rows.add(CsvRow.parse(header, line));
         }
       }
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
-    } catch (IOException e) {
-      e.printStackTrace();
     }
-    return listToReturn;
+    return rows;
   }
 
   private InfoObject createInfoObject(String id, String text) {
