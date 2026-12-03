@@ -10,3 +10,11 @@
 *.logs
 
 
+
+# IntelliJ: aus pom.xml generierte bzw. rechnerspezifische Dateien
+*.iml
+.idea/libraries/
+.idea/modules.xml
+.idea/compiler.xml
+.idea/misc.xml
+.idea/workspace.xml
