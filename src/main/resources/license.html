@@ -5,28 +5,33 @@
     <title>Lizenzen</title>
 </head>
 <body>
-In dieser Software werden folgende Datensätze von <a href="https://www.nvbw.de/open-data">NVBW Open Data </a> und
-<a href="https://www.mobidata-bw.de">MobiData BW</a> eingesetzt:<br><br>
-<a href="https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen">Datensatz Barrierefreiheit an BW-Bahnhöfen </a><br>
+In dieser Software werden folgende Datensätze der <b>NVBW – Nahverkehrsgesellschaft Baden-Württemberg mbH</b>
+(<a href="https://www.nvbw.de/open-data">NVBW Open Data</a>, <a href="https://www.mobidata-bw.de">MobiData BW</a>) eingesetzt:<br><br>
+<a href="https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen">Datensatz Barrierefreiheit an BW-Bahnhöfen</a> (einschließlich Bildmaterial)<br>
 <a href="https://www.nvbw.de/open-data/haltestellen">Datensatz Haltestellen</a><br><br>
-Diese Daten sind vom Datengeber mit einer <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a> lizenziert:<br>
+Diese Daten sind vom Datengeber mit der <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a> (dl-de/by-2-0) lizenziert:<br>
 <a href="https://www.mobidata-bw.de/pages/lizenz">Lizenz Datensatz Barrierefreiheit an BW-Bahnhöfen</a><br>
 <a href="https://www.nvbw.de/open-data/lizenz">Lizenz Datensatz Haltestellen</a><br><br>
-Der Datensatz Barrierefreiheit an BW-Bahnhöfen wird beim Start der Software komplett vom Server heruntergeladen -
-Bilder werden dynamisch nachgeladen.<br><br>
-Der Datensatz Haltestellen ist in einer abgespeckten Version (nicht benötigte Daten entfernt) im Quelltext der Software hinterlegt, um den Bahnhöfen den Ortsnamen und den Landkreis zuordnen zu können.<br><br>
+Der Datensatz Barrierefreiheit an BW-Bahnhöfen wird zur Laufzeit vom Server geladen, Bilder werden bei Bedarf nachgeladen.
+Die Software wählt Felder aus, filtert sie nach Bahnhof und bereitet sie für die Anzeige auf.<br><br>
+Der Datensatz Haltestellen ist <b>verändert</b>: Er ist als Auszug (nicht benötigte Daten entfernt) im Programm enthalten,
+um den Bahnhöfen den Ortsnamen und den Landkreis zuzuordnen.<br><br>
 
-Diese Software setzt folgende Produkte ein:<br><br>
-<a href="https://jdk.java.net/17/">Open JDK17</a><br>
-<a href="https://openjdk.java.net/legal/gplv2+ce.html">Lizenz GPL Open JDK17</a><br>
-<a href="https://openjfx.io/">JavaFX</a><br>
-<a href="https://github.com/openjdk/jfx/blob/master/LICENSE">Lizenz GPL JavaFX</a><br>
-<a href="https://www.openstreetmap.org/copyright">OpenStreetMaps</a><br>
-<a href="https://leafletjs.com/">Leaflet</a> (Kartenanzeige, im Programm enthalten)<br>
-<a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE">Lizenz BSD-2-Clause - Leaflet</a><br>
-<a href="https://github.com/dlsc-software-consulting-gmbh/FormsFX/blob/master-11/LICENSE">Lizenz Apache-2.0-License - FormsFX</a>
-<br><br>
+Kartendaten: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>,
+<a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a>.
+Kartenkacheln: <a href="https://operations.osmfoundation.org/policies/tiles/">OpenStreetMap Foundation</a>.<br><br>
 
+Diese Software enthält folgende Bibliotheken:<br><br>
+<a href="https://openjfx.io/">OpenJFX / JavaFX 17.0.2</a> –
+<a href="https://github.com/openjdk/jfx17u/blob/17.0.2%2B3/LICENSE">GPL-2.0 mit Classpath Exception</a>;
+enthält u. a. WebKit, GStreamer und GLib (LGPL-2.1), ICU, libxml2, libxslt, libffi, Mesa und IJG JPEG
+(<a href="https://github.com/openjdk/jfx17u/tree/17.0.2%2B3">Quellcode</a>)<br>
+<a href="https://leafletjs.com/">Leaflet 1.9.4</a> (Kartenanzeige) –
+<a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE">BSD-2-Clause</a><br><br>
+Die vollständigen Lizenztexte liegen im Programmarchiv (JAR) unter <code>META-INF/THIRD-PARTY-NOTICES.md</code>
+und <code>META-INF/licenses/</code> sowie im <a href="https://github.com/hkirn/SimpleOpenDataViewerFx/blob/main/THIRD-PARTY-NOTICES.md">Repository</a>.<br>
+Zum Ausführen wird ein separat installiertes <a href="https://jdk.java.net/17/">Java 17</a>
+(<a href="https://openjdk.org/legal/gplv2+ce.html">GPL-2.0 mit Classpath Exception</a>) benötigt.<br><br>
 
 <a href="https://github.com/hkirn/SimpleOpenDataViewerFx/blob/main/LICENSE">Lizenz MIT SimpleOpenDataViewer</a><br><br>
 Verantwortlich für dieses Produkt:<br><br>

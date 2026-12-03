@@ -18,15 +18,17 @@ Die Daten werden bei jedem Start der Software neu synchronisiert und die Bilder 
 auf eine dauerhafte Onlineverbindung angewiesen. Die Daten werden direkt von "MobiDataBW" heruntergeladen, es werden keine zusätzlichen
 Server oder Clouddienste eingesetzt.
 
-Für Windows wird ein ZIP-File mit allen erforderlichen Librarys zur Verfügung gestellt, auf anderen Betriebssystemen sollte die
-bereitgestellte jar-Datei ebenfalls einsetzbar sein. Das ist aber im Moment noch nicht getestet. Es wird Java in der Version 17 benötigt.
+Es wird Java in der Version 17 benötigt.
 
-Link zu Windows-Paket: https://github.com/hkirn/SimpleOpenDataViewerFx/releases/
+Die aktuelle JAR-Datei können Sie von der Build-Pipeline herunterladen (Artefakt "Package" des neuesten Laufs):
+https://github.com/hkirn/SimpleOpenDataViewerFx/actions/workflows/maven.yml
+Sie wird unter Linux gebaut und enthält die JavaFX-Bibliotheken für **Linux**. Für Windows oder macOS bauen Sie die JAR-Datei
+selbst auf dem jeweiligen System (siehe [Build aus dem Quellcode](#build-aus-dem-quellcode)).
 
-Aktuelle JAR können Sie direkt von der Build-Pipeline herunterladen: https://github.com/hkirn/SimpleOpenDataViewerFx/actions/workflows/maven.yml
+Ältere Windows-Pakete (Stand 2022, noch für das damalige Datenformat): https://github.com/hkirn/SimpleOpenDataViewerFx/releases/
 
-Nach dem Start den benötigten Bahnhof auswählen, in der Suchfunktion können Sie nach Ortsnamen filtern. Bitte hierbei beachten, dass
-die Suchfunktion wirklich nur Ortsnamen berücksichtigt, statt z.B. "Österfeld" müssen Sie "Stuttgart" suchen.
+Nach dem Start den benötigten Bahnhof auswählen. In der Suchfunktion können Sie nach Ortsnamen und Bahnhofsnamen filtern,
+z. B. "Stuttgart" oder "Schwabstraße".
 Nach der Auswahl des ersten Orts führt "OpenDataViewerFx" eine komplette Synchronisation der Daten durch, es werden ca. 2MB heruntergeladen
 und in eine nutzbare Datenstruktur umgewandelt. Dieser Vorgang kann je nach Bandbreite und Rechenleistung ca. 5-20 Sekunden dauern.
 
@@ -47,12 +49,100 @@ Da diese Software komplett in Java entwickelt ist, wäre ein Großteil des Codes
 
 Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen.
 
-Bitte beachten Sie zusätzlich die Lizenzinformationen über die verwendeten Daten: 
-https://htmlpreview.github.io/?https://github.com/hkirn/SimpleOpenDataViewerFx/blob/main/src/main/resources/license.html
-
 Screenshots:
 ![ScreenShot Startscreen](Screenshots/startscreen.png)
 ![ScreenShot Bahnhof gewählt](Screenshots/bahnhofSelected.png)
 ![ScreenShot Bahnsteig gewählt](Screenshots/haltesteigSelected.png)
 ![ScreenShot Aufzug gewählt](Screenshots/aufzugSelected.png)
 ![ScreenShot B+R gewählt](Screenshots/BuRSelected.png)
+
+## Build aus dem Quellcode
+
+### Voraussetzungen
+
+- JDK 17 (z. B. [OpenJDK 17](https://jdk.java.net/17/) oder Eclipse Temurin 17)
+- [Maven](https://maven.apache.org/) 3.9 oder neuer; die in IntelliJ IDEA eingebaute Maven-Version reicht ebenfalls
+- Internetzugang beim ersten Build (Maven lädt JavaFX und die übrigen Abhängigkeiten von Maven Central)
+
+### Bauen, testen, starten
+
+```bash
+mvn clean package
+```
+
+Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
+
+| Datei | Inhalt |
+|---|---|
+| `SimpleOpenDataViewerFx-1.0-SNAPSHOT-jar-with-dependencies.jar` | lauffähiges Programm inkl. JavaFX (ca. 44 MB) |
+| `SimpleOpenDataViewerFx-1.0-SNAPSHOT.jar` | nur der eigene Code, ohne Abhängigkeiten |
+
+Starten:
+
+```bash
+java -jar target/SimpleOpenDataViewerFx-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+
+Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
+Startart normal und kann ignoriert werden.
+
+Alternativ direkt aus dem Quellcode, ohne JAR:
+
+```bash
+mvn javafx:run
+```
+
+Nur die Tests:
+
+```bash
+mvn test
+```
+
+**Plattform:** Maven lädt die JavaFX-Bibliotheken für das Betriebssystem, auf dem gebaut wird. Eine unter Linux
+gebaute JAR-Datei läuft deshalb nur unter Linux, eine unter Windows gebaute nur unter Windows usw.
+
+### Entwicklung mit IntelliJ IDEA
+
+- Projekt über die `pom.xml` öffnen. Die IntelliJ-Projektdateien (`*.iml`, `.idea/libraries` usw.) werden aus der
+  `pom.xml` erzeugt und sind deshalb nicht im Repository.
+- Wenn der Build mit `module not found: javafx.graphics` o. ä. fehlschlägt, ist der Maven-Import unvollständig:
+  im Maven-Fenster **Reload All Maven Projects** ausführen.
+- Startklasse: `com.example.simpleopendataviewerfx.HaltestelleApplication` (oder `com.Main_1`, die auch für die
+  JAR-Datei verwendet wird).
+- Die Tests lassen sich direkt in IntelliJ starten. Weil das Projekt ein Java-Modul ist (`module-info.java`),
+  legt IntelliJ JUnit auf den Modulpfad; dafür sind die Testklassen `public` und rufen
+  `JUnitModuleAccess.ensureReadable()` auf.
+
+### Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `src/main/java/com/prog/station/nvbwobjectcreator` | Einlesen der NVBW-CSV-Dateien (`CsvRow`, `StationManager`) und je eine Klasse pro Objektart |
+| `src/main/java/com/example/simpleopendataviewerfx` | JavaFX-Oberfläche |
+| `src/main/resources/map` | Kartenseite (`map.html`) mit Leaflet |
+| `src/test` | Tests mit Auszügen der echten NVBW-Daten |
+
+Die CSV-Spalten werden über ihren Namen in der Kopfzeile gelesen. Ändert die NVBW das Format (neue oder umsortierte
+Spalten), bricht das Einlesen nicht ab; die Tests in `DatasetParsingTest` zeigen, welche Felder betroffen sind.
+
+### Continuous Integration
+
+Bei jedem Push auf `main` baut [GitHub Actions](.github/workflows/maven.yml) das Projekt mit `mvn -B clean package`,
+führt die Tests aus und stellt die JAR-Datei als Artefakt bereit.
+
+## Lizenzen
+
+SimpleOpenDataViewerFx steht unter der [MIT-Lizenz](LICENSE).
+
+Die verwendeten Daten und mitgelieferten Bibliotheken haben eigene Lizenzen. Eine vollständige Übersicht mit allen
+Lizenztexten steht in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); dieselben Dateien liegen in der JAR-Datei unter
+`META-INF/`. Kurzfassung:
+
+| Was | Lizenz |
+|---|---|
+| Datensätze "Barrierefreiheit an BW-Bahnhöfen" und "Haltestellen" der NVBW (inkl. Bildmaterial) | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) |
+| Kartendaten © OpenStreetMap-Mitwirkende | [ODbL](https://opendatacommons.org/licenses/odbl/) |
+| OpenJFX / JavaFX 17.0.2 (im JAR enthalten) | GPL-2.0 mit Classpath Exception; enthaltene Komponenten u. a. LGPL-2.1 |
+| Leaflet 1.9.4 (im JAR enthalten) | BSD-2-Clause |
+
+In der App zeigt der Button "Lizenzen" dieselben Informationen an.
