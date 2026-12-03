@@ -93,6 +93,9 @@ public class HaltestelleController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         webView = new WebView();
+        // OpenStreetMap's tile usage policy asks applications to identify themselves.
+        webView.getEngine().setUserAgent(webView.getEngine().getUserAgent()
+                + " SimpleOpenDataViewerFx (+https://github.com/hkirn/SimpleOpenDataViewerFx)");
         URL url = HaltestelleController.class.getResource("/startscreen.html");
         webView.getEngine().load(String.valueOf(url));
         pane_pictureView.getChildren().add(webView);

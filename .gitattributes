@@ -1,2 +1,4 @@
 # Testdaten exakt so speichern wie geliefert (u. a. Windows-Zeilenenden und BOM)
 src/test/resources/**/*.csv -text
+# Fremdbibliothek unverändert speichern (Original nutzt teils Windows-Zeilenenden)
+src/main/resources/map/leaflet/** -text

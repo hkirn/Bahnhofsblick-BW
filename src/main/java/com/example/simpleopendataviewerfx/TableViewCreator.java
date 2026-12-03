@@ -158,7 +158,7 @@ public class TableViewCreator {
     }
 
     private void onActionShow(LinkObject item, HaltestelleController controller) {
-        controller.webView.getEngine().load(ObjectLoader.fixLink(item.getLink()));
+        controller.webView.getEngine().load(ObjectLoader.toWebViewUrl(item.getLink()));
     }
 
     protected void createLinkListView(

@@ -70,24 +70,15 @@ public class ObjectTemplate {
     } else return getPosLink(getPos());
   }
 
+  /**
+   * Returns the position as geo URI (RFC 5870), e.g. "geo:49.2021596,9.2288334", or null if there
+   * is no position. The UI turns it into a map view.
+   */
   protected String getPosLink(double[] pos) {
-    if (pos[0] == 0) {
+    if (pos == null || pos[0] == 0) {
       return null;
-    } else {
-      double posOffset = 0.001;
-      return "https://www.openstreetmap.org/export/embed.html?bbox="
-          + (pos[1] - posOffset)
-          + ","
-          + (pos[0] - posOffset)
-          + ","
-          + (pos[1] + posOffset)
-          + ","
-          + (pos[0] + posOffset)
-          + "&layer=mapnik&marker="
-          + pos[0]
-          + ","
-          + pos[1];
     }
+    return "geo:" + pos[0] + "," + pos[1];
   }
 
   protected boolean convertToBool(String stringToCovert) {

@@ -12,10 +12,10 @@ package com.prog.station.nvbwobjectcreator;
  * <p>For the same reason the test classes and methods are public: JUnit may then access them
  * because the package is exported by module-info.java.
  */
-final class JUnitModuleAccess {
+public final class JUnitModuleAccess {
   private JUnitModuleAccess() {}
 
-  static void ensureReadable() {
+  public static void ensureReadable() {
     Module self = JUnitModuleAccess.class.getModule();
     if (!self.isNamed()) {
       return;

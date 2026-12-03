@@ -77,6 +77,22 @@ public class DatasetParsingTest {
     List<LinkObject> links = aufzug.getLink();
     assertTrue(link(links, "Foto Aufzug").endsWith("267a590c-ea40-4505-98e0-28b5f0505612.jpg"));
     assertNull(link(links, "Foto Aufzug Ebene 3"));
+    assertEquals("geo:49.2021596,9.2288334", link(links, "Objektposition OpenStreetMaps"));
+  }
+
+  @Test
+  public void objectWithoutPhotoShowsItsPosition() throws IOException {
+    CsvRow row =
+        CsvRow.parse(
+            CsvRow.parseHeader("ID;HST_DHID;HST_Name;Longitude;Latitude"),
+            "X-1;de:1;Test;9,5;48,25");
+    assertEquals("geo:48.25,9.5", new AufzugObject(row).getFotoToShow());
+  }
+
+  @Test
+  public void objectWithoutPhotoAndPositionHasNothingToShow() {
+    CsvRow row = CsvRow.parse(CsvRow.parseHeader("ID;HST_DHID;HST_Name"), "X-1;de:1;Test");
+    assertNull(new AufzugObject(row).getFotoToShow());
   }
 
   /** The dataset before the "Pseudoobjekt" column was added must give the same result. */
