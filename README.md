@@ -20,7 +20,7 @@ Server oder Clouddienste eingesetzt.
 
 Es wird Java in der Version 17 benötigt.
 
-**Download:** https://github.com/hkirn/SimpleOpenDataViewerFx/releases/latest – dort gibt es je eine JAR-Datei für
+**Download:** https://github.com/hkirn/SimpleOpenDataViewerFx/releases – beim neuesten Release gibt es je eine JAR-Datei für
 Windows, Linux und macOS (Intel und Apple-Prozessor). Starten mit `java -jar <Dateiname>.jar`.
 
 Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht mehr lesen.
