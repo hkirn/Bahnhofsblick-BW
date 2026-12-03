@@ -54,10 +54,18 @@ public class ObjectLoader {
         controller.createMenuFooter(haltestelleObject.getInfo(), haltestelleObject.getLink());
     }
 
-    private String fixLink(String link){
-        if (link.startsWith("http://10.70.190.33")){
-            String linkWithoutHostname = link.substring(19);
-            link = "https://mobidata-bw.de"+linkWithoutHostname;
+    /**
+     * Returns a loadable URL for the WebView: replaces the internal host that appears in some
+     * dataset versions with the public one, and maps a missing link (object without photo and
+     * position) to an empty page instead of failing.
+     */
+    static String fixLink(String link) {
+        if (link == null || link.isBlank()) {
+            return "about:blank";
+        }
+        String internalHost = "http://10.70.190.33";
+        if (link.startsWith(internalHost)) {
+            return "https://mobidata-bw.de" + link.substring(internalHost.length());
         }
         return link;
     }

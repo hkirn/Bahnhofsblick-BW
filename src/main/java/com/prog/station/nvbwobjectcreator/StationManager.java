@@ -354,22 +354,21 @@ public class StationManager {
 
   public ObservableList<InfoObject> getHaltestelleList(String searchString) {
     ObservableList<InfoObject> info = FXCollections.observableArrayList();
-    if (searchString==null){
+    String search =
+        searchString == null ? "" : searchString.replaceAll("\\p{C}", "").trim().toLowerCase();
     for (HaltestelleObject foundObject : this.haltestelleList) {
-      info.add(new InfoObject(foundObject.getID(), foundObject.getHST_Name(),
-              foundObject.getDistrict(),foundObject.getTown(),foundObject.getFotoStatus()));
-    }}
-    else if (searchString!=null){
-      searchString = searchString.replaceAll("\\p{C}", "").toLowerCase();
-      for (HaltestelleObject foundObject : this.haltestelleList) {
-      if ((foundObject.getTown().toLowerCase().matches(searchString+"(.*)"))||
-              (foundObject.getTown().toLowerCase().matches("(.*)"+searchString+"(.*)")) ||
-              (foundObject.getHST_Name().toLowerCase().matches(searchString+"(.*)"))||
-        (foundObject.getHST_Name().toLowerCase().matches("(.*)"+searchString+"(.*)"))){
+      if (search.isEmpty()
+          || containsIgnoreCase(foundObject.getTown(), search)
+          || containsIgnoreCase(foundObject.getHST_Name(), search)) {
         info.add(new InfoObject(foundObject.getID(), foundObject.getHST_Name(),
-                foundObject.getDistrict(),foundObject.getTown(), foundObject.getFotoStatus()));
-    }}}
+            foundObject.getDistrict(), foundObject.getTown(), foundObject.getFotoStatus()));
+      }
+    }
     return info;
+  }
+
+  private static boolean containsIgnoreCase(String text, String lowerCaseSearch) {
+    return text != null && text.toLowerCase().contains(lowerCaseSearch);
   }
 
   public ObservableList<InfoObject> getObjekteList(String dhid, String type) {
