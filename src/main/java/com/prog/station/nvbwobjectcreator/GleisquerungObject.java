@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class GleisquerungObject extends ObjectTemplate {
   private int breiteCm;
@@ -14,20 +13,18 @@ public class GleisquerungObject extends ObjectTemplate {
   private String fotoWeg1;
   private String fotoWeg2;
 
-  public GleisquerungObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 14);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public GleisquerungObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.breiteCm = convertToInt(valueString[9]);
-    this.verbindungsfunktion = convertToNull(valueString[10]);
-    this.fotoQuerung = convertToNull(valueString[11]);
-    this.fotoWeg1 = convertToNull(valueString[12]);
-    this.fotoWeg2 = convertToNull(valueString[13]);
+  private void setVariables(CsvRow row) {
+    this.breiteCm = convertToInt(row.get("Breite_cm"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.fotoQuerung = convertToNull(row.get("Foto"));
+    this.fotoWeg1 = convertToNull(row.get("Weg1_Foto"));
+    this.fotoWeg2 = convertToNull(row.get("Weg2_Foto"));
     this.fotoToShow = this.fotoQuerung;
   }
 

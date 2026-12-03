@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class RolltreppeObject extends ObjectTemplate {
   private String transportrichtung;
@@ -17,23 +16,21 @@ public class RolltreppeObject extends ObjectTemplate {
   private String fotoRolltreppeRichtung1;
   private String fotoRolltreppeRichtung2;
 
-  public RolltreppeObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 17);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public RolltreppeObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.transportrichtung = convertToNull(valueString[9]);
-    this.wechselnd = convertToBool(valueString[10]);
-    this.laufzeit = convertToInt(valueString[11]);
-    this.verbindungsfunktion = convertToNull(valueString[12]);
-    this.fotoRolltreppe = convertToNull(valueString[13]);
-    this.fotoRolltreppeId = convertToNull(valueString[14]);
-    this.fotoRolltreppeRichtung1 = convertToNull(valueString[15]);
-    this.fotoRolltreppeRichtung2 = convertToNull(valueString[16]);
+  private void setVariables(CsvRow row) {
+    this.transportrichtung = convertToNull(row.get("Transportrichtung"));
+    this.wechselnd = convertToBool(row.get("Wechselnde_Richtung"));
+    this.laufzeit = convertToInt(row.get("Laufzeit_sek"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.fotoRolltreppe = convertToNull(row.get("Rolltreppe_Foto"));
+    this.fotoRolltreppeId = convertToNull(row.get("Rolltreppe_ID_Foto"));
+    this.fotoRolltreppeRichtung1 = convertToNull(row.get("Richtung1_Foto"));
+    this.fotoRolltreppeRichtung2 = convertToNull(row.get("Richtung2_Foto"));
     this.fotoToShow = this.fotoRolltreppe;
   }
 

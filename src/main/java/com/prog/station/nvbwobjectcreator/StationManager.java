@@ -13,6 +13,7 @@ import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
@@ -218,135 +219,135 @@ public class StationManager {
     throw new NoSuchElementException("Object: " + id + "not found");
   }
 
-  private void createHaltestellen(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      HaltestelleObject haltestelleObject = new HaltestelleObject(valueString);
+  private void createHaltestellen(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      HaltestelleObject haltestelleObject = new HaltestelleObject(row);
       this.haltestelleList.add(haltestelleObject);
     }
   }
 
-  private void createHaltesteig(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      HaltesteigObject haltesteigObject = new HaltesteigObject(valueString);
+  private void createHaltesteig(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      HaltesteigObject haltesteigObject = new HaltesteigObject(row);
       this.haltesteigList.add(haltesteigObject);
     }
   }
 
-  private void createAufzug(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      AufzugObject aufzugObject = new AufzugObject(valueString);
+  private void createAufzug(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      AufzugObject aufzugObject = new AufzugObject(row);
       this.aufzugObjectList.add(aufzugObject);
     }
   }
 
-  private void createEngstelle(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      EngstelleObject engstelleObject = new EngstelleObject(valueString);
+  private void createEngstelle(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      EngstelleObject engstelleObject = new EngstelleObject(row);
       this.engstelleObjectList.add(engstelleObject);
     }
   }
 
-  private void createFahrkartenautomat(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      FahrkartenautomatObject createdObject = new FahrkartenautomatObject(valueString);
+  private void createFahrkartenautomat(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      FahrkartenautomatObject createdObject = new FahrkartenautomatObject(row);
       this.fahrkartenautomatObjects.add(createdObject);
     }
   }
 
-  private void createFahrradanlage(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      FahrradanlageObject createdObject = new FahrradanlageObject(valueString);
+  private void createFahrradanlage(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      FahrradanlageObject createdObject = new FahrradanlageObject(row);
       this.fahrradanlageObjects.add(createdObject);
     }
   }
 
-  private void createGleisquerung(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      GleisquerungObject createdObject = new GleisquerungObject(valueString);
+  private void createGleisquerung(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      GleisquerungObject createdObject = new GleisquerungObject(row);
       this.gleisquerungObjects.add(createdObject);
     }
   }
 
-  private void createInformationsstelle(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      InformationsstelleObject createdObject = new InformationsstelleObject(valueString);
+  private void createInformationsstelle(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      InformationsstelleObject createdObject = new InformationsstelleObject(row);
       this.informationsstelleObjects.add(createdObject);
     }
   }
 
-  private void createLeihradanlage(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      LeihradanlageObject createdObject = new LeihradanlageObject(valueString);
+  private void createLeihradanlage(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      LeihradanlageObject createdObject = new LeihradanlageObject(row);
       this.leihradanlageObjects.add(createdObject);
     }
   }
 
-  private void createParkplatz(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      ParkplatzObject createdObject = new ParkplatzObject(valueString);
+  private void createParkplatz(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      ParkplatzObject createdObject = new ParkplatzObject(row);
       this.parkplatzObjects.add(createdObject);
     }
   }
 
-  private void createRampe(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      RampeObject createdObject = new RampeObject(valueString);
+  private void createRampe(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      RampeObject createdObject = new RampeObject(row);
       this.rampeObjects.add(createdObject);
     }
   }
 
-  private void createRollteppe(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      RolltreppeObject createdObject = new RolltreppeObject(valueString);
+  private void createRollteppe(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      RolltreppeObject createdObject = new RolltreppeObject(row);
       this.rolltreppeObjects.add(createdObject);
     }
   }
 
-  private void createStationsplan(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      StationsplanObject createdObject = new StationsplanObject(valueString);
+  private void createStationsplan(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      StationsplanObject createdObject = new StationsplanObject(row);
       this.stationsplanObjects.add(createdObject);
     }
   }
 
-  private void createTaxi(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      TaxiObject createdObject = new TaxiObject(valueString);
+  private void createTaxi(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      TaxiObject createdObject = new TaxiObject(row);
       this.taxiObjects.add(createdObject);
     }
   }
 
-  private void createToilette(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      ToiletteObject createdObject = new ToiletteObject(valueString);
+  private void createToilette(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      ToiletteObject createdObject = new ToiletteObject(row);
       this.toiletteObjects.add(createdObject);
     }
   }
 
-  private void createTreppe(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      TreppeObject createdObject = new TreppeObject(valueString);
+  private void createTreppe(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      TreppeObject createdObject = new TreppeObject(row);
       this.treppeObjects.add(createdObject);
     }
   }
 
-  private void createTuer(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      TuerObject createdObject = new TuerObject(valueString);
+  private void createTuer(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      TuerObject createdObject = new TuerObject(row);
       this.tuerObjects.add(createdObject);
     }
   }
 
-  private void createVerkaufsstelle(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      VerkaufsstelleObject createdObject = new VerkaufsstelleObject(valueString);
+  private void createVerkaufsstelle(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      VerkaufsstelleObject createdObject = new VerkaufsstelleObject(row);
       this.verkaufsstelleObjects.add(createdObject);
     }
   }
 
-  private void createWeg(ArrayList<String[]> list) {
-    for (String[] valueString : list) {
-      WegObject createdObject = new WegObject(valueString);
+  private void createWeg(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      WegObject createdObject = new WegObject(row);
       this.wegObjects.add(createdObject);
     }
   }
@@ -561,9 +562,9 @@ public class StationManager {
     return info;
   }
 
-  private ArrayList<String[]> readCsv(String url) {
-    ArrayList<String[]> listToReturn = new ArrayList<>();
-    boolean firstLine = true;
+  private ArrayList<CsvRow> readCsv(String url) {
+    ArrayList<CsvRow> listToReturn = new ArrayList<>();
+    Map<String, Integer> header = null;
     URLConnection nvbwConnect = null;
     try {
       URL nvbw = new URL(url);
@@ -582,12 +583,10 @@ public class StationManager {
               new InputStreamReader(nvbwConnect.getInputStream(), StandardCharsets.UTF_8))) {
         String line;
         while ((line = br.readLine()) != null) {
-          if (firstLine) {
-            //System.out.println("first Line - ignored");
-            firstLine = false;
-          } else {
-            String[] values = line.split(";");
-            listToReturn.add(values);
+          if (header == null) {
+            header = CsvRow.parseHeader(line);
+          } else if (!line.isBlank()) {
+            listToReturn.add(CsvRow.parse(header, line));
           }
         }
       }

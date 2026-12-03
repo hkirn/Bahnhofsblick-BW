@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class WegObject extends ObjectTemplate {
   private String wegart;
@@ -21,27 +20,25 @@ public class WegObject extends ObjectTemplate {
   private String fotoRichtung1;
   private String fotoRichtung2;
 
-  public WegObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 21);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public WegObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.wegart = convertToNull(valueString[9]);
-    this.laengeCm = convertToInt(valueString[10]);
-    this.breiteCm = convertToInt(valueString[11]);
-    this.laengsneigung = convertToDouble(valueString[12]);
-    this.querneigung = convertToDouble(valueString[13]);
-    this.hoehe = convertToInt(valueString[14]);
-    this.beleuchtet = convertToBool(valueString[15]);
-    this.ueberdacht = convertToNull(valueString[16]);
-    this.verbindungsfunktion = convertToNull(valueString[17]);
-    this.foto = convertToNull(valueString[18]);
-    this.fotoRichtung1 = convertToNull(valueString[19]);
-    this.fotoRichtung2 = convertToNull(valueString[20]);
+  private void setVariables(CsvRow row) {
+    this.wegart = convertToNull(row.get("Wegart"));
+    this.laengeCm = convertToInt(row.get("Laenge_cm"));
+    this.breiteCm = convertToInt(row.get("Breite_cm"));
+    this.laengsneigung = convertToDouble(row.get("Laengsneigung_Prozent"));
+    this.querneigung = convertToDouble(row.get("Querneigung_Prozent"));
+    this.hoehe = convertToInt(row.get("lichteHöhe_cm"));
+    this.beleuchtet = convertToBool(row.get("beleuchtet"));
+    this.ueberdacht = convertToNull(row.get("überdacht"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.foto = convertToNull(row.get("Foto"));
+    this.fotoRichtung1 = convertToNull(row.get("Richtung1_Foto"));
+    this.fotoRichtung2 = convertToNull(row.get("Richtung2_Foto"));
     this.fotoToShow = this.foto;
   }
 

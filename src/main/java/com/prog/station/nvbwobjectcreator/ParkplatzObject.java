@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class ParkplatzObject extends ObjectTemplate {
   private String art;
@@ -20,27 +19,25 @@ public class ParkplatzObject extends ObjectTemplate {
   private String fotoNutzungsbedingungen;
   private String fotoWegzuHaltestelle;
 
-  public ParkplatzObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 21);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public ParkplatzObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.art = convertToNull(valueString[9]);
-    this.eigentuemer = convertToNull(valueString[10]);
-    this.nutzungsbedingungen = convertToNull(valueString[11]);
-    this.anzahlStellplaetzeGes = convertToInt(valueString[12]);
-    this.anzahlStellplaetzeBeh = convertToInt(valueString[13]);
+  private void setVariables(CsvRow row) {
+    this.art = convertToNull(row.get("Art"));
+    this.eigentuemer = convertToNull(row.get("Eigentuemer"));
+    this.nutzungsbedingungen = convertToNull(row.get("Nutzungsbedingungen"));
+    this.anzahlStellplaetzeGes = convertToInt(row.get("Stellplatzanzahl_insgesamt"));
+    this.anzahlStellplaetzeBeh = convertToInt(row.get("Stellplatzanzahl_Behinderte"));
     this.posBehindertenparkplaetze =
-        new double[] {convertToDouble(valueString[15]), convertToDouble(valueString[14])};
-    this.fotoParkplatz = convertToNull(valueString[16]);
-    this.fotoBehindertenParkplatz = convertToNull(valueString[17]);
-    this.fotoOeffungszeiten = convertToNull(valueString[18]);
-    this.fotoNutzungsbedingungen = convertToNull(valueString[19]);
-    this.fotoWegzuHaltestelle = convertToNull(valueString[20]);
+        new double[] {convertToDouble(row.get("Behindertenparkplaetze_Latitude")), convertToDouble(row.get("Behindertenparkplaetze_Longitude"))};
+    this.fotoParkplatz = convertToNull(row.get("Parkplatz_Foto"));
+    this.fotoBehindertenParkplatz = convertToNull(row.get("LageBehindertenplaetze_Foto"));
+    this.fotoOeffungszeiten = convertToNull(row.get("Oeffnungszeiten_Foto"));
+    this.fotoNutzungsbedingungen = convertToNull(row.get("Nutzungsbedingungen_Foto"));
+    this.fotoWegzuHaltestelle = convertToNull(row.get("ParkplatzWegZurHaltestelle_Foto"));
     this.fotoToShow = this.fotoParkplatz;
   }
 

@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 import java.util.Objects;
 
 public class HaltesteigObject extends ObjectTemplate {
@@ -47,18 +46,6 @@ public class HaltesteigObject extends ObjectTemplate {
   private boolean hublift;
   private int hubliftStellflaecheCm;
   private int hubliftTragfaehigkeitKg;
-  private double[] posHaltepunkt1;
-  private double[] posHaltepunkt2;
-  private double[] posHaltepunkt3;
-  private double[] posHaltepunkt4;
-  private double[] posAbschnitt1;
-  private double[] posAbschnitt2;
-  private double[] posAbschnitt3;
-  private double[] posAbschnitt4;
-  private double[] posAbschnitt5;
-  private double[] posAbschnitt6;
-  private double[] posAbschnitt7;
-  private double[] posAbschnitt8;
   private String fotoSteig;
   private String fotoSteig2;
   private String fotoSonstigerSteigtyp;
@@ -81,129 +68,89 @@ public class HaltesteigObject extends ObjectTemplate {
   private String fotoHubliftLage;
   private String fotoZuwegungVon;
   private String fotoZuwegungNach;
-  private String fotoHaltepunkt1;
-  private String fotoHaltepunkt2;
-  private String fotoHaltepunkt3;
-  private String fotoHaltepunkt4;
-  private String fotoAbschnitt1;
-  private String fotoAbschnitt2;
-  private String fotoAbschnitt3;
-  private String fotoAbschnitt4;
-  private String fotoAbschnitt5;
-  private String fotoAbschnitt6;
-  private String fotoAbschnitt7;
-  private String fotoAbschnitt8;
+  private final String[] fotoZuwegungNr = new String[10];
+  private final String[] fotoWeitere = new String[3];
 
-  public HaltesteigObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 121);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 1);
-    setVariables(newValueString);
+  public HaltesteigObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     fixIdIfWrong();
-    //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.steig_Name = convertToNull(valueString[3]);
-    this.bodenbelag = valueString[11];
-    this.steigtyp = valueString[12];
-    this.hochboardart = valueString[13];
-    this.steiglaenge_m = convertToDouble(valueString[14]);
-    this.steigbreite_cm = convertToInt(valueString[15]);
-    this.steigbreiteEngstelle_cm = convertToInt(valueString[16]);
-    this.steighoehe_cm = convertToInt(valueString[17]);
-    this.laengsneigung = convertToDouble(valueString[18]);
-    this.querneigung = convertToDouble(valueString[19]);
-    this.bodenindEinstiegsbereich = convertToBool(valueString[20]);
-    this.bodenindLeitstreifen = convertToBool(valueString[21]);
-    this.bodenindAuffindstreifen = convertToBool(valueString[22]);
-    this.beleuchtungAmSteig = valueString[23];
-    this.sitzplaetze = convertToBool(valueString[24]);
-    this.unterstand = convertToBool(valueString[25]);
-    this.rollstuhlflaecheImUnterstand = valueString[26];
-    this.unterstandWaendeBodennah = convertToBool(valueString[27]);
-    this.unterstandKontrastelemente = convertToBool(valueString[28]);
-    this.sitzplaetzeSumme = convertToInt(valueString[30]);
-    this.abfallbehaelter = convertToBool(valueString[31]);
-    this.uhr = convertToBool(valueString[32]);
-    this.fahrzielanzeiger = convertToBool(valueString[35]);
-    this.fahrzielanzeigerAkustisch = convertToBool(valueString[36]);
-    this.fahrkartenautomat = convertToBool(valueString[37]);
-    this.fahrkartenautomatId = valueString[38];
+  private void setVariables(CsvRow row) {
+    this.steig_Name = convertToNull(row.get("STEIG_Name"));
+    this.bodenbelag = convertToNull(row.get("Bodenbelag"));
+    this.steigtyp = convertToNull(row.get("Steigtyp"));
+    this.hochboardart = convertToNull(row.get("Hochbordart"));
+    this.steiglaenge_m = convertToDouble(row.get("Steiglaenge_m"));
+    this.steigbreite_cm = convertToInt(row.get("Steigbreite_cm"));
+    this.steigbreiteEngstelle_cm = convertToInt(row.get("Steigbreite_Engstelle_cm"));
+    this.steighoehe_cm = convertToInt(row.get("Steighoehe_cm"));
+    this.laengsneigung = convertToDouble(row.get("Laengsneigung"));
+    this.querneigung = convertToDouble(row.get("Querneigung"));
+    this.bodenindEinstiegsbereich = convertToBool(row.get("Bodind_Einstiegsbereich"));
+    this.bodenindLeitstreifen = convertToBool(row.get("Bodind_Leitstreifen"));
+    this.bodenindAuffindstreifen = convertToBool(row.get("Bodind_Auffindestreifen"));
+    this.beleuchtungAmSteig = convertToNull(row.get("Beleuchtung_am_Steig"));
+    this.sitzplaetze = convertToBool(row.get("Sitzplätze"));
+    this.unterstand = convertToBool(row.get("Unterstand"));
+    this.rollstuhlflaecheImUnterstand = convertToNull(row.get("RollstuhlflächeImUnterstand"));
+    this.unterstandWaendeBodennah = convertToBool(row.get("Unterstand_WaendeBodennah"));
+    this.unterstandKontrastelemente = convertToBool(row.get("Unterstand_Kontrastelemente"));
+    this.sitzplaetzeSumme = convertToInt(row.get("SitzplatzSumme"));
+    this.abfallbehaelter = convertToBool(row.get("Abfallbehaelter"));
+    this.uhr = convertToBool(row.get("Uhr"));
+    this.fahrzielanzeiger = convertToBool(row.get("Fahrtzielanzeiger"));
+    this.fahrzielanzeigerAkustisch = convertToBool(row.get("Fahrtzielanzeiger_akustisch"));
+    this.fahrkartenautomat = convertToBool(row.get("Fahrkartenautomat"));
+    this.fahrkartenautomatId = convertToNull(row.get("Fahrkartenautomat_ID"));
     this.posFahrkartenautomat =
-        new double[] {convertToDouble(valueString[40]), convertToDouble(valueString[39])};
-    this.fahrgastinfoart = valueString[41];
-    this.fahrgastinfoKorrekteHoehe = valueString[42];
-    this.fahrgastinfoBarrierefrei = valueString[43];
-    this.ansagenVorhanden = convertToBool(valueString[44]);
-    this.infoNotrufSaeule = valueString[45];
-    this.mobileRampe = convertToBool(valueString[46]);
-    this.mobileRampeLaengeCm = convertToInt(valueString[47]);
-    this.mobileRampeTragfaehigkeitKg = convertToInt(valueString[48]);
-    this.hublift = convertToBool(valueString[49]);
-    this.hubliftStellflaecheCm = convertToInt(valueString[50]);
-    this.hubliftTragfaehigkeitKg = convertToInt(valueString[51]);
-    this.posHaltepunkt1 =
-        new double[] {convertToDouble(valueString[53]), convertToDouble(valueString[52])};
-    this.posHaltepunkt2 =
-        new double[] {convertToDouble(valueString[55]), convertToDouble(valueString[54])};
-    this.posHaltepunkt3 =
-        new double[] {convertToDouble(valueString[57]), convertToDouble(valueString[56])};
-    this.posHaltepunkt4 =
-        new double[] {convertToDouble(valueString[59]), convertToDouble(valueString[58])};
-    this.posAbschnitt1 =
-        new double[] {convertToDouble(valueString[61]), convertToDouble(valueString[60])};
-    this.posAbschnitt2 =
-        new double[] {convertToDouble(valueString[63]), convertToDouble(valueString[62])};
-    this.posAbschnitt3 =
-        new double[] {convertToDouble(valueString[65]), convertToDouble(valueString[64])};
-    this.posAbschnitt4 =
-        new double[] {convertToDouble(valueString[67]), convertToDouble(valueString[66])};
-    this.posAbschnitt5 =
-        new double[] {convertToDouble(valueString[69]), convertToDouble(valueString[68])};
-    this.posAbschnitt6 =
-        new double[] {convertToDouble(valueString[71]), convertToDouble(valueString[70])};
-    this.posAbschnitt7 =
-        new double[] {convertToDouble(valueString[73]), convertToDouble(valueString[72])};
-    this.posAbschnitt8 =
-        new double[] {convertToDouble(valueString[75]), convertToDouble(valueString[74])};
-    this.fotoSteig = convertToNull(valueString[76]);
-    this.fotoSteig2 = convertToNull(valueString[77]);
-    this.fotoSonstigerSteigtyp = convertToNull(valueString[78]);
-    int offset = 1;
-    this.fotoSteigGegenueber = convertToNull(valueString[78+offset]);
-    this.fotoHochboardartSonstiges = convertToNull(valueString[79+offset]);
-    this.fotoSteigbreite = convertToNull(valueString[80+offset]);
-    this.fotoSteigbreiteEngstelle = convertToNull(valueString[81+offset]);
-    this.fotoBodenindikatorenEinstiegsbereich = convertToNull(valueString[82+offset]);
-    this.fotoBodenindikatorenLeitstreifen = convertToNull(valueString[83+offset]);
-    this.fotoBodenindikatorenAuffindestreifen = convertToNull(valueString[84+offset]);
-    this.fotoUnterstand = convertToNull(valueString[85+offset]);
-    offset++;
-    this.fotoUhr = convertToNull(valueString[86+offset]);
-    this.fotoHaltesteigmast = convertToNull(valueString[87+offset]);
-    this.fotoFahrzielanzeiger = convertToNull(valueString[90]);
-    this.fotoFahrkartenautomat = convertToNull(valueString[91]);
-    this.fotoFahrgastinfoNichtBarrierefrei = convertToNull(valueString[92]);
-    this.fotoUhrSteig = convertToNull(valueString[93]);
-    this.fotoInfoNotrufsaeule = convertToNull(valueString[94]);
-    this.fotoMobileRampeLage = convertToNull(valueString[95]);
-    this.fotoHubliftLage = convertToNull(valueString[96]);
-    this.fotoZuwegungVon = convertToNull(valueString[97]);
-    this.fotoZuwegungNach = convertToNull(valueString[98]);
-    //ToDo98-109 (only Bus stations....)
-    this.fotoHaltepunkt1 = convertToNull(valueString[110]);
-    this.fotoHaltepunkt2 = convertToNull(valueString[111]);
-    this.fotoHaltepunkt3 = convertToNull(valueString[112]);
-    this.fotoHaltepunkt4 = convertToNull(valueString[113]);
-    this.fotoAbschnitt1 = convertToNull(valueString[114]);
-    this.fotoAbschnitt2 = convertToNull(valueString[115]);
-    this.fotoAbschnitt3 = convertToNull(valueString[116]);
-    this.fotoAbschnitt4 = convertToNull(valueString[117]);
-    this.fotoAbschnitt5 = convertToNull(valueString[118]);
-    this.fotoAbschnitt6 = convertToNull(valueString[119]);
-    this.fotoAbschnitt7 = convertToNull(valueString[120]);
-    this.fotoAbschnitt8 = convertToNull(valueString[120]);
+        new double[] {
+          convertToDouble(row.get("Fahrkartenautomat_Lat")),
+          convertToDouble(row.get("Fahrkartenautomat_Lon"))
+        };
+    this.fahrgastinfoart = convertToNull(row.get("Fahrgastinfoart"));
+    this.fahrgastinfoKorrekteHoehe = convertToNull(row.get("Fahrgastinfo_korrektehoehe"));
+    this.fahrgastinfoBarrierefrei = convertToNull(row.get("Fahrgastinfo_barrierefrei"));
+    this.ansagenVorhanden = convertToBool(row.get("Ansagen_vorhanden"));
+    this.infoNotrufSaeule = convertToNull(row.get("InfoNotrufsäule"));
+    this.mobileRampe = convertToBool(row.get("MobileRampe"));
+    this.mobileRampeLaengeCm = convertToInt(row.get("MobileRampe_Länge_cm"));
+    this.mobileRampeTragfaehigkeitKg = convertToInt(row.get("MobileRampe_Tragfähigkeit_kg"));
+    this.hublift = convertToBool(row.get("Hublift"));
+    this.hubliftStellflaecheCm = convertToInt(row.get("Hublift_Stellfläche_cm"));
+    this.hubliftTragfaehigkeitKg = convertToInt(row.get("Hublift_Tragfähigkeit_kg"));
+    this.fotoSteig = convertToNull(row.get("Steig_Foto"));
+    this.fotoSteig2 = convertToNull(row.get("Steig2_Foto"));
+    this.fotoSonstigerSteigtyp = convertToNull(row.get("sonstigerSteigtyp_Foto"));
+    this.fotoSteigGegenueber = convertToNull(row.get("SteigGegenüber_Foto"));
+    this.fotoHochboardartSonstiges = convertToNull(row.get("HochbordartSonstiges_Foto"));
+    this.fotoSteigbreite = convertToNull(row.get("Steigbreite_Foto"));
+    this.fotoSteigbreiteEngstelle = convertToNull(row.get("Steigbreite_Engstelle_Foto"));
+    this.fotoBodenindikatorenEinstiegsbereich =
+        convertToNull(row.get("Bodind_Einstiegsbereich_Foto"));
+    this.fotoBodenindikatorenLeitstreifen = convertToNull(row.get("Bodind_Leitstreifen_Foto"));
+    this.fotoBodenindikatorenAuffindestreifen =
+        convertToNull(row.get("Bodind_Auffindestreifen_Foto"));
+    this.fotoUnterstand = convertToNull(row.get("Unterstand_Foto"));
+    this.fotoUhr = convertToNull(row.get("Uhr_Foto"));
+    this.fotoHaltesteigmast = convertToNull(row.get("Haltesteigmast_Foto"));
+    this.fotoFahrzielanzeiger = convertToNull(row.get("Fahrtzielanzeger_Foto", "Fahrtzielanzeiger_Foto"));
+    this.fotoFahrkartenautomat = convertToNull(row.get("Fahrkartenautomat_Foto"));
+    this.fotoFahrgastinfoNichtBarrierefrei =
+        convertToNull(row.get("Fahrgastinfo_nichtbarrierefrei_Foto"));
+    this.fotoUhrSteig = convertToNull(row.get("Steig_Uhr_Foto"));
+    this.fotoInfoNotrufsaeule = convertToNull(row.get("InfoNotrufsäule_Foto"));
+    this.fotoMobileRampeLage = convertToNull(row.get("MobileRampeLage_Foto"));
+    this.fotoHubliftLage = convertToNull(row.get("HubliftLage_Foto"));
+    this.fotoZuwegungVon = convertToNull(row.get("Zuwegung_von_Foto"));
+    this.fotoZuwegungNach = convertToNull(row.get("Zuwegung_nach_Foto"));
+    for (int i = 0; i < fotoZuwegungNr.length; i++) {
+      fotoZuwegungNr[i] = convertToNull(row.get("Zuwegung_Nr" + (i + 1) + "_Foto"));
+    }
+    for (int i = 0; i < fotoWeitere.length; i++) {
+      fotoWeitere[i] = convertToNull(row.get("WeiteresFoto" + (i + 1)));
+    }
   }
 
   public String getDescription() {
@@ -262,18 +209,6 @@ public class HaltesteigObject extends ObjectTemplate {
     info.add(new InfoObject("Hublift vorhanden", boolToString(hublift)));
     info.add(new InfoObject("Hublift Stellfläche in cm", "" + hubliftStellflaecheCm));
     info.add(new InfoObject("Hublift Tragfähigkeit kg", "" + hubliftTragfaehigkeitKg));
-    info.add(new InfoObject("Position Haltepunkt 1", convertToPosString(posHaltepunkt1)));
-    info.add(new InfoObject("Position Haltepunkt 2", convertToPosString(posHaltepunkt2)));
-    info.add(new InfoObject("Position Haltepunkt 3", convertToPosString(posHaltepunkt3)));
-    info.add(new InfoObject("Position Haltepunkt 4", convertToPosString(posHaltepunkt4)));
-    info.add(new InfoObject("Position Abschnitt 1", convertToPosString(posAbschnitt1)));
-    info.add(new InfoObject("Position Abschnitt 2", convertToPosString(posAbschnitt2)));
-    info.add(new InfoObject("Position Abschnitt 3", convertToPosString(posAbschnitt3)));
-    info.add(new InfoObject("Position Abschnitt 4", convertToPosString(posAbschnitt4)));
-    info.add(new InfoObject("Position Abschnitt 5", convertToPosString(posAbschnitt5)));
-    info.add(new InfoObject("Position Abschnitt 6", convertToPosString(posAbschnitt6)));
-    info.add(new InfoObject("Position Abschnitt 7", convertToPosString(posAbschnitt7)));
-    info.add(new InfoObject("Position Abschnitt 8", convertToPosString(posAbschnitt8)));
     return info;
   }
 
@@ -287,6 +222,7 @@ public class HaltesteigObject extends ObjectTemplate {
     link.add(new LinkObject("Foto Bahnsteig Richtung 1", fotoSteig));
     link.add(new LinkObject("Foto Bahnsteig Richtung 2", fotoSteig2));
     link.add(new LinkObject("Foto von Steig Gegenüber", fotoSteigGegenueber));
+    link.add(new LinkObject("Foto sonstiger Steigtyp", fotoSonstigerSteigtyp));
     link.add(new LinkObject("Foto Hochboardart sonstiges", fotoHochboardartSonstiges));
     link.add(new LinkObject("Foto Steigbreite", fotoSteigbreite));
     link.add(new LinkObject("Foto Steigbreite Engstelle", fotoSteigbreiteEngstelle));
@@ -310,30 +246,12 @@ public class HaltesteigObject extends ObjectTemplate {
     link.add(new LinkObject("Foto Hublift", fotoHubliftLage));
     link.add(new LinkObject("Foto Zuwegung von", fotoZuwegungVon));
     link.add(new LinkObject("Foto Zuwegung nach", fotoZuwegungNach));
-    link.add(new LinkObject("Foto Haltepunkt 1", fotoHaltepunkt1));
-    link.add(new LinkObject("Position Haltepunkt 1", getPosLink(posHaltepunkt1)));
-    link.add(new LinkObject("Foto Haltepunkt 2", fotoHaltepunkt2));
-    link.add(new LinkObject("Position Haltepunkt 2", getPosLink(posHaltepunkt2)));
-    link.add(new LinkObject("Foto Haltepunkt 3", fotoHaltepunkt3));
-    link.add(new LinkObject("Position Haltepunkt 3", getPosLink(posHaltepunkt3)));
-    link.add(new LinkObject("Foto Haltepunkt 4", fotoHaltepunkt4));
-    link.add(new LinkObject("Position Haltepunkt 4", getPosLink(posHaltepunkt4)));
-    link.add(new LinkObject("Foto Abschnitt 1", fotoAbschnitt1));
-    //link.add(new LinkObject("Position Abschnitt 1", getPosLink(posAbschnitt1)));
-    link.add(new LinkObject("Foto Abschnitt 2", fotoAbschnitt2));
-    //link.add(new LinkObject("Position Abschnitt 2", getPosLink(posAbschnitt2)));
-    link.add(new LinkObject("Foto Abschnitt 3", fotoAbschnitt3));
-    //link.add(new LinkObject("Position Abschnitt 3", getPosLink(posAbschnitt3)));
-    link.add(new LinkObject("Foto Abschnitt 4", fotoAbschnitt4));
-    //link.add(new LinkObject("Position Abschnitt 4", getPosLink(posAbschnitt4)));
-    link.add(new LinkObject("Foto Abschnitt 5", fotoAbschnitt5));
-    //link.add(new LinkObject("Position Abschnitt 5", getPosLink(posAbschnitt5)));
-    link.add(new LinkObject("Foto Abschnitt 6", fotoAbschnitt6));
-    //link.add(new LinkObject("Position Abschnitt 6", getPosLink(posAbschnitt6)));
-    link.add(new LinkObject("Foto Abschnitt 7", fotoAbschnitt7));
-    //link.add(new LinkObject("Position Abschnitt 7", getPosLink(posAbschnitt7)));
-    link.add(new LinkObject("Foto Abschnitt 8", fotoAbschnitt8));
-    //link.add(new LinkObject("Position Abschnitt 8", getPosLink(posAbschnitt8)));
+    for (int i = 0; i < fotoZuwegungNr.length; i++) {
+      link.add(new LinkObject("Foto Zuwegung " + (i + 1), fotoZuwegungNr[i]));
+    }
+    for (int i = 0; i < fotoWeitere.length; i++) {
+      link.add(new LinkObject("Weiteres Foto " + (i + 1), fotoWeitere[i]));
+    }
     return link;
   }
 }

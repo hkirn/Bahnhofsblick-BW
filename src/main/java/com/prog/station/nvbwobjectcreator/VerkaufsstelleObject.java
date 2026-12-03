@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class VerkaufsstelleObject extends ObjectTemplate {
   private String verkaufsstelleName;
@@ -15,21 +14,19 @@ public class VerkaufsstelleObject extends ObjectTemplate {
   private String fotoOeffnungszeiten;
   private String fotoWeg;
 
-  public VerkaufsstelleObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 15);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public VerkaufsstelleObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.verkaufsstelleName = convertToNull(valueString[9]);
-    this.stufenfrei = convertToBool(valueString[10]);
-    this.foto = convertToNull(valueString[11]);
-    this.fotoEingang = convertToNull(valueString[12]);
-    this.fotoOeffnungszeiten = convertToNull(valueString[13]);
-    this.fotoWeg = convertToNull(valueString[14]);
+  private void setVariables(CsvRow row) {
+    this.verkaufsstelleName = convertToNull(row.get("VerkaufsstelleName"));
+    this.stufenfrei = convertToBool(row.get("stufenfrei"));
+    this.foto = convertToNull(row.get("Verkaufsstelle_Foto"));
+    this.fotoEingang = convertToNull(row.get("VerkaufsstelleEingang_Foto"));
+    this.fotoOeffnungszeiten = convertToNull(row.get("VerkaufsstelleOeffnungszeiten_Foto"));
+    this.fotoWeg = convertToNull(row.get("VerkaufsstelleWeg_Foto"));
     this.fotoToShow = this.foto;
   }
 

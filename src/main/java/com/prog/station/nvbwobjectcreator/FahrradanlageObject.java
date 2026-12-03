@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class FahrradanlageObject extends ObjectTemplate {
   private String anlagentyp;
@@ -21,11 +20,9 @@ public class FahrradanlageObject extends ObjectTemplate {
   private String fotoHindernissZufahrt;
   private String fotoBesonderheiten;
 
-  public FahrradanlageObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 21);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public FahrradanlageObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
@@ -33,19 +30,19 @@ public class FahrradanlageObject extends ObjectTemplate {
     return anlagentyp;
   }
 
-  private void setVariables(String[] valueString) {
-    this.anlagentyp = convertToNull(valueString[9]);
-    this.stellplatzzahl = convertToInt(valueString[10]);
-    this.ueberdacht = convertToBool(valueString[11]);
-    this.beleuchtet = convertToBool(valueString[12]);
-    this.kostenpflichtig = convertToBool(valueString[13]);
-    this.notizKostenpflichtig = convertToNull(valueString[14]);
-    this.wegZurAnlageAnfahrbar = convertToBool(valueString[15]);
-    this.notizen = convertToNull(valueString[16]);
-    this.fotoAnlage = convertToNull(valueString[17]);
-    this.fotoWegzurAnlage = convertToNull(valueString[18]);
-    this.fotoHindernissZufahrt = convertToNull(valueString[19]);
-    this.fotoBesonderheiten = convertToNull(valueString[20]);
+  private void setVariables(CsvRow row) {
+    this.anlagentyp = convertToNull(row.get("Anlagentyp"));
+    this.stellplatzzahl = convertToInt(row.get("Stellplatzanzahl"));
+    this.ueberdacht = convertToBool(row.get("ueberdacht"));
+    this.beleuchtet = convertToBool(row.get("beleuchtet"));
+    this.kostenpflichtig = convertToBool(row.get("kostenpflichtig"));
+    this.notizKostenpflichtig = convertToNull(row.get("Notiz_kostenpflichtig"));
+    this.wegZurAnlageAnfahrbar = convertToBool(row.get("WegZurAnlage_anfahrbar"));
+    this.notizen = convertToNull(row.get("Notizen"));
+    this.fotoAnlage = convertToNull(row.get("Anlage_Foto"));
+    this.fotoWegzurAnlage = convertToNull(row.get("WegzurAnlage_Foto"));
+    this.fotoHindernissZufahrt = convertToNull(row.get("Hinderniszufahrt_Foto"));
+    this.fotoBesonderheiten = convertToNull(row.get("Besonderheiten_Foto"));
     this.fotoToShow = this.fotoAnlage;
   }
 

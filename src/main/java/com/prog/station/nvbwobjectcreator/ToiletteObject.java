@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class ToiletteObject extends ObjectTemplate {
   private boolean rollstuhltauglich;
@@ -20,26 +19,24 @@ public class ToiletteObject extends ObjectTemplate {
   private String fotoUmgebung1;
   private String fotoUmgebung2;
 
-  public ToiletteObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 20);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public ToiletteObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.rollstuhltauglich = convertToBool(valueString[9]);
-    this.rollstuhltauglichAlle = convertToBool(valueString[10]);
-    this.schluesselEurokey = convertToBool(valueString[11]);
-    this.schluesselLokal = convertToBool(valueString[12]);
-    this.oeffnungszeiten = convertToNull(valueString[13]);
-    this.notizSchluesselLokal = convertToNull(valueString[14]);
-    this.foto = convertToNull(valueString[15]);
-    this.fotoOeffungszeiten = convertToNull(valueString[16]);
-    this.fotoNutzungsbedingungen = convertToNull(valueString[17]);
-    this.fotoUmgebung1 = convertToNull(valueString[18]);
-    this.fotoUmgebung2 = convertToNull(valueString[19]);
+  private void setVariables(CsvRow row) {
+    this.rollstuhltauglich = convertToBool(row.get("rollstuhltauglich"));
+    this.rollstuhltauglichAlle = convertToBool(row.get("rollstuhltauglichAlle"));
+    this.schluesselEurokey = convertToBool(row.get("SchluesselEurokey"));
+    this.schluesselLokal = convertToBool(row.get("SchluesselLokal"));
+    this.oeffnungszeiten = convertToNull(row.get("Oeffnungszeiten"));
+    this.notizSchluesselLokal = convertToNull(row.get("Lokalschluessel_Notiz"));
+    this.foto = convertToNull(row.get("Toilette_Foto"));
+    this.fotoOeffungszeiten = convertToNull(row.get("Oeffnungszeiten_Foto"));
+    this.fotoNutzungsbedingungen = convertToNull(row.get("Nutzungsbedingungen_Foto"));
+    this.fotoUmgebung1 = convertToNull(row.get("Umgebung1_Foto"));
+    this.fotoUmgebung2 = convertToNull(row.get("Umgebung2_Foto"));
     this.fotoToShow = this.foto;
   }
 

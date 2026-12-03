@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class EngstelleObject extends ObjectTemplate {
   private int durchgangsbreiteCm;
@@ -14,20 +13,18 @@ public class EngstelleObject extends ObjectTemplate {
   private String fotoWegEngstelle1;
   private String fotoWegEngstelle2;
 
-  public EngstelleObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 14);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public EngstelleObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    durchgangsbreiteCm = convertToInt(valueString[9]);
-    bewegungsflaecheCm = convertToInt(valueString[10]);
-    fotoEngstelle = convertToNull(valueString[11]);
-    fotoWegEngstelle1 = convertToNull(valueString[12]);
-    fotoWegEngstelle2 = convertToNull(valueString[13]);
+  private void setVariables(CsvRow row) {
+    durchgangsbreiteCm = convertToInt(row.get("Durchgangsbreite_cm"));
+    bewegungsflaecheCm = convertToInt(row.get("Bewegungsflaeche_cm"));
+    fotoEngstelle = convertToNull(row.get("Engstelle_Foto"));
+    fotoWegEngstelle1 = convertToNull(row.get("Weg1_Foto"));
+    fotoWegEngstelle2 = convertToNull(row.get("Weg2_Foto"));
     this.fotoToShow = this.fotoEngstelle;
   }
 

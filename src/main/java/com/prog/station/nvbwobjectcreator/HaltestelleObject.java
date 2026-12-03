@@ -4,7 +4,6 @@ import com.prog.station.InfoObject;
 import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import java.util.Arrays;
 
 public class HaltestelleObject extends ObjectTemplate {
   private String district;
@@ -37,44 +36,40 @@ public class HaltestelleObject extends ObjectTemplate {
   private String WeitereBilder2_Foto;
   private String WeitereBilder3_Foto;
 
-  public HaltestelleObject(String[] valueString) {
+  public HaltestelleObject(CsvRow row) {
     //System.out.println(this + "angelegt");
-    String[] newValueString = Arrays.copyOf(valueString, 38);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 2);
-    setVariables(newValueString);
+    setCommonVariables(row);
+    setVariables(row);
   }
 
-  private void setVariables(String[] valueString) {
-    //because the new version of dataset has more columns...
-    int offset = 2;
-    this.Sitzplaetze = convertToBool(valueString[9+offset]);
-    this.Unterstand = convertToBool(valueString[10+offset]);
-    this.RollstuhlflaecheImUnterstand = convertToBool(valueString[11+offset]);
-    this.Fahrplananzeigetafel = convertToBool(valueString[12+offset]);
-    this.Fahrplananzeigetafel_akustisch = convertToBool(valueString[13+offset]);
-    this.Ansagen_vorhanden = convertToBool(valueString[14+offset]);
-    this.Defibrillator = convertToBool(valueString[15+offset]);
-    this.Defibrilator_Lagebeschreibung = convertToNull(valueString[16+offset]);
-    this.Gepaeckaufbewahrung = convertToBool(valueString[17+offset]);
-    this.Gepaecktransport = convertToBool(valueString[18+offset]);
-    this.InduktiveHoeranlage = convertToBool(valueString[19+offset]);
-    this.InduktiveHoeranlageStandort = convertToNull(valueString[20+offset]);
-    this.InfoNotrufsaeule = convertToNull(valueString[21+offset]);
-    this.Bahnhofsmission = convertToBool(valueString[22+offset]);
-    this.HaltestelleTotale_Foto = convertToNull(valueString[23+offset]);
-    this.SitzeOderUnterstand_Foto = convertToNull(valueString[24+offset]);
-    this.SitzeOderUnterstandUmgebung_Foto = convertToNull(valueString[25+offset]);
-    this.Fahrplananzeigetafel_Foto = convertToNull(valueString[26+offset]);
-    this.Defibrillator_Foto = convertToNull(valueString[27+offset]);
-    this.Gepaeckaufbewahrung_Foto = convertToNull(valueString[28+offset]);
-    this.InfoNotrufsaeule_Foto = convertToNull(valueString[29+offset]);
-    this.Bahnhofsmision_Foto = convertToNull(valueString[30+offset]);
-    this.BahnhofsmissionWeg_Foto = convertToNull(valueString[31+offset]);
-    this.BahnhofsmissionOeffunungszeiten_Foto = convertToNull(valueString[32+offset]);
-    this.WeitereBilder1_Foto = convertToNull(valueString[33+offset]);
-    this.WeitereBilder2_Foto = convertToNull(valueString[34+offset]);
-    this.WeitereBilder3_Foto = convertToNull(valueString[35+offset]);
+  private void setVariables(CsvRow row) {
+    this.Sitzplaetze = convertToBool(row.get("Sitzplätze"));
+    this.Unterstand = convertToBool(row.get("Unterstand"));
+    this.RollstuhlflaecheImUnterstand = convertToBool(row.get("RollstuhlflächeImUnterstand"));
+    this.Fahrplananzeigetafel = convertToBool(row.get("Fahrplananzeigetafel"));
+    this.Fahrplananzeigetafel_akustisch = convertToBool(row.get("Fahrplananzeigetafel_akustisch"));
+    this.Ansagen_vorhanden = convertToBool(row.get("Ansagen_vorhanden"));
+    this.Defibrillator = convertToBool(row.get("Defibrillator"));
+    this.Defibrilator_Lagebeschreibung = convertToNull(row.get("Defibrillator_Lagebeschreibung"));
+    this.Gepaeckaufbewahrung = convertToBool(row.get("Gepäckaufbewahrung"));
+    this.Gepaecktransport = convertToBool(row.get("Gepäcktransport"));
+    this.InduktiveHoeranlage = convertToBool(row.get("InduktiveHöranlage"));
+    this.InduktiveHoeranlageStandort = convertToNull(row.get("InduktiveHöranlageStandort"));
+    this.InfoNotrufsaeule = convertToNull(row.get("InfoNotrufsäule"));
+    this.Bahnhofsmission = convertToBool(row.get("Bahnhofsmission"));
+    this.HaltestelleTotale_Foto = convertToNull(row.get("HaltestelleTotale_Foto"));
+    this.SitzeOderUnterstand_Foto = convertToNull(row.get("SitzeOderUnterstand_Foto"));
+    this.SitzeOderUnterstandUmgebung_Foto = convertToNull(row.get("SitzeOderUnterstandUmgebung_Foto"));
+    this.Fahrplananzeigetafel_Foto = convertToNull(row.get("Fahrplananzeigetafel_Foto"));
+    this.Defibrillator_Foto = convertToNull(row.get("Defibrillator_Foto"));
+    this.Gepaeckaufbewahrung_Foto = convertToNull(row.get("Gepäckaufbewahrung_Foto"));
+    this.InfoNotrufsaeule_Foto = convertToNull(row.get("InfoNotrufsäule_Foto"));
+    this.Bahnhofsmision_Foto = convertToNull(row.get("Bahnhofsmission_Foto"));
+    this.BahnhofsmissionWeg_Foto = convertToNull(row.get("BahnhofsmissionWeg_Foto"));
+    this.BahnhofsmissionOeffunungszeiten_Foto = convertToNull(row.get("BahnhofsmissionÖffnungszeiten_Foto"));
+    this.WeitereBilder1_Foto = convertToNull(row.get("WeitereBilder1_Foto"));
+    this.WeitereBilder2_Foto = convertToNull(row.get("WeitereBilder2_Foto"));
+    this.WeitereBilder3_Foto = convertToNull(row.get("WeitereBilder3_Foto"));
     this.fotoToShow = this.HaltestelleTotale_Foto;
   }
 

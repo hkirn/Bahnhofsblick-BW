@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class AufzugObject extends ObjectTemplate {
   private int tuerweiteInCm;
@@ -19,25 +18,23 @@ public class AufzugObject extends ObjectTemplate {
   private String fotoEbene2;
   private String fotoEbene3;
 
-  public AufzugObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 19);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public AufzugObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.tuerweiteInCm = convertToInt(valueString[9]);
-    this.kabinenbreiteInCm = convertToInt(valueString[10]);
-    this.kabinenlaengeInCm = convertToInt(valueString[11]);
-    this.verbindungsfunktion = convertToNull(valueString[12]);
-    this.fotoAufzug = convertToNull(valueString[13]);
-    this.fotoAufzugId = convertToNull(valueString[14]);
-    this.fotoStoerungskontakt = convertToNull(valueString[15]);
-    this.fotoEbene1 = convertToNull(valueString[16]);
-    this.fotoEbene2 = convertToNull(valueString[17]);
-    this.fotoEbene3 = convertToNull(valueString[18]);
+  private void setVariables(CsvRow row) {
+    this.tuerweiteInCm = convertToInt(row.get("Tuerweite_cm"));
+    this.kabinenbreiteInCm = convertToInt(row.get("Kabinenbreite_cm"));
+    this.kabinenlaengeInCm = convertToInt(row.get("Kabinenlaenge_cm"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.fotoAufzug = convertToNull(row.get("Aufzug_Foto"));
+    this.fotoAufzugId = convertToNull(row.get("Aufzug_ID_Foto"));
+    this.fotoStoerungskontakt = convertToNull(row.get("Aufzug_Stoerungkontakt_Foto"));
+    this.fotoEbene1 = convertToNull(row.get("Aufzug_Ebene1_Foto"));
+    this.fotoEbene2 = convertToNull(row.get("Aufzug_Ebene2_Foto"));
+    this.fotoEbene3 = convertToNull(row.get("Aufzug_Ebene3_Foto"));
     this.fotoToShow = this.fotoAufzug;
   }
 

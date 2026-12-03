@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class TuerObject extends ObjectTemplate {
   private String tuerart;
@@ -13,19 +12,17 @@ public class TuerObject extends ObjectTemplate {
   private int tuerbreite;
   private String foto;
 
-  public TuerObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 13);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public TuerObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.tuerart = convertToNull(valueString[9]);
-    this.oeffnungsart = convertToNull(valueString[10]);
-    this.tuerbreite = convertToInt(valueString[11]);
-    this.foto = convertToNull(valueString[12]);
+  private void setVariables(CsvRow row) {
+    this.tuerart = convertToNull(row.get("Tuerart"));
+    this.oeffnungsart = convertToNull(row.get("Oeffnungsart"));
+    this.tuerbreite = convertToInt(row.get("Tuerbreite_cm"));
+    this.foto = convertToNull(row.get("Foto"));
     this.fotoToShow = this.foto;
   }
 

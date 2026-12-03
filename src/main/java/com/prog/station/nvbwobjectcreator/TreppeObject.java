@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class TreppeObject extends ObjectTemplate {
   private int anzahlStufen;
@@ -17,23 +16,21 @@ public class TreppeObject extends ObjectTemplate {
   private String verbindungsfunktion;
   private String foto;
 
-  public TreppeObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 17);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public TreppeObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.anzahlStufen = convertToInt(valueString[9]);
-    this.hoeheStufen = convertToInt(valueString[10]);
-    this.handlaufLinks = convertToBool(valueString[11]);
-    this.handlaufRechts = convertToBool(valueString[12]);
-    this.handlaufMittig = convertToBool(valueString[13]);
-    this.fahrradrinne = convertToBool(valueString[14]);
-    this.verbindungsfunktion = convertToNull(valueString[15]);
-    this.foto = convertToNull(valueString[16]);
+  private void setVariables(CsvRow row) {
+    this.anzahlStufen = convertToInt(row.get("AnzahlStufen"));
+    this.hoeheStufen = convertToInt(row.get("Stufenhoehe_cm"));
+    this.handlaufLinks = convertToBool(row.get("Handlauf_links"));
+    this.handlaufRechts = convertToBool(row.get("Handlauf_rechts"));
+    this.handlaufMittig = convertToBool(row.get("Handlauf_mittig"));
+    this.fahrradrinne = convertToBool(row.get("Fahrradrille"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.foto = convertToNull(row.get("Treppe_Foto"));
     this.fotoToShow = this.foto;
   }
 

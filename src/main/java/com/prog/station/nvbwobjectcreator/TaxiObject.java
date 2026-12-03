@@ -5,23 +5,20 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class TaxiObject extends ObjectTemplate {
   private String foto;
   private String fotoWegZurHaltestelle;
 
-  public TaxiObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 11);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public TaxiObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.foto = convertToNull(valueString[9]);
-    this.fotoWegZurHaltestelle = convertToNull(valueString[10]);
+  private void setVariables(CsvRow row) {
+    this.foto = convertToNull(row.get("Taxistand_Foto"));
+    this.fotoWegZurHaltestelle = convertToNull(row.get("TaxistandWegzurHaltestelle_Foto"));
     this.fotoToShow = this.foto;
   }
 

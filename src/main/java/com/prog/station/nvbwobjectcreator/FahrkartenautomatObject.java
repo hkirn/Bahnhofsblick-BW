@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class FahrkartenautomatObject extends ObjectTemplate {
   private String kartenautomatenId;
@@ -13,19 +12,17 @@ public class FahrkartenautomatObject extends ObjectTemplate {
   private String fotoKartenautomat;
   private String fotoTicketvalidator;
 
-  public FahrkartenautomatObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 13);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public FahrkartenautomatObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.kartenautomatenId = convertToNull(valueString[9]);
-    this.entwerterVorhanden = convertToBool(valueString[10]);
-    this.fotoKartenautomat = convertToNull(valueString[11]);
-    this.fotoTicketvalidator = convertToNull(valueString[12]);
+  private void setVariables(CsvRow row) {
+    this.kartenautomatenId = convertToNull(row.get("Kartenautomat_ID"));
+    this.entwerterVorhanden = convertToBool(row.get("Entwerter_vorhanden"));
+    this.fotoKartenautomat = convertToNull(row.get("Kartenautomat_Foto"));
+    this.fotoTicketvalidator = convertToNull(row.get("Ticketvalidator_Foto"));
     this.fotoToShow = this.fotoKartenautomat;
   }
 

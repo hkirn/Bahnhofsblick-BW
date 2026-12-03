@@ -18,29 +18,22 @@ public class ObjectTemplate {
   private String OSM_ID;
   protected String fotoToShow;
 
-  protected void setSameVariables(String[] valueString) {
-    this.ID = convertToNull(valueString[0]);
-    this.HST_DHID = convertToNull(valueString[1]);
-    this.HST_Name = convertToNull(valueString[2]);
-  }
-
-  protected void overwriteIfHaltestelle(String[] valueString) {
-    this.ID = convertToNull(valueString[0]);
-  }
-
-  protected void setSameVariablesWithOffset(String[] valueString, int offset) {
-    this.Datenquelle = convertToNull(valueString[3 + offset]);
-    this.Datenstatus = convertToNull(valueString[4 + offset]);
-    if ((convertToNull(valueString[5 + offset]) == null)
-        || (convertToNull(valueString[6 + offset]) == null)) {
+  /** Reads the columns that every NVBW object dataset has. */
+  protected void setCommonVariables(CsvRow row) {
+    this.ID = convertToNull(row.get("ID"));
+    this.HST_DHID = convertToNull(row.get("HST_DHID"));
+    this.HST_Name = convertToNull(row.get("HST_Name"));
+    this.Datenquelle = convertToNull(row.get("Datenquelle"));
+    this.Datenstatus = convertToNull(row.get("Datenstatus"));
+    this.Longitude = convertToDouble(row.get("Longitude"));
+    this.Latitude = convertToDouble(row.get("Latitude"));
+    if (this.Longitude == 0 || this.Latitude == 0) {
       this.Longitude = 0;
       this.Latitude = 0;
-    } else {
-      this.Longitude = convertToDouble(valueString[5 + offset]);
-      this.Latitude = convertToDouble(valueString[6 + offset]);
     }
-    this.Koordinatenquelle = convertToNull(valueString[7 + offset]);
-    this.OSM_ID = convertToNull(valueString[8 + offset]);
+    this.Koordinatenquelle =
+        convertToNull(row.get("Koordinatenqualität", "Koordinatenquelle"));
+    this.OSM_ID = convertToNull(row.get("OSM_ID"));
   }
 
   protected ObservableList<InfoObject> getInfoTemplate() {
@@ -98,7 +91,11 @@ public class ObjectTemplate {
   }
 
   protected boolean convertToBool(String stringToCovert) {
-    return (stringToCovert.equals("ja")) || stringToCovert.equals("true");
+    if (stringToCovert == null) {
+      return false;
+    }
+    String value = stringToCovert.trim().toLowerCase();
+    return value.equals("ja") || value.equals("true");
   }
 
   protected String convertToNull(String stringToConvert) {
@@ -120,7 +117,13 @@ public class ObjectTemplate {
   protected double convertToDouble(String toConvert) {
     if (convertToNull(toConvert) == null) {
       return 0;
-    } else return Double.parseDouble(toConvert.replace(",", "."));
+    }
+    try {
+      return Double.parseDouble(toConvert.trim().replace(",", "."));
+    } catch (NumberFormatException e) {
+      System.out.println("Kein Zahlenwert in Datensatz " + ID + ": " + toConvert);
+      return 0;
+    }
   }
 
   protected int convertToInt(String toConvert) {

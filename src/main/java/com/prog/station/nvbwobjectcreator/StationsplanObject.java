@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class StationsplanObject extends ObjectTemplate {
   private boolean planTaktil;
@@ -14,20 +13,18 @@ public class StationsplanObject extends ObjectTemplate {
   private String foto;
   private String fotoUmgebung;
 
-  public StationsplanObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 14);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public StationsplanObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.planTaktil = convertToBool(valueString[9]);
-    this.akustischeAusgabe = convertToBool(valueString[10]);
-    this.bodenindikatoren = convertToNull(valueString[11]);
-    this.foto = convertToNull(valueString[12]);
-    this.fotoUmgebung = convertToNull(valueString[13]);
+  private void setVariables(CsvRow row) {
+    this.planTaktil = convertToBool(row.get("PlanTaktil"));
+    this.akustischeAusgabe = convertToBool(row.get("akustischeAusgabe"));
+    this.bodenindikatoren = convertToNull(row.get("Bodenindikatorart"));
+    this.foto = convertToNull(row.get("Foto"));
+    this.fotoUmgebung = convertToNull(row.get("FotoUmgebung"));
     this.fotoToShow = this.foto;
   }
 

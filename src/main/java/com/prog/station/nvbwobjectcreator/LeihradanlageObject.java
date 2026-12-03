@@ -5,25 +5,22 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class LeihradanlageObject extends ObjectTemplate {
   private String anlageArt;
   private String notizen;
   private String foto;
 
-  public LeihradanlageObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 12);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public LeihradanlageObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.anlageArt = convertToNull(valueString[9]);
-    this.notizen = convertToNull(valueString[10]);
-    this.foto = convertToNull(valueString[11]);
+  private void setVariables(CsvRow row) {
+    this.anlageArt = convertToNull(row.get("Anlage_Art"));
+    this.notizen = convertToNull(row.get("Notizen"));
+    this.foto = convertToNull(row.get("Foto"));
     this.fotoToShow = this.foto;
   }
 

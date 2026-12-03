@@ -5,7 +5,6 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.Arrays;
 
 public class RampeObject extends ObjectTemplate {
   private int laengeCm;
@@ -17,23 +16,21 @@ public class RampeObject extends ObjectTemplate {
   private String fotoRichtung1;
   private String fotoRichtung2;
 
-  public RampeObject(String[] valueString) {
-    String[] newValueString = Arrays.copyOf(valueString, 17);
-    setSameVariables(newValueString);
-    setSameVariablesWithOffset(newValueString, 0);
-    setVariables(newValueString);
+  public RampeObject(CsvRow row) {
+    setCommonVariables(row);
+    setVariables(row);
     //System.out.println(this + "angelegt");
   }
 
-  private void setVariables(String[] valueString) {
-    this.laengeCm = convertToInt(valueString[9]);
-    this.breiteCm = convertToInt(valueString[10]);
-    this.laengsneigungProzent = convertToDouble(valueString[11]);
-    this.querneigungProzent = convertToDouble(valueString[12]);
-    this.verbindungsfunktion = convertToNull(valueString[13]);
-    this.fotoRampe = convertToNull(valueString[14]);
-    this.fotoRichtung1 = convertToNull(valueString[15]);
-    this.fotoRichtung2 = convertToNull(valueString[16]);
+  private void setVariables(CsvRow row) {
+    this.laengeCm = convertToInt(row.get("Laenge_cm"));
+    this.breiteCm = convertToInt(row.get("Breite_cm"));
+    this.laengsneigungProzent = convertToDouble(row.get("Laengsneigung_prozent"));
+    this.querneigungProzent = convertToDouble(row.get("Querneigung_prozent"));
+    this.verbindungsfunktion = convertToNull(row.get("Verbindungsfunktion"));
+    this.fotoRampe = convertToNull(row.get("Rampe_Foto"));
+    this.fotoRichtung1 = convertToNull(row.get("Richtung1_Foto"));
+    this.fotoRichtung2 = convertToNull(row.get("Richtung2_Foto"));
     this.fotoToShow = this.fotoRampe;
   }
 
