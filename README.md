@@ -20,12 +20,10 @@ Server oder Clouddienste eingesetzt.
 
 Es wird Java in der Version 17 benötigt.
 
-Die aktuelle JAR-Datei können Sie von der Build-Pipeline herunterladen (Artefakt "Package" des neuesten Laufs):
-https://github.com/hkirn/SimpleOpenDataViewerFx/actions/workflows/maven.yml
-Sie wird unter Linux gebaut und enthält die JavaFX-Bibliotheken für **Linux**. Für Windows oder macOS bauen Sie die JAR-Datei
-selbst auf dem jeweiligen System (siehe [Build aus dem Quellcode](#build-aus-dem-quellcode)).
+**Download:** https://github.com/hkirn/SimpleOpenDataViewerFx/releases/latest – dort gibt es je eine JAR-Datei für
+Windows, Linux und macOS (Intel und Apple-Prozessor). Starten mit `java -jar <Dateiname>.jar`.
 
-Ältere Windows-Pakete (Stand 2022, noch für das damalige Datenformat): https://github.com/hkirn/SimpleOpenDataViewerFx/releases/
+Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht mehr lesen.
 
 Nach dem Start den benötigten Bahnhof auswählen. In der Suchfunktion können Sie nach Ortsnamen und Bahnhofsnamen filtern,
 z. B. "Stuttgart" oder "Schwabstraße".
@@ -74,13 +72,13 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 
 | Datei | Inhalt |
 |---|---|
-| `SimpleOpenDataViewerFx-1.0-SNAPSHOT-jar-with-dependencies.jar` | lauffähiges Programm inkl. JavaFX (ca. 44 MB) |
-| `SimpleOpenDataViewerFx-1.0-SNAPSHOT.jar` | nur der eigene Code, ohne Abhängigkeiten |
+| `SimpleOpenDataViewerFx-<Version>-jar-with-dependencies.jar` | lauffähiges Programm inkl. JavaFX (ca. 44 MB) |
+| `SimpleOpenDataViewerFx-<Version>.jar` | nur der eigene Code, ohne Abhängigkeiten |
 
 Starten:
 
 ```bash
-java -jar target/SimpleOpenDataViewerFx-1.0-SNAPSHOT-jar-with-dependencies.jar
+java -jar target/SimpleOpenDataViewerFx-0.9.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -98,8 +96,13 @@ Nur die Tests:
 mvn test
 ```
 
-**Plattform:** Maven lädt die JavaFX-Bibliotheken für das Betriebssystem, auf dem gebaut wird. Eine unter Linux
-gebaute JAR-Datei läuft deshalb nur unter Linux, eine unter Windows gebaute nur unter Windows usw.
+**Plattform:** JavaFX enthält native Bibliotheken. Maven nimmt standardmäßig die für das Betriebssystem, auf dem
+gebaut wird; eine unter Linux gebaute JAR-Datei läuft also nur unter Linux. Für ein anderes System lässt sich die
+Plattform angeben (`linux`, `win`, `mac` für Intel-Macs, `mac-aarch64` für Macs mit Apple-Prozessor):
+
+```bash
+mvn clean package -Djavafx.platform=win
+```
 
 ### Entwicklung mit IntelliJ IDEA
 
@@ -125,10 +128,26 @@ gebaute JAR-Datei läuft deshalb nur unter Linux, eine unter Windows gebaute nur
 Die CSV-Spalten werden über ihren Namen in der Kopfzeile gelesen. Ändert die NVBW das Format (neue oder umsortierte
 Spalten), bricht das Einlesen nicht ab; die Tests in `DatasetParsingTest` zeigen, welche Felder betroffen sind.
 
-### Continuous Integration
+### Continuous Integration und Releases
 
 Bei jedem Push auf `main` baut [GitHub Actions](.github/workflows/maven.yml) das Projekt mit `mvn -B clean package`,
-führt die Tests aus und stellt die JAR-Datei als Artefakt bereit.
+führt die Tests aus und stellt eine Linux-JAR-Datei als Artefakt bereit.
+
+Ein Release entsteht automatisch über [release.yml](.github/workflows/release.yml), sobald ein Versions-Tag
+gepusht wird:
+
+1. Version in der `pom.xml` setzen, z. B. `0.9.0`.
+2. Release-Notes anlegen: `.github/release-notes/v0.9.0-beta.md` (erste Zeile = Titel des Releases).
+3. Committen und pushen, dann den Tag setzen und pushen:
+
+   ```bash
+   git tag v0.9.0-beta
+   git push origin v0.9.0-beta
+   ```
+
+Der Workflow prüft, ob Tag und Version zusammenpassen, führt die Tests aus, baut je eine JAR-Datei für Linux,
+Windows, macOS (Intel) und macOS (Apple-Prozessor) und legt den Release mit diesen Dateien und einer
+`SHA256SUMS.txt` an. Tags mit Bindestrich (z. B. `-beta`) werden als Pre-Release markiert.
 
 ## Lizenzen
 
