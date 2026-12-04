@@ -8,13 +8,15 @@
 Bahnhöfe in Baden-Württemberg vorab ansehen: Fotos, Lage und Barrierefreiheit aus dem offenen Datensatz
 "Barrierefreiheit an BW-Bahnhöfen" der NVBW / MobiData BW.
 
+**Website:** https://hkirn.github.io
+
 > **In English:** Bahnhofsblick BW is a desktop app (Java/JavaFX) for exploring the accessibility of railway stations in
 > Baden-Württemberg, Germany. It visualises the open dataset
 > ["Barrierefreiheit an BW-Bahnhöfen"](https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen)
 > published by NVBW / MobiData BW: photos, positions on an OpenStreetMap map and details of platforms, elevators,
 > ramps, toilets, parking and bike facilities. Search for a town or station, pick a category and see what the station
-> offers before you travel. The user interface is in German; downloads for Windows, Linux and macOS are on the
-> [releases page](https://github.com/hkirn/Bahnhofsblick-BW/releases) (Java 17 or newer required).
+> offers before you travel. The user interface is in German. Installers for Windows, macOS and Linux (Java included)
+> are on the [releases page](https://github.com/hkirn/Bahnhofsblick-BW/releases). Website: https://hkirn.github.io
 
 *Bis Version 0.9.0 hieß das Projekt "SimpleOpenDataViewerFx".*
 
@@ -81,7 +83,7 @@ B+R und Leihradanlagen enthält.
 
 Da diese Software komplett in Java entwickelt ist, wäre ein Großteil des Codes auch für Android nutzbar.
 
-Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen.
+Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen. Weitere Projekte von mir: https://hkirn.github.io
 
 ## Screenshots
 
