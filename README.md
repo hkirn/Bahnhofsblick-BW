@@ -4,7 +4,7 @@ Bahnhöfe in Baden-Württemberg vorab ansehen: Fotos, Lage und Barrierefreiheit 
 
 *Bis Version 0.9.0 hieß das Projekt "SimpleOpenDataViewerFx".*
 
-Sie wollen als Bahnnutzer ìn Baden-Württemberg sehen, wie der Bahnhof an Ihrem Zielort aussieht? Sie sind vielleicht in der Mobilität
+Sie wollen als Bahnnutzer in Baden-Württemberg sehen, wie der Bahnhof an Ihrem Zielort aussieht? Sie sind vielleicht in der Mobilität
 eingeschränkt und auf einen Aufzug und einen stufenfreien Zugang angewiesen? Oder Sie interessieren sich als Bahnfan für Bahnhöfe? 
 Sind Sie sogar Mitarbeiter der Bahn oder eines Verkehrsverbundes und wollen kurz nachschauen, wie jeder einzelne Bahnhof
 aussieht? Oder Sie sind Pendler und wollen wissen, wo Sie ihr Fahrrad oder ihr Auto abstellen können? Oder wo Sie
@@ -21,23 +21,25 @@ Die Daten werden bei jedem Start der Software neu synchronisiert und die Bilder 
 auf eine dauerhafte Onlineverbindung angewiesen. Die Daten werden direkt von "MobiDataBW" heruntergeladen, es werden keine zusätzlichen
 Server oder Clouddienste eingesetzt.
 
-Es wird Java in der Version 17 benötigt.
+Es wird Java 17 oder neuer benötigt.
 
 **Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es je eine JAR-Datei für
 Windows, Linux und macOS (Intel und Apple-Prozessor). Starten mit `java -jar <Dateiname>.jar`.
 
 Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht mehr lesen.
 
-Nach dem Start den benötigten Bahnhof auswählen. In der Suchfunktion können Sie nach Ortsnamen und Bahnhofsnamen filtern,
-z. B. "Stuttgart" oder "Schwabstraße".
-Nach der Auswahl des ersten Orts führt "Bahnhofsblick BW" eine komplette Synchronisation der Daten durch, es werden ca. 2MB heruntergeladen
-und in eine nutzbare Datenstruktur umgewandelt. Dieser Vorgang kann je nach Bandbreite und Rechenleistung ca. 5-20 Sekunden dauern.
+**Bedienung:**
 
-Nach erfolgreicher Synchronisation können Sie mit den Buttons auf der linken Seite die benötigten Informationen auswählen. Auf der rechten
-Seite werden die Daten dargestellt. Je nach Auswahl sind mehrere Bilder und GPS-Positionen verfügbar.
+1. Rechts im Suchfeld einen Ort oder Bahnhof eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
+   gefiltert.
+2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Bahnhof lädt
+   die Software die Daten herunter (ca. 2 MB); das dauert je nach Verbindung einige Sekunden, eine Ladeanzeige zeigt den
+   Fortschritt.
+3. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
+   anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 
-Bitte beachten Sie, dass der Datensatz im Moment nicht zu jedem Bahnhof Bilder enthält. Die Software zeigt Ihnen dann eine Karte von
-OpenStreetMaps mit der Position des gewählten Objekts an.
+Nicht zu jedem Objekt enthält der Datensatz Fotos. Die Software zeigt dann eine Karte von OpenStreetMap mit der Position
+des gewählten Objekts an.
 
 Diese Software und der genutzte Datensatz können Fehler enthalten. Ich möchte darauf hinweisen, dass ich keinerlei Haftung übernehme.
 Diese Software ist noch in einem sehr frühen Stadium, es können noch Fehler vorhanden sein!
@@ -53,21 +55,27 @@ Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen.
 ## Screenshots
 
 Start mit Bahnhofssuche:
+
 ![Startseite mit Bahnhofsliste und Suchfeld](Screenshots/startscreen.png)
 
 Bahnhof gewählt (hier Lauffen (Neckar)):
+
 ![Bahnhof Lauffen (Neckar) mit Foto und Angaben](Screenshots/bahnhofSelected.png)
 
 Bahnsteig mit Foto:
+
 ![Bahnsteig mit Foto und Angaben](Screenshots/haltesteigSelected.png)
 
 Aufzug mit Foto:
+
 ![Aufzug mit Foto und Angaben](Screenshots/aufzugSelected.png)
 
 Position eines Aufzugs auf der Karte:
+
 ![Kartenansicht mit Position des Aufzugs](Screenshots/positionSelected.png)
 
 Fahrradabstellanlage (B+R):
+
 ![Fahrradabstellanlage mit Foto und Angaben](Screenshots/BuRSelected.png)
 
 Fotos: NVBW, Datensatz "Barrierefreiheit an BW-Bahnhöfen" (dl-de/by-2-0); Karte © OpenStreetMap-Mitwirkende.
