@@ -1,0 +1,79 @@
+# AGENTS.md – Hinweise für KI-Agenten und neue Entwickler
+
+Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Barrierefreiheit an BW-Bahnhöfen"
+(CSV-Dateien, zur Laufzeit von nvbw.de geladen) anzeigt. Nutzerdoku: [README.md](README.md).
+
+## Bauen und Testen
+
+- **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 23), baut
+  `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
+- `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
+- `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.
+- Die App lädt beim Start und bei der ersten Bahnhofswahl Daten aus dem Internet; ohne Netz bleibt die Liste leer.
+- Tests brauchen kein Netz und keine Anzeige. Änderungen an der Oberfläche zusätzlich durch Starten der App prüfen –
+  am besten mit JDK 17 und einem kleinen Skript, das die Szene per `Scene.snapshot` als PNG speichert.
+
+## Aufbau
+
+Ein Java-Modul `io.github.hkirn.bahnhofsblick` ([module-info.java](src/main/java/module-info.java)):
+
+| Paket | Inhalt |
+|---|---|
+| `io.github.hkirn.bahnhofsblick` | `Main` – Startklasse für das JAR (ruft `BahnhofsblickApp.main`) |
+| `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste) |
+| `….model` | `InfoObject`, `LinkObject` – Zeilen für Tabellen/Listen (per `PropertyValueFactory` gelesen, daher exportiert) |
+| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
+
+Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.fxml`, `app.css`),
+`startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte).
+
+## Wichtige Eigenheiten – nicht versehentlich "aufräumen"
+
+- **CSV über Spaltennamen lesen:** Die NVBW fügt immer wieder Spalten ein oder benennt sie um. Felder werden mit
+  `row.get("Spaltenname")` gelesen, nie über die Position. Bei Umbenennungen beide Namen angeben:
+  `row.get("NeuerName", "AlterName")`. Fehlende Spalten liefern `null`, ungültige Zahlen 0 – nicht abstürzen.
+- **Testdaten sind echte Auszüge** in `src/test/resources/io/github/hkirn/bahnhofsblick/data/`, teils mit BOM und
+  Windows-Zeilenenden. `.gitattributes` setzt dafür `-text`; diese Dateien nicht normalisieren.
+- **Tests im Modul:** IntelliJ führt JUnit auf dem Modulpfad aus. Deshalb sind Testklassen und -methoden `public` und
+  rufen in einem `static`-Block `JUnitModuleAccess.ensureReadable()` auf. Neue Testklassen genauso anlegen.
+- **Positionen** sind `geo:lat,lon`-Links (`ObjectTemplate.getPosLink`). `ObjectLoader.toWebViewUrl` macht daraus
+  `map/map.html#lat,lon` (gebündeltes Leaflet 1.9.4 mit OSM-Kacheln).
+- **WebView-Workarounds** (JavaFX 17): `BahnhofsblickApp` setzt `com.sun.webkit.useHTTP2Loader=false` (sonst bleiben
+  Kartenkacheln nach abgebrochenen Ladevorgängen aus), `map.html` setzt `L_DISABLE_3D = true` (sonst bleiben Kacheln
+  grau). Beide nicht entfernen. Die OSM-Einbettungsseite funktioniert nicht (braucht WebGL).
+- **User-Agent:** `MainController` hängt einen App-Namen mit Repo-URL an (OSM Tile Usage Policy) – beibehalten.
+- **Theme:** AtlantaFX **2.0.1** ist die letzte Version für Java 17 (2.1+ braucht Java 21). Farben in `app.css` über
+  die Theme-Variablen (`-color-fg-muted`, `-color-border-default`, …).
+- **Laden im Hintergrund:** `MainController.openStation` lädt alle Objektarten in einem `Task`. Währenddessen sind
+  die Knöpfe gesperrt, weil `StationManager` nicht threadsicher ist. Nichts einbauen, was während des Ladens auf
+  `StationManager` zugreift.
+- `googlebb76cddcf05f88b3.html` im Wurzelverzeichnis ist eine Google-Verifikationsdatei – nicht löschen.
+
+## Neue Objektart oder neues Feld
+
+- **Neues Feld:** in der `*Object`-Klasse mit `row.get(...)` lesen, in `getInfo()` bzw. `getLink()` ausgeben, in
+  `DatasetParsingTest` absichern (bei Bedarf Fixture-Zeile aus der echten CSV ergänzen).
+- **Neue Objektart:** `*Object extends ObjectTemplate` mit Konstruktor `(CsvRow row)`; in `StationManager` Liste,
+  `create*`, `search*ById` und einen `case` in `getObjekteList`; in `ObjectLoader` einen `case` und eine
+  `refresh*`-Methode; in `MainController` Eintrag in `OBJECT_TYPES`, `@FXML`-Button, `onActionBtnDisplay*`,
+  `createButtonList` und `checkObjectListAndActivateButtons`; Button in `main-view.fxml`.
+
+## Konventionen
+
+- Oberflächentexte und Nutzerdoku auf **Deutsch**; Code-Kommentare und Commit-Nachrichten auf **Englisch**.
+- Neue Abhängigkeiten nur mit Lizenzprüfung: Lizenztext nach `licenses/<name>-<version>/`, Eintrag in
+  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), [license.html](src/main/resources/license.html) und der
+  Lizenztabelle der README. `LICENSE`, `THIRD-PARTY-NOTICES.md` und `licenses/` landen über die `pom.xml` im JAR.
+- Nicht ins Repository: `.idea/`, `*.iml`, `target/` (siehe `.gitignore`).
+- Datenquellen sind unter dl-de/by-2-0 (Namensnennung NVBW, Änderungen kennzeichnen) bzw. ODbL (OSM) lizenziert;
+  Fotos/Screenshots mit NVBW-Fotos entsprechend kennzeichnen.
+
+## CI und Releases
+
+- `.github/workflows/maven.yml`: Build und Tests bei jedem Push auf `main`.
+- `.github/workflows/release.yml`: bei einem Tag `v*`. Ablauf: Version in `pom.xml` erhöhen, Release-Notes
+  `.github/release-notes/<tag>.md` anlegen (erste Zeile = Titel), committen, pushen, dann Tag pushen
+  (z. B. `v0.11.0-beta`). Der Workflow prüft Tag gegen Version, baut je ein JAR für Linux, Windows, macOS Intel und
+  macOS Apple Silicon (`-Djavafx.platform=…`) und legt den Release an; Tags mit `-` werden Pre-Releases.
+- Windows- und macOS-JARs werden nur gebaut, nicht automatisch getestet.

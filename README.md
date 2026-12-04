@@ -98,6 +98,8 @@ Fotos: NVBW, Datensatz "Barrierefreiheit an BW-Bahnhöfen" (dl-de/by-2-0); Karte
 
 ## Build aus dem Quellcode
 
+Technische Hinweise für Entwickler und KI-Agenten (Aufbau, Eigenheiten, Konventionen) stehen in [AGENTS.md](AGENTS.md).
+
 ### Voraussetzungen
 
 - JDK 17 (z. B. [OpenJDK 17](https://jdk.java.net/17/) oder Eclipse Temurin 17)
