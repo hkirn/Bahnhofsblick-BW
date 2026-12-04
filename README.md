@@ -44,7 +44,9 @@ des gewählten Objekts an.
 Diese Software und der genutzte Datensatz können Fehler enthalten. Ich möchte darauf hinweisen, dass ich keinerlei Haftung übernehme.
 Diese Software ist noch in einem sehr frühen Stadium, es können noch Fehler vorhanden sein!
 
-Für mich ist das ganze eher ein Lernprojekt, da ich mich gerade zum Softwareentwickler weiter bilde. Diese Software kann
+Entstanden ist das Ganze 2022 als Lernprojekt, als ich mich als Software Engineer weitergebildet habe. Ende 2026 hat das
+Projekt mit Unterstützung von KI ein Facelift bekommen: Anpassung an das aktuelle Datenformat der NVBW, neue Kartenanzeige,
+modernere Oberfläche, Tests und automatische Releases. Diese Software kann
 selbstverständlich auch angepasst werden, es wäre beispielsweise eine Version speziell für Radfahrer möglich, die nur 
 B+R und Leihradanlagen enthält.
 
