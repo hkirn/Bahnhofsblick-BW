@@ -1,5 +1,8 @@
-# SimpleOpenDataViewerFx
-A Simple Viewer for Dataset "bfrk-barrierefreiheit-an-bw-bahnhoefen" from MobiDataBW/NVBW
+# Bahnhofsblick BW
+Bahnhöfe in Baden-Württemberg vorab ansehen: Fotos, Lage und Barrierefreiheit aus dem offenen Datensatz
+"Barrierefreiheit an BW-Bahnhöfen" der NVBW / MobiData BW.
+
+*Bis Version 0.9.0 hieß das Projekt "SimpleOpenDataViewerFx".*
 
 Sie wollen als Bahnnutzer ìn Baden-Württemberg sehen, wie der Bahnhof an Ihrem Zielort aussieht? Sie sind vielleicht in der Mobilität
 eingeschränkt und auf einen Aufzug und einen stufenfreien Zugang angewiesen? Oder Sie interessieren sich als Bahnfan für Bahnhöfe? 
@@ -11,7 +14,7 @@ Auf MobiDataBW existiert dafür ein vollständiger Datensatz, dieser liegt aber 
 für interessierte Menschen, die ihn kurz anschauen wollen, nur eingeschränkt geeignet. Diese Daten müssen also für den
 Menschen aufbereitet und gefiltert werden.
 
-Bei der Software "SimpleOpenDataViewerFx" handelt es sich um eine Software, die den Datensatz "Barrierefreiheit an BW-Bahnhöfen" 
+Bei der Software "Bahnhofsblick BW" handelt es sich um eine Software, die den Datensatz "Barrierefreiheit an BW-Bahnhöfen" 
 (https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen) von "MobiData BW" herunterlädt und diesen visualisiert.
 
 Die Daten werden bei jedem Start der Software neu synchronisiert und die Bilder werden bei Bedarf nachgeladen, die Software ist also 
@@ -20,14 +23,14 @@ Server oder Clouddienste eingesetzt.
 
 Es wird Java in der Version 17 benötigt.
 
-**Download:** https://github.com/hkirn/SimpleOpenDataViewerFx/releases – beim neuesten Release gibt es je eine JAR-Datei für
+**Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es je eine JAR-Datei für
 Windows, Linux und macOS (Intel und Apple-Prozessor). Starten mit `java -jar <Dateiname>.jar`.
 
 Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht mehr lesen.
 
 Nach dem Start den benötigten Bahnhof auswählen. In der Suchfunktion können Sie nach Ortsnamen und Bahnhofsnamen filtern,
 z. B. "Stuttgart" oder "Schwabstraße".
-Nach der Auswahl des ersten Orts führt "OpenDataViewerFx" eine komplette Synchronisation der Daten durch, es werden ca. 2MB heruntergeladen
+Nach der Auswahl des ersten Orts führt "Bahnhofsblick BW" eine komplette Synchronisation der Daten durch, es werden ca. 2MB heruntergeladen
 und in eine nutzbare Datenstruktur umgewandelt. Dieser Vorgang kann je nach Bandbreite und Rechenleistung ca. 5-20 Sekunden dauern.
 
 Nach erfolgreicher Synchronisation können Sie mit den Buttons auf der linken Seite die benötigten Informationen auswählen. Auf der rechten
@@ -72,13 +75,13 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 
 | Datei | Inhalt |
 |---|---|
-| `SimpleOpenDataViewerFx-<Version>-jar-with-dependencies.jar` | lauffähiges Programm inkl. JavaFX (ca. 44 MB) |
-| `SimpleOpenDataViewerFx-<Version>.jar` | nur der eigene Code, ohne Abhängigkeiten |
+| `Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` | lauffähiges Programm inkl. JavaFX (ca. 44 MB) |
+| `Bahnhofsblick-BW-<Version>.jar` | nur der eigene Code, ohne Abhängigkeiten |
 
 Starten:
 
 ```bash
-java -jar target/SimpleOpenDataViewerFx-0.9.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-0.9.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -151,7 +154,7 @@ Windows, macOS (Intel) und macOS (Apple-Prozessor) und legt den Release mit dies
 
 ## Lizenzen
 
-SimpleOpenDataViewerFx steht unter der [MIT-Lizenz](LICENSE).
+Bahnhofsblick BW steht unter der [MIT-Lizenz](LICENSE).
 
 Die verwendeten Daten und mitgelieferten Bibliotheken haben eigene Lizenzen. Eine vollständige Übersicht mit allen
 Lizenztexten steht in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); dieselben Dateien liegen in der JAR-Datei unter

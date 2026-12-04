@@ -27,7 +27,7 @@ public class HaltestelleApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 1500, 900);
         scene.getStylesheets().add(
                 HaltestelleApplication.class.getResource("app.css").toExternalForm());
-        stage.setTitle("SimpleOpenDataViewer – Barrierefreiheit an BW-Bahnhöfen");
+        stage.setTitle("Bahnhofsblick BW – Barrierefreiheit an BW-Bahnhöfen");
         stage.setMinWidth(1200);
         stage.setMinHeight(700);
         stage.setScene(scene);

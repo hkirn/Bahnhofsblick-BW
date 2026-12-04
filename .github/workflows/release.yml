@@ -50,7 +50,7 @@ jobs:
         for target in linux:linux win:windows mac:macos-intel mac-aarch64:macos-apple-silicon; do
           platform=${target%%:*}; name=${target#*:}
           mvn -B -q clean package -DskipTests -Djavafx.platform=$platform
-          cp target/SimpleOpenDataViewerFx-$VERSION-jar-with-dependencies.jar "dist/SimpleOpenDataViewerFx-$TAG-$name.jar"
+          cp target/Bahnhofsblick-BW-$VERSION-jar-with-dependencies.jar "dist/Bahnhofsblick-BW-$TAG-$name.jar"
         done
         (cd dist && sha256sum *.jar > SHA256SUMS.txt)
         ls -l dist

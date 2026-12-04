@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>SimpleOpenDataViewerFx</artifactId>
+    <artifactId>Bahnhofsblick-BW</artifactId>
     <version>0.9.0</version>
-    <name>SimpleOpenDataViewerFx</name>
+    <name>Bahnhofsblick BW</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -1,6 +1,6 @@
 # Drittanbieter-Hinweise
 
-SimpleOpenDataViewerFx selbst steht unter der [MIT-Lizenz](LICENSE).
+Bahnhofsblick BW selbst steht unter der [MIT-Lizenz](LICENSE).
 Dieses Dokument listet alles, was nicht von diesem Projekt stammt: mitgelieferte
 Bibliotheken, zur Laufzeit geladene Daten und Kartendienste.
 

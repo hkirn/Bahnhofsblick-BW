@@ -107,7 +107,7 @@ public class HaltestelleController implements Initializable {
         webView = new WebView();
         // OpenStreetMap's tile usage policy asks applications to identify themselves.
         webView.getEngine().setUserAgent(webView.getEngine().getUserAgent()
-                + " SimpleOpenDataViewerFx (+https://github.com/hkirn/SimpleOpenDataViewerFx)");
+                + " Bahnhofsblick-BW (+https://github.com/hkirn/Bahnhofsblick-BW)");
         URL url = HaltestelleController.class.getResource("/startscreen.html");
         webView.getEngine().load(String.valueOf(url));
         pane_pictureView.getChildren().add(webView);
