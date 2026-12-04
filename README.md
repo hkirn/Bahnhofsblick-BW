@@ -83,7 +83,7 @@ B+R und Leihradanlagen enthält.
 
 Da diese Software komplett in Java entwickelt ist, wäre ein Großteil des Codes auch für Android nutzbar.
 
-Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen. Weitere Projekte von mir: https://hkirn.github.io
+Bei Fragen können Sie mich unter github@kirn-net.de erreichen. Weitere Projekte von mir: https://hkirn.github.io
 
 ## Screenshots
 
