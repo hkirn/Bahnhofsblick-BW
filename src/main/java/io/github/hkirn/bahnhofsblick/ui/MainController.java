@@ -496,6 +496,10 @@ public class MainController implements Initializable {
     protected void createMenuFooter(
             ObservableList<InfoObject> infoObjectsListToShow,
             ObservableList<LinkObject> linkObjectsListToShow) {
+        // replace the detail area of the previously selected object instead of adding another one
+        if (infoDisplay != null) {
+            vboxRight.getChildren().remove(infoDisplay);
+        }
         infoDisplay = new VBox(8);
         VBox.setVgrow(infoDisplay, Priority.ALWAYS);
         vboxRight.getChildren().add(infoDisplay);
