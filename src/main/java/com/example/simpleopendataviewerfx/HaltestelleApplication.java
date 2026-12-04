@@ -1,5 +1,6 @@
 package com.example.simpleopendataviewerfx;
 
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -20,9 +21,15 @@ public class HaltestelleApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        // Flat, modern look for all controls (AtlantaFX theme instead of JavaFX's Modena)
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
         FXMLLoader fxmlLoader = new FXMLLoader(HaltestelleApplication.class.getResource("haltestelle-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1320, 720);
-        stage.setTitle("SimpleOpenDataViewer1");
+        Scene scene = new Scene(fxmlLoader.load(), 1500, 900);
+        scene.getStylesheets().add(
+                HaltestelleApplication.class.getResource("app.css").toExternalForm());
+        stage.setTitle("SimpleOpenDataViewer – Barrierefreiheit an BW-Bahnhöfen");
+        stage.setMinWidth(1200);
+        stage.setMinHeight(700);
         stage.setScene(scene);
         stage.show();
     }

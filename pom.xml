@@ -30,6 +30,12 @@
             <version>17.0.2</version>
         </dependency>
         <dependency>
+            <!-- Theme (CSS). 2.0.1 is the last version that runs on Java 17; 2.1+ needs Java 21 -->
+            <groupId>io.github.mkpaz</groupId>
+            <artifactId>atlantafx-base</artifactId>
+            <version>2.0.1</version>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <version>${junit.version}</version>

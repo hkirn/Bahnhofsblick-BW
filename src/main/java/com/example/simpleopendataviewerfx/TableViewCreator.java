@@ -5,12 +5,13 @@ import com.prog.station.LinkObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.control.Separator;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class TableViewCreator {
@@ -20,51 +21,48 @@ public class TableViewCreator {
         this.controller = controller;
     }
 
+    /**
+     * Station list for the selection. The id (infoType) is not shown, it is only used to look up
+     * the selected station.
+     */
     protected TableView<InfoObject> createStationSelectInfoTableView(
-            ObservableList<InfoObject> listToShow, int hight, VBox positionToDisplay) {
-        String description1stColumn = "Objekt-Id";
-        String description2ndColumn = "Name";
-        String description3stColumn = "Landkreis";
-        String description4thColumn = "Ort";
-        String description5thColumn = "Fotos";
-        String name1stColumn = "infoType";
-        String name2ndColumn = "info";
-        String name3stColumn = "extra1";
-        String name4thColumn = "extra2";
-        String name5thColumn = "extra3";
-        TableView<InfoObject> infoObjectTableView;
+            ObservableList<InfoObject> listToShow, VBox positionToDisplay) {
+        TableColumn<InfoObject, String> townColumn = column("Ort", "extra2");
+        TableColumn<InfoObject, String> nameColumn = column("Name", "info");
+        TableColumn<InfoObject, String> districtColumn = column("Landkreis", "extra1");
+        TableColumn<InfoObject, String> photoColumn = column("Fotos", "extra3");
 
-        TableColumn<InfoObject, String> infoTypeColumn = new TableColumn<>(description1stColumn);
-        infoTypeColumn.setCellValueFactory(new PropertyValueFactory<>(name1stColumn));
-
-        TableColumn<InfoObject, String> infoColumn = new TableColumn<>(description2ndColumn);
-        infoColumn.setCellValueFactory(new PropertyValueFactory<>(name2ndColumn));
-
-        infoObjectTableView = new TableView<>();
-        infoObjectTableView.setPrefSize(400, hight);
-        infoObjectTableView.setItems(listToShow);
-
-        TableColumn<InfoObject, String> extra1 = new TableColumn<>(description3stColumn);
-        extra1.setCellValueFactory(new PropertyValueFactory<>(name3stColumn));
-
-        TableColumn<InfoObject, String> extra2 = new TableColumn<>(description4thColumn);
-        extra2.setCellValueFactory(new PropertyValueFactory<>(name4thColumn));
-
-
-        TableColumn<InfoObject, String> extra3 = new TableColumn<>(description5thColumn);
-        extra3.setCellValueFactory(new PropertyValueFactory<>(name5thColumn));
-
-        infoObjectTableView.getColumns().addAll(infoTypeColumn, extra1, extra2, infoColumn, extra3);
-        extra2.setSortType(TableColumn.SortType.ASCENDING);
-        infoObjectTableView.getSortOrder().add(extra2);
+        TableView<InfoObject> infoObjectTableView = new TableView<>(listToShow);
+        infoObjectTableView.getColumns().addAll(townColumn, nameColumn, districtColumn, photoColumn);
+        infoObjectTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        infoObjectTableView.setPlaceholder(new Label("Kein Bahnhof gefunden"));
+        // relative column widths: Ort 25 %, Name 42 %, Landkreis 23 %, Fotos 10 %
+        townColumn.setMaxWidth(1f * Integer.MAX_VALUE * 25);
+        nameColumn.setMaxWidth(1f * Integer.MAX_VALUE * 42);
+        districtColumn.setMaxWidth(1f * Integer.MAX_VALUE * 23);
+        photoColumn.setMaxWidth(1f * Integer.MAX_VALUE * 10);
+        // Some stations have no town in the dataset: list them after the others
+        townColumn.setComparator((a, b) -> {
+            boolean aEmpty = a == null || a.isBlank();
+            boolean bEmpty = b == null || b.isBlank();
+            if (aEmpty || bEmpty) {
+                return Boolean.compare(aEmpty, bEmpty);
+            }
+            return a.compareToIgnoreCase(b);
+        });
+        townColumn.setSortType(TableColumn.SortType.ASCENDING);
+        infoObjectTableView.getSortOrder().add(townColumn);
         infoObjectTableView.sort();
 
-        Separator separator1 = new Separator();
-        positionToDisplay.getChildren().add(separator1);
+        VBox.setVgrow(infoObjectTableView, Priority.ALWAYS);
         positionToDisplay.getChildren().add(infoObjectTableView);
-        Separator separator2 = new Separator();
-        positionToDisplay.getChildren().add(separator2);
         return infoObjectTableView;
+    }
+
+    private static TableColumn<InfoObject, String> column(String title, String property) {
+        TableColumn<InfoObject, String> column = new TableColumn<>(title);
+        column.setCellValueFactory(new PropertyValueFactory<>(property));
+        return column;
     }
 
     protected TableView<InfoObject> createClickableObjectInfoTableView(
@@ -82,8 +80,10 @@ public class TableViewCreator {
         infoColumn.setCellValueFactory(new PropertyValueFactory<>(name2ndColumn));
 
         infoObjectTableView = new TableView<>();
-        infoObjectTableView.setPrefSize(500, hight);
+        infoObjectTableView.setPrefHeight(hight);
+        infoObjectTableView.setMinHeight(120);
         infoObjectTableView.setItems(listToShow);
+        infoObjectTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         infoObjectTableView.getColumns().addAll(infoTypeColumn, infoColumn);
         infoObjectTableView.getSortOrder().add(infoTypeColumn);
@@ -94,11 +94,7 @@ public class TableViewCreator {
                     controller.loadObject();
                 });
 
-        Separator separator1 = new Separator();
-        positionToDisplay.getChildren().add(separator1);
         positionToDisplay.getChildren().add(infoObjectTableView);
-        Separator separator2 = new Separator();
-        positionToDisplay.getChildren().add(separator2);
         return infoObjectTableView;
     }
 
@@ -117,15 +113,17 @@ public class TableViewCreator {
         infoColumn.setCellValueFactory(new PropertyValueFactory<>(name2ndColumn));
 
         infoObjectTableView = new TableView<>();
-        infoObjectTableView.setPrefSize(400, hight);
+        infoObjectTableView.setPrefHeight(hight);
+        infoObjectTableView.setMinHeight(150);
         infoObjectTableView.setItems(createListWithoutEmptyLines(listToShow));
+        infoObjectTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        infoObjectTableView.setPlaceholder(new Label("Bitte einen Eintrag auswählen"));
+        infoTypeColumn.setMaxWidth(1f * Integer.MAX_VALUE * 40);
+        infoColumn.setMaxWidth(1f * Integer.MAX_VALUE * 60);
 
         infoObjectTableView.getColumns().addAll(infoTypeColumn, infoColumn);
-        Separator separator1 = new Separator();
-        positionToDisplay.getChildren().add(separator1);
+        VBox.setVgrow(infoObjectTableView, Priority.ALWAYS);
         positionToDisplay.getChildren().add(infoObjectTableView);
-        Separator separator2 = new Separator();
-        positionToDisplay.getChildren().add(separator2);
         return infoObjectTableView;
     }
 
@@ -140,19 +138,14 @@ public class TableViewCreator {
         public void updateItem(LinkObject item, boolean empty) {
             super.updateItem(item, empty);
             if (empty || item == null) {
-                textProperty().setValue(null);
+                setText(null);
                 setGraphic(null);
-            } else if (item.getLink() == null) {
-                Button removeButton = new Button("Anzeigen");
-                removeButton.setOnAction((event) -> onActionShow(item, controller));
-                removeButton.setDisable(true);
-                textProperty().setValue("NICHT VORHANDEN " + item.getBezeichnung());
-                setGraphic(removeButton);
             } else {
-                Button removeButton = new Button("Anzeigen");
-                removeButton.setOnAction((event) -> onActionShow(item, controller));
-                textProperty().setValue("" + item.getBezeichnung());
-                setGraphic(removeButton);
+                Button showButton = new Button("Anzeigen");
+                showButton.getStyleClass().add("small");
+                showButton.setOnAction((event) -> onActionShow(item, controller));
+                setText(item.getBezeichnung());
+                setGraphic(showButton);
             }
         }
     }
@@ -163,10 +156,29 @@ public class TableViewCreator {
 
     protected void createLinkListView(
             ObservableList<LinkObject> linkObjects, VBox positionToDisplay) {
-        ListView<LinkObject> linkListView = new ListView<>();
+        if (linkObjects == null) {
+            return; // nothing selected yet
+        }
+        // Only photos and positions that exist; missing ones are not listed
+        ObservableList<LinkObject> available = FXCollections.observableArrayList();
+        for (LinkObject linkObject : linkObjects) {
+            if (linkObject.getLink() != null) {
+                available.add(linkObject);
+            }
+        }
+        Label caption = new Label(available.isEmpty()
+                ? "Keine Fotos oder Position vorhanden"
+                : "Fotos und Position");
+        caption.getStyleClass().add("section-label");
+        ListView<LinkObject> linkListView = new ListView<>(available);
+        linkListView.getStyleClass().add("link-list");
         linkListView.setCellFactory(list -> new LinkCell(controller));
-        linkListView.setItems(linkObjects);
-        positionToDisplay.getChildren().add(linkListView);
+        linkListView.setPrefHeight(Math.min(available.size(), 6) * 40 + 4);
+        linkListView.setMinHeight(available.isEmpty() ? 0 : 84);
+        positionToDisplay.getChildren().add(caption);
+        if (!available.isEmpty()) {
+            positionToDisplay.getChildren().add(linkListView);
+        }
     }
 
     private ObservableList<InfoObject> createListWithoutEmptyLines(ObservableList<InfoObject> list2Convert) {

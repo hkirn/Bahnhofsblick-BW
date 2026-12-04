@@ -13,6 +13,7 @@ im ausgelieferten JAR unter `META-INF/`.
 |---|---|---|---|
 | [OpenJFX / JavaFX](https://openjfx.io/) (`javafx-base`, `-graphics`, `-controls`, `-fxml`, `-web`, `-media`, jeweils mit den nativen Bibliotheken der Zielplattform: Linux, Windows oder macOS) | 17.0.2 | GPL-2.0 mit Classpath Exception | [licenses/javafx-17.0.2/LICENSE](licenses/javafx-17.0.2/LICENSE) |
 | [Leaflet](https://leafletjs.com/) (Kartenanzeige) | 1.9.4 | BSD-2-Clause | [src/main/resources/map/leaflet/LICENSE](src/main/resources/map/leaflet/LICENSE) |
+| [AtlantaFX](https://github.com/mkpaz/atlantafx) (`atlantafx-base`, Theme der Oberfläche) | 2.0.1 | MIT | [licenses/atlantafx-2.0.1/LICENSE](licenses/atlantafx-2.0.1/LICENSE) |
 
 JavaFX enthält seinerseits Komponenten mit eigenen Lizenzen. Ihre Hinweise stammen
 unverändert aus dem Quellcode von JavaFX 17.0.2

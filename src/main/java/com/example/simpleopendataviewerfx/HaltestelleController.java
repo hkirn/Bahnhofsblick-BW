@@ -4,15 +4,19 @@ import com.prog.station.*;
 import com.prog.station.nvbwobjectcreator.*;
 import com.prog.station.InfoObject;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebView;
@@ -81,6 +85,14 @@ public class HaltestelleController implements Initializable {
     private Button btn_license;
     @FXML
     private Label lbl_status;
+    @FXML
+    private ProgressIndicator progress_loading;
+
+    /** All object types of the dataset, as used by StationManager.getObjekteList. */
+    private static final String[] OBJECT_TYPES = {
+            "Haltesteig", "Aufzug", "Engstelle", "Fahrkartenautomat", "Fahrradanlage", "Gleisquerung",
+            "Informationsstelle", "Leihradanlage", "Parkplatz", "Rampe", "Rolltreppe", "Stationsplan",
+            "Taxi", "Toilette", "Treppe", "Tuer", "Verkaufsstelle", "Weg"};
 
     private TableView<InfoObject> infoObjectTableView;
     protected WebView webView;
@@ -100,8 +112,6 @@ public class HaltestelleController implements Initializable {
         webView.getEngine().load(String.valueOf(url));
         pane_pictureView.getChildren().add(webView);
         onActionBtnOtherStationPressed();
-        lbl_status.setText(
-                "Bitte Bahnhof wählen");
         btn_back.setDisable(true);
         objectLoader =
                 new ObjectLoader(
@@ -125,7 +135,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -139,7 +149,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -153,7 +163,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -167,7 +177,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -181,7 +191,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -195,7 +205,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -209,7 +219,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -223,7 +233,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -237,7 +247,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -251,7 +261,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -265,7 +275,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -279,7 +289,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -293,7 +303,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -307,7 +317,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -321,7 +331,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -335,7 +345,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -349,7 +359,7 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
@@ -363,77 +373,118 @@ public class HaltestelleController implements Initializable {
         this.infoObjectTableView =
                 tableViewCreator.createClickableObjectInfoTableView(
                         manager.getObjekteList(this.haltestelleObject.getID(), this.activeObject),
-                        400,
+                        200,
                         vboxRight);
         createMenuFooter(null, null);
     }
 
     @FXML
     protected void onActionBtnOtherStationPressed() {
-        //System.out.println("btn_otherStation pressed...");
         setAllButtonStateDisable(true);
         vboxRight.getChildren().clear();
-        this.infoObjectTableView =
-                tableViewCreator.createStationSelectInfoTableView(
-                        manager.getHaltestelleList(null), 900, vboxRight);
-        createStationViewFooter();
-    }
 
-    private void createStationViewFooter() {
-        Button btnOk = new Button("gewählten Bahnhof anzeigen");
         textFieldSearchStationByTown = new TextField();
-        textFieldSearchStationByTown.setPrefWidth(700);
-        textFieldSearchStationByTown.setPrefHeight(45);
-        textFieldSearchStationByTown.setPromptText("Ortsname, Bahnhofname oder Teil davon eingeben");
-        textFieldSearchStationByTown.setOnAction(new ButtonSearchStationByTownClickHandler());
-        Button btnSearchStationByTown = new Button("Suchen");
-        btnOk.setStyle("-fx-font-weight: bold;");
-        btnSearchStationByTown.setStyle("-fx-font-weight: bold;");
-        btnOk.setPrefSize(210, 50);
-        btnOk.setMinSize(210, 45);
-        btnSearchStationByTown.setPrefSize(100, 50);
-        btnSearchStationByTown.setMinSize(100, 45);
-        btnOk.setOnAction(new ButtonOkClickHandler());
-        btnSearchStationByTown.setOnAction(new ButtonSearchStationByTownClickHandler());
-        HBox buttonHBox = new HBox();
-        vboxRight.getChildren().add(buttonHBox);
-        buttonHBox.getChildren().add(btnOk);
-        buttonHBox.getChildren().add(textFieldSearchStationByTown);
-        buttonHBox.getChildren().add(btnSearchStationByTown);
+        textFieldSearchStationByTown.getStyleClass().add("search-field");
+        textFieldSearchStationByTown.setPromptText("Ort oder Bahnhof suchen, z. B. Stuttgart oder Schwabstraße");
+        vboxRight.getChildren().add(textFieldSearchStationByTown);
+
+        infoObjectTableView =
+                tableViewCreator.createStationSelectInfoTableView(
+                        manager.getHaltestelleList(null), vboxRight);
+        infoObjectTableView.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+                openSelectedStation();
+            }
+        });
+
+        // Live search: the list is filtered while typing
+        textFieldSearchStationByTown.textProperty().addListener((observable, oldText, newText) -> {
+            infoObjectTableView.setItems(manager.getHaltestelleList(newText));
+            infoObjectTableView.sort();
+        });
+        // Enter opens the selected station, or the only one found
+        textFieldSearchStationByTown.setOnAction(event -> {
+            if (infoObjectTableView.getSelectionModel().isEmpty() && infoObjectTableView.getItems().size() == 1) {
+                infoObjectTableView.getSelectionModel().selectFirst();
+            }
+            openSelectedStation();
+        });
+
+        Button btnOk = new Button("Bahnhof anzeigen");
+        btnOk.getStyleClass().add("accent");
+        btnOk.disableProperty().bind(infoObjectTableView.getSelectionModel().selectedItemProperty().isNull());
+        btnOk.setOnAction(event -> openSelectedStation());
+        Label hint = new Label("Bahnhof auswählen und anzeigen (oder doppelt anklicken)");
+        hint.getStyleClass().add("status-label");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox footer = new HBox(8, hint, spacer, btnOk);
+        footer.setAlignment(Pos.CENTER_LEFT);
+        vboxRight.getChildren().add(footer);
+
+        textFieldSearchStationByTown.requestFocus();
     }
 
     @FXML
     protected void onActionBtnBackPressed() {
-        //System.out.println("btnBack pressed");
         objectLoader.refreshStation(haltestelleObject);
     }
 
-    class ButtonOkClickHandler implements EventHandler<ActionEvent> {
-        @Override
-        public void handle(final ActionEvent event) {
-            //System.out.println("btn_ok pressed");
-            if (infoObjectTableView.getSelectionModel().getSelectedItem() != null) {
-                haltestelleObject =
-                        manager.searchById(
-                                infoObjectTableView.getSelectionModel().getSelectedItem().getInfoType());
-                objectLoader.refreshStation(haltestelleObject);
-            }
+    private void openSelectedStation() {
+        InfoObject selected = infoObjectTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            openStation(manager.searchById(selected.getInfoType()));
         }
     }
 
-    class ButtonSearchStationByTownClickHandler implements EventHandler<ActionEvent> {
-        @Override
-        public void handle(final ActionEvent event) {
-            //System.out.println("Button SearchStationByTownClick pressed");
-            //System.out.println("Bahnhof gesucht: " + textFieldSearchStationByTown.getText());
-            //System.out.println("btn_otherStation pressed...");
-            setAllButtonStateDisable(true);
-            vboxRight.getChildren().clear();
-            infoObjectTableView =
-                    tableViewCreator.createStationSelectInfoTableView(
-                            manager.getHaltestelleList(textFieldSearchStationByTown.getText()), 900, vboxRight);
-            createStationViewFooter();
-        }
+    /**
+     * Loads all object lists of the dataset in the background (on first use this downloads the
+     * CSV files), then shows the station. The window stays responsive meanwhile.
+     */
+    private void openStation(HaltestelleObject station) {
+        haltestelleObject = station;
+        setAllButtonStateDisable(true);
+        btn_back.setDisable(true);
+        vboxRight.setDisable(true);
+        lbl_hstName.setText(station.getHST_Name());
+        showLoading("Daten werden geladen …");
+
+        Task<Void> loadTask = new Task<>() {
+            @Override
+            protected Void call() {
+                for (String type : OBJECT_TYPES) {
+                    manager.getObjekteList(station.getID(), type);
+                }
+                return null;
+            }
+        };
+        loadTask.setOnSucceeded(event -> {
+            hideLoading();
+            vboxRight.setDisable(false);
+            objectLoader.refreshStation(station);
+        });
+        loadTask.setOnFailed(event -> {
+            hideLoading();
+            vboxRight.setDisable(false);
+            btn_otherStation.setDisable(false);
+            lbl_status.setText("Die Daten konnten nicht geladen werden.");
+            loadTask.getException().printStackTrace();
+        });
+        Thread loader = new Thread(loadTask, "dataset-loader");
+        loader.setDaemon(true);
+        loader.start();
+    }
+
+    private void showLoading(String text) {
+        progress_loading.setVisible(true);
+        progress_loading.setManaged(true);
+        lbl_status.setText(text);
+    }
+
+    private void hideLoading() {
+        progress_loading.setVisible(false);
+        progress_loading.setManaged(false);
+        lbl_status.setText("");
     }
 
     protected void loadObject() {
@@ -445,12 +496,12 @@ public class HaltestelleController implements Initializable {
     protected void createMenuFooter(
             ObservableList<InfoObject> infoObjectsListToShow,
             ObservableList<LinkObject> linkObjectsListToShow) {
-        infoDisplay = new VBox();
+        infoDisplay = new VBox(8);
+        VBox.setVgrow(infoDisplay, Priority.ALWAYS);
         vboxRight.getChildren().add(infoDisplay);
         tableViewCreator.createInfoObjectInfoTableView(infoObjectsListToShow, 400, infoDisplay);
         tableViewCreator.createLinkListView(linkObjectsListToShow, infoDisplay);
         setAllButtonStateDisable(false);
-        //System.out.println(webView.getEngine().getOnError());
     }
 
     private ArrayList<Button> createButtonList() {

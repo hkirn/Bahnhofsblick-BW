@@ -1,0 +1,47 @@
+/*
+ * Additions to the AtlantaFX theme (PrimerLight). The -color-* variables are defined by the
+ * theme, see https://mkpaz.github.io/atlantafx/
+ */
+
+.root-pane {
+    -fx-background-color: -color-bg-default;
+}
+
+.station-caption {
+    -fx-font-size: 1.6em;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.station-name {
+    -fx-font-size: 1.6em;
+    -fx-font-weight: bold;
+}
+
+.section-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.status-label {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.picture-pane {
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 1;
+}
+
+.object-buttons .button {
+    -fx-min-width: 150;
+}
+
+.search-field {
+    -fx-font-size: 1.1em;
+    -fx-pref-height: 38;
+}
+
+.link-list .list-cell {
+    -fx-padding: 4 8 4 8;
+}

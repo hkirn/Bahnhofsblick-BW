@@ -163,5 +163,6 @@ Lizenztexten steht in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); dieselbe
 | Kartendaten © OpenStreetMap-Mitwirkende | [ODbL](https://opendatacommons.org/licenses/odbl/) |
 | OpenJFX / JavaFX 17.0.2 (im JAR enthalten) | GPL-2.0 mit Classpath Exception; enthaltene Komponenten u. a. LGPL-2.1 |
 | Leaflet 1.9.4 (im JAR enthalten) | BSD-2-Clause |
+| AtlantaFX 2.0.1 (im JAR enthalten) | MIT |
 
 In der App zeigt der Button "Lizenzen" dieselben Informationen an.

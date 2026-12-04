@@ -2,6 +2,7 @@ module com.example.simpleopendataviewerfx {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires atlantafx.base;
 
     opens com.example.simpleopendataviewerfx to javafx.fxml;
     exports com.example.simpleopendataviewerfx;
