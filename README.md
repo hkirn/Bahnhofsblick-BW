@@ -20,22 +20,33 @@ Bahnhöfe in Baden-Württemberg vorab ansehen: Fotos, Lage und Barrierefreiheit 
 
 *Bis Version 0.9.0 hieß das Projekt "SimpleOpenDataViewerFx".*
 
-Sie wollen als Bahnnutzer in Baden-Württemberg sehen, wie der Bahnhof an Ihrem Zielort aussieht? Sie sind vielleicht in der Mobilität
-eingeschränkt und auf einen Aufzug und einen stufenfreien Zugang angewiesen? Oder Sie interessieren sich als Bahnfan für Bahnhöfe? 
-Sind Sie sogar Mitarbeiter der Bahn oder eines Verkehrsverbundes und wollen kurz nachschauen, wie jeder einzelne Bahnhof
-aussieht? Oder Sie sind Pendler und wollen wissen, wo Sie ihr Fahrrad oder ihr Auto abstellen können? Oder wo Sie
-unterwegs an ein Leihrad kommen?
+Gibt es am Zielbahnhof einen Aufzug? Ist der Bahnsteig stufenfrei? Wo kann ich mein Fahrrad abstellen? Bahnhofsblick
+BW beantwortet diese Fragen für alle Bahnhöfe in Baden-Württemberg – mit Fotos, Kartenposition und den Angaben aus
+der offiziellen Erhebung der NVBW.
 
-Auf MobiDataBW existiert dafür ein vollständiger Datensatz, dieser liegt aber in Tabellenform als CSV-Datei vor, und ist 
-für interessierte Menschen, die ihn kurz anschauen wollen, nur eingeschränkt geeignet. Diese Daten müssen also für den
-Menschen aufbereitet und gefiltert werden.
+Die NVBW veröffentlicht diese Daten vollständig als Open Data auf
+[MobiData BW](https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen), allerdings als
+CSV-Tabellen, die sich zum schnellen Nachschauen kaum eignen. Bahnhofsblick lädt die Daten, verknüpft sie und macht
+sie in einer übersichtlichen Oberfläche durchsuchbar.
 
-Bei der Software "Bahnhofsblick BW" handelt es sich um eine Software, die den Datensatz "Barrierefreiheit an BW-Bahnhöfen" 
-(https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen) von "MobiData BW" herunterlädt und diesen visualisiert.
+**Für wen?**
 
-Die Daten werden bei jedem Start der Software neu synchronisiert und die Bilder werden bei Bedarf nachgeladen, die Software ist also 
-auf eine dauerhafte Onlineverbindung angewiesen. Die Daten werden direkt von "MobiDataBW" heruntergeladen, es werden keine zusätzlichen
-Server oder Clouddienste eingesetzt.
+- Reisende mit eingeschränkter Mobilität, die vorher wissen müssen, ob Aufzug und stufenfreier Zugang vorhanden sind
+- Pendler, die einen Parkplatz, eine Fahrradabstellanlage oder ein Leihrad am Bahnhof suchen
+- Mitarbeitende von Bahn und Verkehrsverbünden, die die Ausstattung einer Station schnell nachschlagen wollen
+- Bahninteressierte, die die Bahnhöfe des Landes erkunden möchten
+
+**Funktionen:**
+
+- Suche nach Ort oder Bahnhof mit Filterung beim Tippen
+- Bahnsteige, Aufzüge, Rampen, Treppen, Zugänge, Toiletten, Fahrkartenautomaten, Parkplätze, Fahrradanlagen u. v. m.
+  mit allen Angaben des Datensatzes
+- Fotos der NVBW, und für jedes Objekt die Position auf einer OpenStreetMap-Karte
+- Ort und Landkreis jeder Station aus dem NVBW-Haltestellendatensatz
+
+Die Daten werden bei jedem Start aktuell direkt bei der NVBW abgerufen, Fotos bei Bedarf nachgeladen; eine
+Internetverbindung ist daher erforderlich. Die App benötigt keine Anmeldung und verwendet keine eigenen Server,
+Clouddienste oder Tracking.
 
 **Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es Installer, die Java
 bereits enthalten:
@@ -76,18 +87,21 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 Nicht zu jedem Objekt enthält der Datensatz Fotos. Die Software zeigt dann eine Karte von OpenStreetMap mit der Position
 des gewählten Objekts an.
 
-Diese Software und der genutzte Datensatz können Fehler enthalten. Ich möchte darauf hinweisen, dass ich keinerlei Haftung übernehme.
-Diese Software ist noch in einem sehr frühen Stadium, es können noch Fehler vorhanden sein!
+**Hinweise zu den Daten:** Alle Angaben und Fotos stammen unverändert aus den Datensätzen der NVBW. Sie geben den
+Stand der jeweiligen Erhebung wieder; vor Ort kann sich inzwischen etwas geändert haben, etwa durch Umbauten oder
+einen defekten Aufzug. Für die Richtigkeit der Daten kann daher keine Gewähr übernommen werden. Die Software selbst wird
+gemäß der [MIT-Lizenz](LICENSE) ohne Gewährleistung bereitgestellt.
 
-Entstanden ist das Ganze 2022 als Lernprojekt, als ich mich als Software Engineer weitergebildet habe. Ende 2026 hat das
-Projekt mit Unterstützung von KI ein Facelift bekommen: Anpassung an das aktuelle Datenformat der NVBW, neue Kartenanzeige,
-modernere Oberfläche, Tests und automatische Releases. Diese Software kann
-selbstverständlich auch angepasst werden, es wäre beispielsweise eine Version speziell für Radfahrer möglich, die nur 
-B+R und Leihradanlagen enthält.
+**Hintergrund:** Bahnhofsblick entstand 2022 während meiner Weiterbildung zum Software Engineer. Mit Version 1.0
+(Dezember 2026) habe ich das Projekt KI-gestützt grundlegend überarbeitet: Anpassung an das aktuelle Datenformat der
+NVBW mit robustem Einlesen über Spaltennamen, neue Kartenanzeige mit Leaflet, modernisierte Oberfläche, automatisierte
+Tests sowie ein Release-Prozess, der Installer für Windows, macOS und Linux baut.
 
-Da diese Software komplett in Java entwickelt ist, wäre ein Großteil des Codes auch für Android nutzbar.
-
-Bei Fragen können Sie mich unter github@kirn-net.de erreichen. Weitere Projekte von mir: https://hkirn.github.io
+**Anpassungen:** Die Datenverarbeitung ist von der Oberfläche getrennt und lässt sich für andere Anwendungen
+wiederverwenden, etwa für eine Variante speziell für Radfahrer (nur B+R- und Leihradanlagen), eine Web- oder
+Android-Version oder andere Open-Data-Quellen. Bei Interesse oder Fragen erreichen Sie mich unter github@kirn-net.de;
+Fehler und Vorschläge gern auch als [Issue](https://github.com/hkirn/Bahnhofsblick-BW/issues). Weitere Projekte:
+https://hkirn.github.io
 
 ## Screenshots
 
