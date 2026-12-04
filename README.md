@@ -50,12 +50,27 @@ Da diese Software komplett in Java entwickelt ist, wäre ein Großteil des Codes
 
 Bei Fragen können Sie mich unter sodw@kirn-net.de erreichen.
 
-Screenshots:
-![ScreenShot Startscreen](Screenshots/startscreen.png)
-![ScreenShot Bahnhof gewählt](Screenshots/bahnhofSelected.png)
-![ScreenShot Bahnsteig gewählt](Screenshots/haltesteigSelected.png)
-![ScreenShot Aufzug gewählt](Screenshots/aufzugSelected.png)
-![ScreenShot B+R gewählt](Screenshots/BuRSelected.png)
+## Screenshots
+
+Start mit Bahnhofssuche:
+![Startseite mit Bahnhofsliste und Suchfeld](Screenshots/startscreen.png)
+
+Bahnhof gewählt (hier Lauffen (Neckar)):
+![Bahnhof Lauffen (Neckar) mit Foto und Angaben](Screenshots/bahnhofSelected.png)
+
+Bahnsteig mit Foto:
+![Bahnsteig mit Foto und Angaben](Screenshots/haltesteigSelected.png)
+
+Aufzug mit Foto:
+![Aufzug mit Foto und Angaben](Screenshots/aufzugSelected.png)
+
+Position eines Aufzugs auf der Karte:
+![Kartenansicht mit Position des Aufzugs](Screenshots/positionSelected.png)
+
+Fahrradabstellanlage (B+R):
+![Fahrradabstellanlage mit Foto und Angaben](Screenshots/BuRSelected.png)
+
+Fotos: NVBW, Datensatz "Barrierefreiheit an BW-Bahnhöfen" (dl-de/by-2-0); Karte © OpenStreetMap-Mitwirkende.
 
 ## Build aus dem Quellcode
 
