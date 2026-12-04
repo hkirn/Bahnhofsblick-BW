@@ -4,6 +4,7 @@ import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -28,6 +29,10 @@ public class BahnhofsblickApp extends Application {
         scene.getStylesheets().add(
                 BahnhofsblickApp.class.getResource("app.css").toExternalForm());
         stage.setTitle("Bahnhofsblick BW – Barrierefreiheit an BW-Bahnhöfen");
+        for (String icon : new String[] {"icon-64.png", "icon-256.png"}) {
+            stage.getIcons().add(new Image(
+                    BahnhofsblickApp.class.getResource(icon).toExternalForm()));
+        }
         stage.setMinWidth(1200);
         stage.setMinHeight(700);
         stage.setScene(scene);

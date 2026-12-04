@@ -6,7 +6,7 @@
 
     <groupId>io.github.hkirn</groupId>
     <artifactId>Bahnhofsblick-BW</artifactId>
-    <version>0.10.0</version>
+    <version>0.11.0</version>
     <name>Bahnhofsblick BW</name>
 
     <properties>

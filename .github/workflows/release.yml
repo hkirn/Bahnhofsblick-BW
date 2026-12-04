@@ -1,64 +1,161 @@
 # Creates a GitHub release when a version tag is pushed, e.g.:
-#   git tag v0.9.0-beta && git push origin v0.9.0-beta
+#   git tag v0.11.0-beta && git push origin v0.11.0-beta
 #
-# - the tag must start with "v" + the version from pom.xml (v0.9.0-beta fits 0.9.0)
+# - the tag must start with "v" + the version from pom.xml (v0.11.0-beta fits 0.11.0)
 # - release notes are taken from .github/release-notes/<tag>.md (first line = title)
 # - tags with a "-" (e.g. -beta) become pre-releases
-# - one runnable JAR per platform is attached; JavaFX contains native libraries, so the
-#   platform is selected with -Djavafx.platform (all JARs are built on Linux)
+# - attached files:
+#   - native installers with a bundled Java runtime (jpackage, see packaging/build-installer.sh):
+#     Windows .msi, macOS .dmg (Apple silicon), Linux .deb and .rpm; jpackage cannot cross-build,
+#     so each is built on a runner of its own OS
+#   - one runnable JAR per platform (needs an installed Java 17+); JavaFX contains native
+#     libraries, so the platform is selected with -Djavafx.platform (all JARs are built on Linux)
+#
+# "Run workflow" (workflow_dispatch) builds everything as workflow artifacts without creating a
+# release, to test the build.
 
 name: Release
 
 on:
   push:
     tags: [ 'v*' ]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  check:
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.ref_name }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
     - uses: actions/checkout@v4
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
+    - uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'zulu'
         cache: maven
-
     - name: Check tag, version and release notes
+      id: version
+      env:
+        TAG: ${{ github.ref_name }}
       run: |
         VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
-        echo "pom.xml version: $VERSION, tag: $TAG"
-        case "$TAG" in
-          "v$VERSION"|"v$VERSION"-*) ;;
-          *) echo "::error::Tag $TAG does not match version $VERSION in pom.xml"; exit 1 ;;
-        esac
-        test -f ".github/release-notes/$TAG.md" || { echo "::error::.github/release-notes/$TAG.md is missing"; exit 1; }
-        echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        echo "pom.xml version: $VERSION, ref: $TAG"
+        if [ "${{ github.event_name }}" = "push" ]; then
+          case "$TAG" in
+            "v$VERSION"|"v$VERSION"-*) ;;
+            *) echo "::error::Tag $TAG does not match version $VERSION in pom.xml"; exit 1 ;;
+          esac
+          test -f ".github/release-notes/$TAG.md" || { echo "::error::.github/release-notes/$TAG.md is missing"; exit 1; }
+        fi
     - name: Run tests
       run: mvn -B clean test
 
+  jars:
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      LABEL: ${{ github.event_name == 'push' && github.ref_name || format('v{0}-test', needs.check.outputs.version) }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'zulu'
+        cache: maven
     - name: Build one JAR per platform
       run: |
         mkdir dist
         for target in linux:linux win:windows mac:macos-intel mac-aarch64:macos-apple-silicon; do
           platform=${target%%:*}; name=${target#*:}
           mvn -B -q clean package -DskipTests -Djavafx.platform=$platform
-          cp target/Bahnhofsblick-BW-$VERSION-jar-with-dependencies.jar "dist/Bahnhofsblick-BW-$TAG-$name.jar"
+          cp target/Bahnhofsblick-BW-$VERSION-jar-with-dependencies.jar "dist/Bahnhofsblick-BW-$LABEL-$name.jar"
         done
-        (cd dist && sha256sum *.jar > SHA256SUMS.txt)
         ls -l dist
+    - uses: actions/upload-artifact@v4
+      with:
+        name: jars
+        path: dist/*
 
-    - name: Create release
-      env:
-        GH_TOKEN: ${{ github.token }}
+  installers:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 22.04: the .deb then depends on library names that exist on older and newer
+          # Debian/Ubuntu releases (newer ones provide the old names)
+          - os: ubuntu-22.04
+            suffix: linux
+          - os: windows-latest
+            suffix: windows
+          - os: macos-latest
+            suffix: macos-apple-silicon
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      LABEL: ${{ github.event_name == 'push' && github.ref_name || format('v{0}-test', needs.check.outputs.version) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'zulu'
+        cache: maven
+    - name: Install rpmbuild (Linux)
+      if: runner.os == 'Linux'
+      run: sudo apt-get update -q && sudo apt-get install -y -q rpm
+    - name: Install WiX Toolset 3 (Windows)
+      if: runner.os == 'Windows'
       run: |
+        # jpackage of JDK 17 needs WiX 3 (candle.exe, light.exe)
+        if ! command -v candle.exe >/dev/null; then
+          choco install wixtoolset --version 3.14.1 -y --no-progress
+        fi
+        for dir in "/c/Program Files (x86)"/WiX\ Toolset\ v3*/bin; do
+          if [ -d "$dir" ]; then cygpath -w "$dir" >> "$GITHUB_PATH"; fi
+        done
+    - name: Build JAR for this platform
+      run: mvn -B -q clean package -DskipTests
+    - name: Build installer
+      run: packaging/build-installer.sh "$VERSION" installer
+    - name: Rename installers
+      run: |
+        mkdir dist
+        for f in installer/*; do
+          ext="${f##*.}"
+          cp "$f" "dist/Bahnhofsblick-BW-$LABEL-${{ matrix.suffix }}.$ext"
+        done
+        ls -l dist
+    - uses: actions/upload-artifact@v4
+      with:
+        name: installer-${{ matrix.suffix }}
+        path: dist/*
+
+  release:
+    if: github.event_name == 'push'
+    needs: [ check, jars, installers ]
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        path: dist
+        merge-multiple: true
+    - name: Create release
+      run: |
+        (cd dist && sha256sum * > SHA256SUMS.txt)
+        ls -l dist
         NOTES=".github/release-notes/$TAG.md"
         TITLE=$(head -n 1 "$NOTES" | sed 's/^# *//')
         tail -n +2 "$NOTES" > /tmp/notes.md
