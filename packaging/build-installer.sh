@@ -58,19 +58,9 @@ case "$(uname -s)" in
       --win-per-user-install --win-upgrade-uuid 5b0f3c1e-6a2d-4e8b-9f47-3d1c2a7b8e90
     ;;
   Darwin*)
-    # jpackage on macOS rejects versions starting with 0 ("0.11.0"). Build the app with a
-    # placeholder version, then put the real version into Info.plist, re-sign the bundle
-    # ad hoc (required on Apple silicon after changing it) and build the .dmg from it.
-    APP_DIR="$(mktemp -d)"
-    jpackage --type app-image "${APP[@]}" --app-version 1.0.0 --dest "$APP_DIR" \
-      --name "Bahnhofsblick BW" --icon packaging/icon.icns --mac-package-name "Bahnhofsblick BW"
-    BUNDLE="$APP_DIR/Bahnhofsblick BW.app"
-    plutil -replace CFBundleShortVersionString -string "$VERSION" "$BUNDLE/Contents/Info.plist"
-    plutil -replace CFBundleVersion -string "$VERSION" "$BUNDLE/Contents/Info.plist"
-    codesign --force --deep --sign - "$BUNDLE"
-    jpackage --type dmg "${PACKAGE[@]}" --app-image "$BUNDLE" --app-version 1.0.0 \
-      --name "Bahnhofsblick BW"
-    rm -rf "$APP_DIR"
+    # Note: jpackage on macOS rejects versions starting with 0 (e.g. 0.11.0).
+    jpackage --type dmg "${APP[@]}" "${PACKAGE[@]}" --app-version "$VERSION" --name "Bahnhofsblick BW" \
+      --icon packaging/icon.icns --mac-package-name "Bahnhofsblick BW"
     ;;
   *)
     echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;

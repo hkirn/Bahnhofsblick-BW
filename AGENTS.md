@@ -74,6 +74,14 @@ Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.f
 - `.github/workflows/maven.yml`: Build und Tests bei jedem Push auf `main`.
 - `.github/workflows/release.yml`: bei einem Tag `v*`. Ablauf: Version in `pom.xml` erhöhen, Release-Notes
   `.github/release-notes/<tag>.md` anlegen (erste Zeile = Titel), committen, pushen, dann Tag pushen
-  (z. B. `v0.11.0-beta`). Der Workflow prüft Tag gegen Version, baut je ein JAR für Linux, Windows, macOS Intel und
-  macOS Apple Silicon (`-Djavafx.platform=…`) und legt den Release an; Tags mit `-` werden Pre-Releases.
-- Windows- und macOS-JARs werden nur gebaut, nicht automatisch getestet.
+  (z. B. `v1.1.0`). Der Workflow prüft Tag gegen Version, baut je ein JAR für Linux, Windows, macOS Intel und
+  macOS Apple Silicon (`-Djavafx.platform=…`) sowie native Installer und legt den Release an; Tags mit `-` werden
+  Pre-Releases. *Run workflow* (workflow_dispatch) baut alles nur als Artefakte, ohne Release.
+- **Installer:** `packaging/build-installer.sh` ruft `jpackage` auf (.msi/.dmg/.deb/.rpm, mit per `jlink`
+  abgespeckter Java-17-Laufzeit). `jpackage` baut nur für das laufende System, daher ein Job pro OS. Eigenheiten:
+  Windows braucht WiX Toolset 3; macOS lehnt Versionen mit führender 0 ab; das `.deb` wird auf Ubuntu 22.04 gebaut,
+  damit die Paketabhängigkeiten auch auf älteren Systemen passen; die `--win-upgrade-uuid` nie ändern (sonst
+  installieren Updates doppelt). Braucht die App ein weiteres JDK-Modul, muss es in `MODULES` im Skript ergänzt
+  werden – sonst fehlt es nur in den Installern, nicht beim Start per JAR.
+- Icon: `packaging/icon.{png,ico,icns}`, Fenster-Icon unter `src/main/resources/…/ui/icon-*.png`.
+- Windows- und macOS-Dateien werden nur gebaut, nicht automatisch getestet.

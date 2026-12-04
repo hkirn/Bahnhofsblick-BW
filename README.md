@@ -35,10 +35,25 @@ Die Daten werden bei jedem Start der Software neu synchronisiert und die Bilder 
 auf eine dauerhafte Onlineverbindung angewiesen. Die Daten werden direkt von "MobiDataBW" heruntergeladen, es werden keine zusätzlichen
 Server oder Clouddienste eingesetzt.
 
-Es wird Java 17 oder neuer benötigt.
+**Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es Installer, die Java
+bereits enthalten:
 
-**Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es je eine JAR-Datei für
-Windows, Linux und macOS (Intel und Apple-Prozessor). Starten mit `java -jar <Dateiname>.jar`.
+| System | Datei | Installation |
+|---|---|---|
+| Windows | `…-windows.msi` | Doppelklick, Installation ohne Administratorrechte |
+| macOS (Apple-Prozessor) | `…-macos-apple-silicon.dmg` | Öffnen und die App in den Ordner „Programme“ ziehen |
+| Linux (Debian, Ubuntu) | `…-linux.deb` | `sudo apt install ./<Datei>.deb` |
+| Linux (Fedora, openSUSE) | `…-linux.rpm` | `sudo dnf install ./<Datei>.rpm` |
+
+Die Installer sind nicht signiert. Deshalb warnen Windows und macOS beim ersten Start:
+
+- **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf *Weitere Informationen* und dann
+  *Trotzdem ausführen* klicken.
+- **macOS:** Die App einmal öffnen; wenn sie blockiert wird, unter *Systemeinstellungen → Datenschutz & Sicherheit*
+  auf *Trotzdem öffnen* klicken.
+
+Alternativ gibt es für jedes System (auch Macs mit Intel-Prozessor) eine JAR-Datei. Dafür muss Java 17 oder neuer
+installiert sein; starten mit `java -jar <Dateiname>.jar`.
 
 Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht mehr lesen.
 
@@ -122,7 +137,7 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 Starten:
 
 ```bash
-java -jar target/Bahnhofsblick-BW-0.10.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-1.0.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -181,18 +196,32 @@ führt die Tests aus und stellt eine Linux-JAR-Datei als Artefakt bereit.
 Ein Release entsteht automatisch über [release.yml](.github/workflows/release.yml), sobald ein Versions-Tag
 gepusht wird:
 
-1. Version in der `pom.xml` setzen, z. B. `0.10.0`.
-2. Release-Notes anlegen: `.github/release-notes/v0.10.0-beta.md` (erste Zeile = Titel des Releases).
+1. Version in der `pom.xml` setzen, z. B. `1.1.0`.
+2. Release-Notes anlegen: `.github/release-notes/v1.1.0.md` (erste Zeile = Titel des Releases).
 3. Committen und pushen, dann den Tag setzen und pushen:
 
    ```bash
-   git tag v0.10.0-beta
-   git push origin v0.10.0-beta
+   git tag v1.1.0
+   git push origin v1.1.0
    ```
 
-Der Workflow prüft, ob Tag und Version zusammenpassen, führt die Tests aus, baut je eine JAR-Datei für Linux,
-Windows, macOS (Intel) und macOS (Apple-Prozessor) und legt den Release mit diesen Dateien und einer
-`SHA256SUMS.txt` an. Tags mit Bindestrich (z. B. `-beta`) werden als Pre-Release markiert.
+Der Workflow prüft, ob Tag und Version zusammenpassen, und führt die Tests aus. Dann baut er:
+
+- **Installer mit eingebautem Java** über `jpackage` ([packaging/build-installer.sh](packaging/build-installer.sh)):
+  `.msi` für Windows, `.dmg` für macOS (Apple-Prozessor), `.deb` und `.rpm` für Linux. `jpackage` kann nur für das
+  System bauen, auf dem es läuft; deshalb läuft je ein Job auf einem Windows-, macOS- und Linux-Runner.
+- **JAR-Dateien** für Linux, Windows, macOS (Intel) und macOS (Apple-Prozessor).
+
+Daraus legt er den Release mit einer `SHA256SUMS.txt` an. Tags mit Bindestrich (z. B. `-beta`) werden als
+Pre-Release markiert. Über *Actions → Release → Run workflow* lassen sich alle Dateien zum Testen bauen, ohne dass
+ein Release entsteht (sie liegen dann als Artefakte am Workflow-Lauf).
+
+Installer lokal bauen (nur für das eigene System, mit JDK 17):
+
+```bash
+mvn clean package
+packaging/build-installer.sh 1.0.0 installer
+```
 
 ## Lizenzen
 
