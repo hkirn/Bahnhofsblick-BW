@@ -109,7 +109,7 @@ mvn clean package -Djavafx.platform=win
 
 ### Entwicklung mit IntelliJ IDEA
 
-- Projekt über die `pom.xml` öffnen. Die IntelliJ-Projektdateien (`*.iml`, `.idea/libraries` usw.) werden aus der
+- Projekt über die `pom.xml` öffnen. Die IntelliJ-Projektdateien (`.idea/`, `*.iml`) werden aus der
   `pom.xml` erzeugt und sind deshalb nicht im Repository.
 - Wenn der Build mit `module not found: javafx.graphics` o. ä. fehlschlägt, ist der Maven-Import unvollständig:
   im Maven-Fenster **Reload All Maven Projects** ausführen.
