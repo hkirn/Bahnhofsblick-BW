@@ -1,6 +1,20 @@
 # Bahnhofsblick BW
+
+[![Build](https://github.com/hkirn/Bahnhofsblick-BW/actions/workflows/maven.yml/badge.svg)](https://github.com/hkirn/Bahnhofsblick-BW/actions/workflows/maven.yml)
+[![Release](https://img.shields.io/github/v/release/hkirn/Bahnhofsblick-BW?include_prereleases&label=Release)](https://github.com/hkirn/Bahnhofsblick-BW/releases)
+[![Lizenz: MIT](https://img.shields.io/github/license/hkirn/Bahnhofsblick-BW?label=Lizenz)](LICENSE)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)](https://adoptium.net/)
+
 Bahnhöfe in Baden-Württemberg vorab ansehen: Fotos, Lage und Barrierefreiheit aus dem offenen Datensatz
 "Barrierefreiheit an BW-Bahnhöfen" der NVBW / MobiData BW.
+
+> **In English:** Bahnhofsblick BW is a desktop app (Java/JavaFX) for exploring the accessibility of railway stations in
+> Baden-Württemberg, Germany. It visualises the open dataset
+> ["Barrierefreiheit an BW-Bahnhöfen"](https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen)
+> published by NVBW / MobiData BW: photos, positions on an OpenStreetMap map and details of platforms, elevators,
+> ramps, toilets, parking and bike facilities. Search for a town or station, pick a category and see what the station
+> offers before you travel. The user interface is in German; downloads for Windows, Linux and macOS are on the
+> [releases page](https://github.com/hkirn/Bahnhofsblick-BW/releases) (Java 17 or newer required).
 
 *Bis Version 0.9.0 hieß das Projekt "SimpleOpenDataViewerFx".*
 
@@ -106,7 +120,7 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 Starten:
 
 ```bash
-java -jar target/Bahnhofsblick-BW-0.9.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-0.10.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -165,13 +179,13 @@ führt die Tests aus und stellt eine Linux-JAR-Datei als Artefakt bereit.
 Ein Release entsteht automatisch über [release.yml](.github/workflows/release.yml), sobald ein Versions-Tag
 gepusht wird:
 
-1. Version in der `pom.xml` setzen, z. B. `0.9.0`.
-2. Release-Notes anlegen: `.github/release-notes/v0.9.0-beta.md` (erste Zeile = Titel des Releases).
+1. Version in der `pom.xml` setzen, z. B. `0.10.0`.
+2. Release-Notes anlegen: `.github/release-notes/v0.10.0-beta.md` (erste Zeile = Titel des Releases).
 3. Committen und pushen, dann den Tag setzen und pushen:
 
    ```bash
-   git tag v0.9.0-beta
-   git push origin v0.9.0-beta
+   git tag v0.10.0-beta
+   git push origin v0.10.0-beta
    ```
 
 Der Workflow prüft, ob Tag und Version zusammenpassen, führt die Tests aus, baut je eine JAR-Datei für Linux,
