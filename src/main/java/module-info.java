@@ -1,15 +1,15 @@
-module com.example.simpleopendataviewerfx {
+module io.github.hkirn.bahnhofsblick {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
     requires atlantafx.base;
 
-    opens com.example.simpleopendataviewerfx to javafx.fxml;
-    exports com.example.simpleopendataviewerfx;
-    exports com.prog.station;
-    opens com.prog.station to javafx.fxml;
-    exports com.prog.station.nvbwobjectcreator;
-    opens com.prog.station.nvbwobjectcreator to javafx.fxml;
-    exports com;
-    opens com to javafx.fxml;
+    // start class (Main) and JavaFX application
+    exports io.github.hkirn.bahnhofsblick;
+    exports io.github.hkirn.bahnhofsblick.ui;
+    opens io.github.hkirn.bahnhofsblick.ui to javafx.fxml;
+    // table rows: PropertyValueFactory reads their getters
+    exports io.github.hkirn.bahnhofsblick.model;
+    // reading the NVBW datasets
+    exports io.github.hkirn.bahnhofsblick.data;
 }

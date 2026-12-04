@@ -113,7 +113,7 @@ mvn clean package -Djavafx.platform=win
   `pom.xml` erzeugt und sind deshalb nicht im Repository.
 - Wenn der Build mit `module not found: javafx.graphics` o. ä. fehlschlägt, ist der Maven-Import unvollständig:
   im Maven-Fenster **Reload All Maven Projects** ausführen.
-- Startklasse: `com.example.simpleopendataviewerfx.HaltestelleApplication` (oder `com.Main_1`, die auch für die
+- Startklasse: `io.github.hkirn.bahnhofsblick.ui.BahnhofsblickApp` (oder `io.github.hkirn.bahnhofsblick.Main`, die auch für die
   JAR-Datei verwendet wird).
 - Die Tests lassen sich direkt in IntelliJ starten. Weil das Projekt ein Java-Modul ist (`module-info.java`),
   legt IntelliJ JUnit auf den Modulpfad; dafür sind die Testklassen `public` und rufen
@@ -123,8 +123,9 @@ mvn clean package -Djavafx.platform=win
 
 | Pfad | Inhalt |
 |---|---|
-| `src/main/java/com/prog/station/nvbwobjectcreator` | Einlesen der NVBW-CSV-Dateien (`CsvRow`, `StationManager`) und je eine Klasse pro Objektart |
-| `src/main/java/com/example/simpleopendataviewerfx` | JavaFX-Oberfläche |
+| `src/main/java/io/github/hkirn/bahnhofsblick/data` | Einlesen der NVBW-CSV-Dateien (`CsvRow`, `StationManager`) und je eine Klasse pro Objektart |
+| `src/main/java/io/github/hkirn/bahnhofsblick/model` | Zeilen für Tabellen und Linklisten (`InfoObject`, `LinkObject`) |
+| `src/main/java/io/github/hkirn/bahnhofsblick/ui` | JavaFX-Oberfläche (`BahnhofsblickApp`, `MainController`, `main-view.fxml`) |
 | `src/main/resources/map` | Kartenseite (`map.html`) mit Leaflet |
 | `src/test` | Tests mit Auszügen der echten NVBW-Daten |
 

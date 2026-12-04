@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
+    <groupId>io.github.hkirn</groupId>
     <artifactId>Bahnhofsblick-BW</artifactId>
     <version>0.9.0</version>
     <name>Bahnhofsblick BW</name>
@@ -85,7 +85,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.Main_1</mainClass>
+                            <mainClass>io.github.hkirn.bahnhofsblick.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
@@ -112,7 +112,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.Main_1
+                                io.github.hkirn.bahnhofsblick.Main
                             </mainClass>
                         </configuration>
                     </execution>
