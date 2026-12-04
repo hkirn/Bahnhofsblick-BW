@@ -47,8 +47,12 @@ bereits enthalten:
 | Linux (Debian, Ubuntu) | `…-linux.deb` | `sudo apt install ./<Datei>.deb` |
 | Linux (Fedora, openSUSE) | `…-linux.rpm` | `sudo dnf install ./<Datei>.rpm` |
 
-Die Installer sind nicht signiert. Deshalb warnen Windows und macOS beim ersten Start:
+Die Installer sind nicht signiert. Deshalb warnen Windows und macOS beim Download bzw. ersten Start:
 
+- **Download mit Microsoft Edge:** Edge blockiert die `.msi` mit dem Hinweis, dass sie selten heruntergeladen wird,
+  und bietet zunächst nur *Löschen* an. Abhilfe: in der Download-Liste auf die drei Punkte (*…*) neben der Datei
+  klicken, *Beibehalten* wählen, dann *Mehr anzeigen* und *Trotzdem beibehalten*. Mit einem anderen Browser
+  (z. B. Firefox) tritt das nicht auf.
 - **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf *Weitere Informationen* und dann
   *Trotzdem ausführen* klicken.
 - **macOS:** Die App einmal öffnen; wenn sie blockiert wird, unter *Systemeinstellungen → Datenschutz & Sicherheit*
