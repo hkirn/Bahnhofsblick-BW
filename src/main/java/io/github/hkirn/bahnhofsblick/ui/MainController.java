@@ -3,16 +3,19 @@ package io.github.hkirn.bahnhofsblick.ui;
 import io.github.hkirn.bahnhofsblick.model.*;
 import io.github.hkirn.bahnhofsblick.data.*;
 import io.github.hkirn.bahnhofsblick.model.InfoObject;
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.IndexedCell;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.skin.VirtualFlow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -100,6 +103,10 @@ public class MainController implements Initializable {
     protected String activeObject;
     private ObjectLoader objectLoader;
     private TextField textFieldSearchStationByTown;
+    // The station selection is built once and shown again on "Bahnhof wechseln"
+    private TableView<InfoObject> stationTableView;
+    private HBox stationSelectFooter;
+    private int stationListTopIndex;
 
 
     @Override
@@ -381,17 +388,32 @@ public class MainController implements Initializable {
     @FXML
     protected void onActionBtnOtherStationPressed() {
         setAllButtonStateDisable(true);
-        vboxRight.getChildren().clear();
+        if (stationTableView == null) {
+            createStationSelection();
+        }
+        // Reuse the station list built before, so search text, sort order, selection and
+        // scroll position are the same as when the user left it.
+        vboxRight.getChildren().setAll(textFieldSearchStationByTown, stationTableView, stationSelectFooter);
+        infoObjectTableView = stationTableView;
+        if (stationListTopIndex > 0) {
+            int topIndex = stationListTopIndex;
+            Platform.runLater(() -> stationTableView.scrollTo(topIndex));
+        }
+        textFieldSearchStationByTown.requestFocus();
+    }
+
+    private void createStationSelection() {
+        VBox container = new VBox();
 
         textFieldSearchStationByTown = new TextField();
         textFieldSearchStationByTown.getStyleClass().add("search-field");
         textFieldSearchStationByTown.setPromptText("Ort oder Bahnhof suchen, z. B. Stuttgart oder Schwabstraße");
-        vboxRight.getChildren().add(textFieldSearchStationByTown);
+        container.getChildren().add(textFieldSearchStationByTown);
 
-        infoObjectTableView =
+        stationTableView =
                 tableViewCreator.createStationSelectInfoTableView(
-                        manager.getHaltestelleList(null), vboxRight);
-        infoObjectTableView.setOnMouseClicked(event -> {
+                        manager.getHaltestelleList(null), container);
+        stationTableView.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
                 openSelectedStation();
             }
@@ -399,30 +421,39 @@ public class MainController implements Initializable {
 
         // Live search: the list is filtered while typing
         textFieldSearchStationByTown.textProperty().addListener((observable, oldText, newText) -> {
-            infoObjectTableView.setItems(manager.getHaltestelleList(newText));
-            infoObjectTableView.sort();
+            stationTableView.setItems(manager.getHaltestelleList(newText));
+            stationTableView.sort();
+            stationListTopIndex = 0;
         });
         // Enter opens the selected station, or the only one found
         textFieldSearchStationByTown.setOnAction(event -> {
-            if (infoObjectTableView.getSelectionModel().isEmpty() && infoObjectTableView.getItems().size() == 1) {
-                infoObjectTableView.getSelectionModel().selectFirst();
+            if (stationTableView.getSelectionModel().isEmpty() && stationTableView.getItems().size() == 1) {
+                stationTableView.getSelectionModel().selectFirst();
             }
             openSelectedStation();
         });
 
         Button btnOk = new Button("Bahnhof anzeigen");
         btnOk.getStyleClass().add("accent");
-        btnOk.disableProperty().bind(infoObjectTableView.getSelectionModel().selectedItemProperty().isNull());
+        btnOk.disableProperty().bind(stationTableView.getSelectionModel().selectedItemProperty().isNull());
         btnOk.setOnAction(event -> openSelectedStation());
         Label hint = new Label("Bahnhof auswählen und anzeigen (oder doppelt anklicken)");
         hint.getStyleClass().add("status-label");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox footer = new HBox(8, hint, spacer, btnOk);
-        footer.setAlignment(Pos.CENTER_LEFT);
-        vboxRight.getChildren().add(footer);
+        stationSelectFooter = new HBox(8, hint, spacer, btnOk);
+        stationSelectFooter.setAlignment(Pos.CENTER_LEFT);
+    }
 
-        textFieldSearchStationByTown.requestFocus();
+    /** Index of the first row that is (at least partly) visible in the station list. */
+    private int firstVisibleStationIndex() {
+        if (stationTableView.lookup(".virtual-flow") instanceof VirtualFlow<?> flow) {
+            IndexedCell<?> cell = flow.getFirstVisibleCell();
+            if (cell != null) {
+                return cell.getIndex();
+            }
+        }
+        return 0;
     }
 
     @FXML
@@ -431,8 +462,9 @@ public class MainController implements Initializable {
     }
 
     private void openSelectedStation() {
-        InfoObject selected = infoObjectTableView.getSelectionModel().getSelectedItem();
+        InfoObject selected = stationTableView.getSelectionModel().getSelectedItem();
         if (selected != null) {
+            stationListTopIndex = firstVisibleStationIndex();
             openStation(manager.searchById(selected.getInfoType()));
         }
     }
