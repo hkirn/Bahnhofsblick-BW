@@ -63,7 +63,9 @@
                      <children>
                         <Label styleClass="group-label" text="Service" />
                         <Button maxWidth="Infinity" fx:id="btn_displayVerkaufsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayVerkaufsstelle" text="Verkaufsstelle" />
-                        <Button maxWidth="Infinity" fx:id="btn_displayFahrkartenautomat" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrkartenautomat" text="Fahrkartenautomaten" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayFahrkartenautomat" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrkartenautomat" text="Ticketautomaten">
+                           <tooltip><Tooltip text="Fahrkartenautomaten" /></tooltip>
+                        </Button>
                         <Button maxWidth="Infinity" fx:id="btn_displayInformationsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayInformationsstelle" text="Informationsstelle" />
                         <Button maxWidth="Infinity" fx:id="btn_displayToilette" mnemonicParsing="false" onAction="#onActionBtnDisplayToilette" text="Toilette" />
                         <Button maxWidth="Infinity" fx:id="btn_displayStationsplan" mnemonicParsing="false" onAction="#onActionBtnDisplayStationsplan" text="Stationsplan" />

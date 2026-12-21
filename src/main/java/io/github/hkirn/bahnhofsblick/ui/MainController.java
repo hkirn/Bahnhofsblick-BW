@@ -26,6 +26,8 @@ import javafx.scene.web.WebView;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
@@ -565,72 +567,57 @@ public class MainController implements Initializable {
     }
 
     void setAllButtonStateDisable(boolean state) {
+        for (Button button : createButtonList()) {
+            button.setDisable(true);
+        }
         if (state) {
-            for (Button button : createButtonList()) {
-                button.setDisable(true);
-            }
+            // no station shown: plain labels without the counts of the previous station
+            objectTypeButtons().forEach((type, button) -> button.setText(baseText(button)));
         } else {
-            for (Button button : createButtonList()) {
-                button.setDisable(true);
-            }
             checkObjectListAndActivateButtons();
             lbl_status.setText("");
         }
     }
 
+    /** The object type buttons, keyed by the object type of StationManager.getObjekteList. */
+    private Map<String, Button> objectTypeButtons() {
+        Map<String, Button> buttons = new LinkedHashMap<>();
+        buttons.put("Haltesteig", btn_displayHaltesteig);
+        buttons.put("Aufzug", btn_displayAufzug);
+        buttons.put("Engstelle", btn_displayEngstelle);
+        buttons.put("Fahrkartenautomat", btn_displayFahrkartenautomat);
+        buttons.put("Fahrradanlage", btn_displayFahrradanlage);
+        buttons.put("Gleisquerung", btn_displayGleisquerung);
+        buttons.put("Informationsstelle", btn_displayInformationsstelle);
+        buttons.put("Leihradanlage", btn_displayLeihradanlage);
+        buttons.put("Parkplatz", btn_displayParkplatz);
+        buttons.put("Rampe", btn_displayRampe);
+        buttons.put("Rolltreppe", btn_displayRolltreppe);
+        buttons.put("Stationsplan", btn_displayStationsplan);
+        buttons.put("Taxi", btn_displayTaxi);
+        buttons.put("Toilette", btn_displayToilette);
+        buttons.put("Treppe", btn_displayTreppe);
+        buttons.put("Tuer", btn_displayTuer);
+        buttons.put("Verkaufsstelle", btn_displayVerkaufsstelle);
+        buttons.put("Weg", btn_displayWeg);
+        return buttons;
+    }
+
+    /** The label from the FXML, without a count; remembered on first use. */
+    private static String baseText(Button button) {
+        return (String) button.getProperties().computeIfAbsent("baseText", key -> button.getText());
+    }
+
+    /**
+     * Shows how many objects of each type the station has, e.g. "Aufzug (3)", and enables the
+     * buttons of the types that exist. "Bahnsteige" stays enabled, it also shows the station.
+     */
     private void checkObjectListAndActivateButtons() {
-        btn_displayHaltesteig.setDisable(false);
-        if (manager.getObjekteList(haltestelleObject.getID(), "Aufzug").size() > 0) {
-            btn_displayAufzug.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Engstelle").size() > 0) {
-            btn_displayEngstelle.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Fahrkartenautomat").size() > 0) {
-            btn_displayFahrkartenautomat.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Fahrradanlage").size() > 0) {
-            btn_displayFahrradanlage.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Gleisquerung").size() > 0) {
-            btn_displayGleisquerung.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Informationsstelle").size() > 0) {
-            btn_displayInformationsstelle.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Leihradanlage").size() > 0) {
-            btn_displayLeihradanlage.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Parkplatz").size() > 0) {
-            btn_displayParkplatz.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Rampe").size() > 0) {
-            btn_displayRampe.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Rolltreppe").size() > 0) {
-            btn_displayRolltreppe.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Stationsplan").size() > 0) {
-            btn_displayStationsplan.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Taxi").size() > 0) {
-            btn_displayTaxi.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Toilette").size() > 0) {
-            btn_displayToilette.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Treppe").size() > 0) {
-            btn_displayTreppe.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Tuer").size() > 0) {
-            btn_displayTuer.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Verkaufsstelle").size() > 0) {
-            btn_displayVerkaufsstelle.setDisable(false);
-        }
-        if (manager.getObjekteList(haltestelleObject.getID(), "Weg").size() > 0) {
-            btn_displayWeg.setDisable(false);
-        }
+        objectTypeButtons().forEach((type, button) -> {
+            int count = manager.getObjekteList(haltestelleObject.getID(), type).size();
+            button.setText(count > 0 ? baseText(button) + " (" + count + ")" : baseText(button));
+            button.setDisable(count == 0 && !type.equals("Haltesteig"));
+        });
         btn_otherStation.setDisable(false);
         btn_back.setDisable(false);
     }
