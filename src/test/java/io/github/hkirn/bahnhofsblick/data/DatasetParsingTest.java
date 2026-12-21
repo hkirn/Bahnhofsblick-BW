@@ -72,12 +72,12 @@ public class DatasetParsingTest {
     assertEquals("n8118248486", info(infos, "OSM-ID"));
     assertEquals("100", info(infos, "Türweite in cm"));
     assertEquals("93", info(infos, "Kabinenbreite in cm"));
-    assertEquals("220", info(infos, "Kabinenlaenge in cm"));
+    assertEquals("220", info(infos, "Kabinenlänge in cm"));
 
     List<LinkObject> links = aufzug.getLink();
     assertTrue(link(links, "Foto Aufzug").endsWith("267a590c-ea40-4505-98e0-28b5f0505612.jpg"));
     assertNull(link(links, "Foto Aufzug Ebene 3"));
-    assertEquals("geo:49.2021596,9.2288334", link(links, "Objektposition OpenStreetMaps"));
+    assertEquals("geo:49.2021596,9.2288334", link(links, "Objektposition OpenStreetMap"));
   }
 
   @Test

@@ -42,16 +42,16 @@ public class AufzugObject extends ObjectTemplate {
     ObservableList<InfoObject> info = getInfoTemplate();
     info.add(new InfoObject("Türweite in cm", "" + this.tuerweiteInCm));
     info.add(new InfoObject("Kabinenbreite in cm", "" + this.kabinenbreiteInCm));
-    info.add(new InfoObject("Kabinenlaenge in cm", "" + this.kabinenlaengeInCm));
+    info.add(new InfoObject("Kabinenlänge in cm", "" + this.kabinenlaengeInCm));
     info.add(new InfoObject("Verbindungsfunktion", this.verbindungsfunktion));
     return info;
   }
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Aufzug", fotoAufzug));
-    link.add(new LinkObject("Foto Aufzug-Id", fotoAufzugId));
+    link.add(new LinkObject("Foto Aufzug-ID", fotoAufzugId));
     link.add(new LinkObject("Foto Störungskontaktdaten", fotoStoerungskontakt));
     link.add(new LinkObject("Foto Aufzug Ebene 1", fotoEbene1));
     link.add(new LinkObject("Foto Aufzug Ebene 2", fotoEbene2));

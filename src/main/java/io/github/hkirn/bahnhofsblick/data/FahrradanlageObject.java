@@ -54,17 +54,17 @@ public class FahrradanlageObject extends ObjectTemplate {
     info.add(new InfoObject("Beleuchtet", boolToString(beleuchtet)));
     info.add(new InfoObject("Kostenpflichtig", boolToString(kostenpflichtig)));
     info.add(new InfoObject("Notiz kostenpflichtig", notizKostenpflichtig));
-    info.add(new InfoObject("Weg zu Anlage anfahrbar", boolToString(wegZurAnlageAnfahrbar)));
+    info.add(new InfoObject("Weg zur Anlage anfahrbar", boolToString(wegZurAnlageAnfahrbar)));
     info.add(new InfoObject("Notizen", notizen));
     return info;
   }
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Anlage", fotoAnlage));
     link.add(new LinkObject("Weg zur Anlage", fotoWegzurAnlage));
-    link.add(new LinkObject("Foto Hinderniss Zufahrt", fotoHindernissZufahrt));
+    link.add(new LinkObject("Foto Hindernis Zufahrt", fotoHindernissZufahrt));
     link.add(new LinkObject("Foto Besonderheiten", fotoBesonderheiten));
     return link;
   }

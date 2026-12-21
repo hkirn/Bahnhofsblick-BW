@@ -59,7 +59,7 @@ public class WegObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Weg", this.foto));
     link.add(new LinkObject("Foto in Richtung 1", this.fotoRichtung1));
     link.add(new LinkObject("Foto in Richtung 2", this.fotoRichtung2));

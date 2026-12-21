@@ -6,7 +6,7 @@ Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Ba
 ## Bauen und Testen
 
 - **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
-- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 23), baut
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 26), baut
   `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
 - `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
 - `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.
@@ -23,7 +23,7 @@ Ein Java-Modul `io.github.hkirn.bahnhofsblick` ([module-info.java](src/main/java
 | `io.github.hkirn.bahnhofsblick` | `Main` – Startklasse für das JAR (ruft `BahnhofsblickApp.main`) |
 | `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste) |
 | `….model` | `InfoObject`, `LinkObject` – Zeilen für Tabellen/Listen (per `PropertyValueFactory` gelesen, daher exportiert) |
-| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
+| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
 
 Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.fxml`, `app.css`),
 `startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte).

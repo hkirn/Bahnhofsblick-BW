@@ -38,7 +38,7 @@ public class StationsplanObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Plan", this.foto));
     link.add(new LinkObject("Foto Umgebung", this.fotoUmgebung));
     return link;

@@ -28,14 +28,14 @@ public class FahrkartenautomatObject extends ObjectTemplate {
 
   public ObservableList<InfoObject> getInfo() {
     ObservableList<InfoObject> info = getInfoTemplate();
-    info.add(new InfoObject("Fahrkartenautomat Id", this.kartenautomatenId));
+    info.add(new InfoObject("Fahrkartenautomat ID", this.kartenautomatenId));
     info.add(new InfoObject("Entwerter vorhanden", boolToString(this.entwerterVorhanden)));
     return info;
   }
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Fahrkartenautomat", this.fotoKartenautomat));
     link.add(new LinkObject("Foto Ticketvalidator", this.fotoTicketvalidator));
     return link;

@@ -1,8 +1,10 @@
 package io.github.hkirn.bahnhofsblick.ui;
 
+import io.github.hkirn.bahnhofsblick.data.ValueLabels;
 import io.github.hkirn.bahnhofsblick.model.InfoObject;
 import io.github.hkirn.bahnhofsblick.model.LinkObject;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
@@ -75,14 +77,15 @@ public class TableViewCreator {
         String description1stColumn = "Objekt-Id";
         String description2ndColumn = "Bezeichnung";
         String name1stColumn = "infoType";
-        String name2ndColumn = "info";
         TableView<InfoObject> infoObjectTableView;
 
         TableColumn<InfoObject, String> infoTypeColumn = new TableColumn<>(description1stColumn);
         infoTypeColumn.setCellValueFactory(new PropertyValueFactory<>(name1stColumn));
 
         TableColumn<InfoObject, String> infoColumn = new TableColumn<>(description2ndColumn);
-        infoColumn.setCellValueFactory(new PropertyValueFactory<>(name2ndColumn));
+        // coded values of the dataset (e.g. Anlagentyp of a Fahrradanlage) as readable text
+        infoColumn.setCellValueFactory(
+                cell -> new SimpleStringProperty(ValueLabels.readable(cell.getValue().getInfo())));
 
         infoObjectTableView = new TableView<>();
         infoObjectTableView.setPrefHeight(hight);
@@ -230,7 +233,8 @@ public class TableViewCreator {
         }
         for (InfoObject infoObject : list2Convert) {
             if ((infoObject.getInfo() != null) && (!infoObject.getInfo().trim().equals("")) && (!infoObject.getInfo().trim().equals("0"))) {
-                listToReturn.add(infoObject);
+                // coded values of the dataset (e.g. "keine_Beleuchtung") as readable text
+                listToReturn.add(new InfoObject(infoObject.getInfoType(), ValueLabels.readable(infoObject.getInfo())));
             }
         }
         return listToReturn;

@@ -38,14 +38,14 @@ public class RolltreppeObject extends ObjectTemplate {
     ObservableList<InfoObject> info = getInfoTemplate();
     info.add(new InfoObject("Transportrichtung", this.transportrichtung));
     info.add(new InfoObject("Laufrichtung kann wechseln", boolToString(this.wechselnd)));
-    info.add(new InfoObject("Laufzeit in sec", "" + this.laufzeit));
+    info.add(new InfoObject("Laufzeit in s", "" + this.laufzeit));
     info.add(new InfoObject("Verbindungsfunktion", this.verbindungsfunktion));
     return info;
   }
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Rolltreppe", this.fotoRolltreppe));
     link.add(new LinkObject("Foto ID Rolltreppe", this.fotoRolltreppeId));
     link.add(new LinkObject("Foto Rolltreppe Richtung 1", this.fotoRolltreppeRichtung1));

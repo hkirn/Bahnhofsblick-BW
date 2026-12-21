@@ -105,19 +105,19 @@ public class HaltestelleObject extends ObjectTemplate {
     info.add(new InfoObject("Sitzplätze", boolToString(Sitzplaetze)));
     info.add(new InfoObject("Unterstand", boolToString(Unterstand)));
     info.add(
-        new InfoObject("Rollstuhlfäche Unterstand", boolToString(RollstuhlflaecheImUnterstand)));
+        new InfoObject("Rollstuhlfläche Unterstand", boolToString(RollstuhlflaecheImUnterstand)));
     info.add(new InfoObject("Fahrplananzeigetafel", boolToString(Fahrplananzeigetafel)));
     info.add(
         new InfoObject(
-            "Fahrplananzeigetafel akkustisch", boolToString(Fahrplananzeigetafel_akustisch)));
+            "Fahrplananzeigetafel akustisch", boolToString(Fahrplananzeigetafel_akustisch)));
     info.add(new InfoObject("Ansagen vorhanden", boolToString(Ansagen_vorhanden)));
     info.add(new InfoObject("Defibrillator vorhanden", boolToString(Defibrillator)));
     info.add(new InfoObject("Defibrillator Lagebeschreibung", Defibrilator_Lagebeschreibung));
-    info.add(new InfoObject("Gepäckaufbewahrung:", boolToString(Gepaeckaufbewahrung)));
+    info.add(new InfoObject("Gepäckaufbewahrung", boolToString(Gepaeckaufbewahrung)));
     info.add(new InfoObject("Gepäcktransport", boolToString(Gepaecktransport)));
     info.add(new InfoObject("induktive Höranlage", boolToString(InduktiveHoeranlage)));
     info.add(new InfoObject("Standort induktive Höranlage", InduktiveHoeranlageStandort));
-    info.add(new InfoObject("Info Notrufsäule", InfoNotrufsaeule));
+    info.add(new InfoObject("Info-/Notrufsäule", InfoNotrufsaeule));
     info.add(new InfoObject("Bahnhofsmission", boolToString(Bahnhofsmission)));
     return info;
   }
@@ -130,16 +130,16 @@ public class HaltestelleObject extends ObjectTemplate {
     link.add(new LinkObject("Fahrplananzeigetafel", Fahrplananzeigetafel_Foto));
     link.add(new LinkObject("Defibrillator Foto", Defibrillator_Foto));
     link.add(new LinkObject("Gepäckaufbewahrung Foto", Gepaeckaufbewahrung_Foto));
-    link.add(new LinkObject("Info-/Notrufsäule Foto", InfoNotrufsaeule_Foto));
+    link.add(new LinkObject("Foto Info-/Notrufsäule", InfoNotrufsaeule_Foto));
     link.add(new LinkObject("Bahnhofsmission Foto", Bahnhofsmision_Foto));
     link.add(new LinkObject("Weg zu Bahnhofsmission Foto", BahnhofsmissionWeg_Foto));
     link.add(
         new LinkObject(
-            "Bahnhofsmission Öffnungszeiten Foto:", BahnhofsmissionOeffunungszeiten_Foto));
+            "Bahnhofsmission Öffnungszeiten Foto", BahnhofsmissionOeffunungszeiten_Foto));
     link.add(new LinkObject("Weiteres Foto 1", WeitereBilder1_Foto));
     link.add(new LinkObject("Weiteres Foto 2", WeitereBilder2_Foto));
     link.add(new LinkObject("Weiteres Foto 3", WeitereBilder3_Foto));
-    link.add(new LinkObject("Haltestellenposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Haltestellenposition OpenStreetMap", getPosLink(getPos())));
     return link;
   }
 }

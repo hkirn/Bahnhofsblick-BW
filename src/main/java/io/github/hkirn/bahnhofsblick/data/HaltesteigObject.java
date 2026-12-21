@@ -169,7 +169,7 @@ public class HaltesteigObject extends ObjectTemplate {
     info.add(new InfoObject("Steigname", steig_Name));
     info.add(new InfoObject("Bodenbelag", bodenbelag));
     info.add(new InfoObject("Steigtyp", steigtyp));
-    info.add(new InfoObject("Hochboardart", hochboardart));
+    info.add(new InfoObject("Hochbordart", hochboardart));
     info.add(new InfoObject("Steiglänge in m", "" + steiglaenge_m));
     info.add(new InfoObject("Steigbreite in cm", "" + steigbreite_cm));
     info.add(new InfoObject("Engste Stelle in cm", "" + steigbreiteEngstelle_cm));
@@ -188,7 +188,7 @@ public class HaltesteigObject extends ObjectTemplate {
             "Rollstuhlfläche im Unterstand", rollstuhlflaecheImUnterstand));
     info.add(
         new InfoObject("Unterstand Kontrastelemente", boolToString(unterstandKontrastelemente)));
-    info.add(new InfoObject("Unterstand Wände bodennahn", boolToString(unterstandWaendeBodennah)));
+    info.add(new InfoObject("Unterstand Wände bodennah", boolToString(unterstandWaendeBodennah)));
     info.add(new InfoObject("Sitzplätze Summe", "" + sitzplaetzeSumme));
     info.add(new InfoObject("Abfallbehälter", boolToString(abfallbehaelter)));
     info.add(new InfoObject("Uhr", boolToString(uhr)));
@@ -202,7 +202,7 @@ public class HaltesteigObject extends ObjectTemplate {
     info.add(new InfoObject("Fahrgastinfo korrekte Höhe", fahrgastinfoKorrekteHoehe));
     info.add(new InfoObject("Fahrgastinfo barrierefrei", fahrgastinfoBarrierefrei));
     info.add(new InfoObject("Ansagen vorhanden", boolToString(ansagenVorhanden)));
-    info.add(new InfoObject("Info/Notrufsäule", infoNotrufSaeule));
+    info.add(new InfoObject("Info-/Notrufsäule", infoNotrufSaeule));
     info.add(new InfoObject("Mobile Rampe vorhanden", boolToString(mobileRampe)));
     info.add(new InfoObject("Mobile Rampe Länge in cm", "" + mobileRampeLaengeCm));
     info.add(new InfoObject("Mobile Rampe Tragfähigkeit kg", "" + mobileRampeTragfaehigkeitKg));
@@ -215,15 +215,15 @@ public class HaltesteigObject extends ObjectTemplate {
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
 
-    link.add(new LinkObject("Haltesteigposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Haltesteigposition OpenStreetMap", getPosLink(getPos())));
     link.add(
         new LinkObject(
-            "Position Fahrkartenautomat OpenStreetMaps", getPosLink(posFahrkartenautomat)));
+            "Position Fahrkartenautomat OpenStreetMap", getPosLink(posFahrkartenautomat)));
     link.add(new LinkObject("Foto Bahnsteig Richtung 1", fotoSteig));
     link.add(new LinkObject("Foto Bahnsteig Richtung 2", fotoSteig2));
-    link.add(new LinkObject("Foto von Steig Gegenüber", fotoSteigGegenueber));
+    link.add(new LinkObject("Foto vom Steig gegenüber", fotoSteigGegenueber));
     link.add(new LinkObject("Foto sonstiger Steigtyp", fotoSonstigerSteigtyp));
-    link.add(new LinkObject("Foto Hochboardart sonstiges", fotoHochboardartSonstiges));
+    link.add(new LinkObject("Foto Hochbordart sonstiges", fotoHochboardartSonstiges));
     link.add(new LinkObject("Foto Steigbreite", fotoSteigbreite));
     link.add(new LinkObject("Foto Steigbreite Engstelle", fotoSteigbreiteEngstelle));
     link.add(
@@ -241,7 +241,7 @@ public class HaltesteigObject extends ObjectTemplate {
     link.add(new LinkObject("Foto Fahrzielanzeiger", fotoFahrzielanzeiger));
     link.add(
         new LinkObject("Foto Fahrgastinfo nicht barrierefrei", fotoFahrgastinfoNichtBarrierefrei));
-    link.add(new LinkObject("Foto Info/Notrufsäule", fotoInfoNotrufsaeule));
+    link.add(new LinkObject("Foto Info-/Notrufsäule", fotoInfoNotrufsaeule));
     link.add(new LinkObject("Foto Mobile Rampe", fotoMobileRampeLage));
     link.add(new LinkObject("Foto Hublift", fotoHubliftLage));
     link.add(new LinkObject("Foto Zuwegung von", fotoZuwegungVon));

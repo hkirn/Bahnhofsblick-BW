@@ -43,10 +43,10 @@ public class InformationsstelleObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Informationsstelle", this.fotoInfostelle));
     link.add(new LinkObject("Foto Eingang Informationsstelle", this.fotoInfostelleEingang));
-    link.add(new LinkObject("Foto Weg zu Informationsstelle", this.fotoInfostelleWeg));
+    link.add(new LinkObject("Foto Weg zur Informationsstelle", this.fotoInfostelleWeg));
     link.add(new LinkObject("Foto Öffnungszeiten", this.fotoInfostelleOeffungszeiten));
     return link;
   }

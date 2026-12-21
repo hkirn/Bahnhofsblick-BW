@@ -54,7 +54,7 @@ public class ToiletteObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Toilette", this.foto));
     link.add(new LinkObject("Foto Öffnungszeiten", this.fotoOeffungszeiten));
     link.add(new LinkObject("Foto Nutzungsbedingungen", this.fotoNutzungsbedingungen));

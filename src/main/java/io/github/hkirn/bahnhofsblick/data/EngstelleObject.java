@@ -30,14 +30,14 @@ public class EngstelleObject extends ObjectTemplate {
 
   public ObservableList<InfoObject> getInfo() {
     ObservableList<InfoObject> info = getInfoTemplate();
-    info.add(new InfoObject("Durchgangsbreite cm", "" + durchgangsbreiteCm));
-    info.add(new InfoObject("Bewegungsfläche cm", "" + bewegungsflaecheCm));
+    info.add(new InfoObject("Durchgangsbreite in cm", "" + durchgangsbreiteCm));
+    info.add(new InfoObject("Bewegungsfläche in cm", "" + bewegungsflaecheCm));
     return info;
   }
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Engstelle", fotoEngstelle));
     link.add(new LinkObject("Foto Weg zur Engstelle 1", fotoWegEngstelle1));
     link.add(new LinkObject("Foto Weg zur Engstelle 2", fotoWegEngstelle2));

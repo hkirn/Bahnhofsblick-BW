@@ -37,10 +37,10 @@ public class GleisquerungObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Gleisquerung", fotoQuerung));
-    link.add(new LinkObject("Foto Weg zu Gleisquerung 1", fotoWeg1));
-    link.add(new LinkObject("Foto Weg zu Gleisquerung 2", fotoWeg2));
+    link.add(new LinkObject("Foto Weg zur Gleisquerung 1", fotoWeg1));
+    link.add(new LinkObject("Foto Weg zur Gleisquerung 2", fotoWeg2));
     return link;
   }
 

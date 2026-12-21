@@ -46,7 +46,7 @@ public class RampeObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Rampe", fotoRampe));
     link.add(new LinkObject("Foto Rampe in eine Richtung", fotoRichtung1));
     link.add(new LinkObject("Foto Rampe in andere Richtung", fotoRichtung2));

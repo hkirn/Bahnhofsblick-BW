@@ -29,7 +29,7 @@ public class TaxiObject extends ObjectTemplate {
 
   public ObservableList<LinkObject> getLink() {
     ObservableList<LinkObject> link = FXCollections.observableArrayList();
-    link.add(new LinkObject("Objektposition OpenStreetMaps", getPosLink(getPos())));
+    link.add(new LinkObject("Objektposition OpenStreetMap", getPosLink(getPos())));
     link.add(new LinkObject("Foto Taxistand", this.foto));
     link.add(new LinkObject("Foto Weg zur Haltestelle", this.fotoWegZurHaltestelle));
     return link;
