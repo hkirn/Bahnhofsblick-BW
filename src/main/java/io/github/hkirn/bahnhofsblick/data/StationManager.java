@@ -4,11 +4,10 @@ import io.github.hkirn.bahnhofsblick.model.InfoObject;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.URL;
-import java.net.URLConnection;
 import java.time.Instant;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -43,6 +42,9 @@ public class StationManager {
   public static int pseudoIdCounter;
   // newest Last-Modified date of the CSV files loaded so far (0 = unknown)
   private volatile long dataLastModified;
+  // true if at least one file came from the local copy because the download failed
+  private volatile boolean offline;
+  private final DatasetCache cache = DatasetCache.createDefault();
 
   public StationManager() {
     pseudoIdCounter = 1000;
@@ -578,11 +580,12 @@ public class StationManager {
 
   private ArrayList<CsvRow> readCsv(String url) {
     try {
-      URLConnection connection = new URL(url).openConnection();
-      try (InputStream inputStream = connection.getInputStream()) {
-        dataLastModified = Math.max(dataLastModified, connection.getLastModified());
-        return parseCsv(inputStream);
+      DatasetCache.Result result = cache.load(url);
+      dataLastModified = Math.max(dataLastModified, result.lastModified());
+      if (result.offline()) {
+        offline = true;
       }
+      return parseCsv(new ByteArrayInputStream(result.content()));
     } catch (IOException e) {
       System.out.println("Datensatz konnte nicht geladen werden: " + url);
       e.printStackTrace();
@@ -597,6 +600,11 @@ public class StationManager {
   public Instant getDataLastModified() {
     long lastModified = dataLastModified;
     return lastModified > 0 ? Instant.ofEpochMilli(lastModified) : null;
+  }
+
+  /** True if saved data had to be used because the NVBW server could not be reached. */
+  public boolean isOffline() {
+    return offline;
   }
 
   /** Parses an NVBW CSV file: the first line is the header, blank lines are skipped. */

@@ -47,10 +47,13 @@ sie in einer übersichtlichen Oberfläche durchsuchbar.
 - Ort und Landkreis jeder Station aus dem NVBW-Haltestellendatensatz
 - Schriftgröße einstellbar (Strg + / Strg −) und dunkles Design, beides im Menü „Ansicht“
 
-Die Daten werden bei jedem Start aktuell direkt bei der NVBW abgerufen, Fotos bei Bedarf nachgeladen; eine
-Internetverbindung ist daher erforderlich. Die App benötigt keine Anmeldung und verwendet keine eigenen Server,
+Die Daten kommen direkt von der NVBW. Nach dem ersten Download speichert die App sie lokal und fragt bei späteren
+Starts nur nach, ob es neuere gibt; ohne Internet startet sie mit den gespeicherten Daten. Fotos und Karten werden
+bei Bedarf nachgeladen und brauchen eine Internetverbindung. Die App benötigt keine Anmeldung und verwendet keine eigenen Server,
 Clouddienste oder Tracking. Beim Start fragt sie bei GitHub nach, ob es eine neuere Version gibt; das lässt sich unter
-„Ansicht“ abschalten. Schriftgröße, Design und die zuletzt geöffneten Bahnhöfe speichert sie nur lokal.
+„Ansicht“ abschalten. Schriftgröße, Design und die zuletzt geöffneten Bahnhöfe speichert sie nur lokal; die heruntergeladenen Daten
+liegen unter `~/.cache/bahnhofsblick` (Linux), `%LOCALAPPDATA%\Bahnhofsblick\Cache` (Windows) bzw.
+`~/Library/Caches/Bahnhofsblick` (macOS) und dürfen jederzeit gelöscht werden.
 
 **Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es Installer, die Java
 bereits enthalten:
@@ -83,8 +86,8 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 1. Rechts im Suchfeld einen Ort, Bahnhof oder Landkreis eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
    gefiltert.
 2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Bahnhof lädt
-   die Software die Daten herunter (ca. 2 MB); das dauert je nach Verbindung einige Sekunden, eine Ladeanzeige zeigt den
-   Fortschritt.
+   die Software die Daten herunter (ca. 11 MB) und speichert sie; das dauert je nach Verbindung einige Sekunden, eine
+   Ladeanzeige zeigt den Fortschritt.
 3. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
    anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 

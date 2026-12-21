@@ -871,14 +871,20 @@ public class MainController implements Initializable {
                 .collect(Collectors.joining("  ·  "));
     }
 
-    /** "Datenstand NVBW: 18.09.2026", or empty if the server did not send a date. */
+    /**
+     * "Datenstand NVBW: 18.09.2026", or "Offline – gespeicherte Daten vom …" without network;
+     * empty if the date is unknown.
+     */
     private String dataDateText() {
         Instant lastModified = manager.getDataLastModified();
         if (lastModified == null) {
-            return "";
+            return manager.isOffline() ? "Offline – gespeicherte Daten" : "";
         }
-        return "Datenstand NVBW: " + DateTimeFormatter.ofPattern("dd.MM.yyyy")
+        String date = DateTimeFormatter.ofPattern("dd.MM.yyyy")
                 .format(lastModified.atZone(ZoneId.systemDefault()));
+        return manager.isOffline()
+                ? "Offline – gespeicherte Daten vom " + date
+                : "Datenstand NVBW: " + date;
     }
 
     /** Index of the first row that is (at least partly) visible in the station list. */
