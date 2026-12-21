@@ -21,6 +21,7 @@
                <children>
                   <Label styleClass="station-caption" text="Bahnhof" />
                   <Label fx:id="lbl_hstName" styleClass="station-name" text="Bitte auswählen" />
+                  <Label fx:id="lbl_hstPlace" styleClass="station-place" />
                </children>
             </HBox>
             <StackPane fx:id="pane_pictureView" styleClass="picture-pane" minHeight="200.0" prefHeight="560.0" VBox.vgrow="ALWAYS" />
@@ -30,7 +31,9 @@
                   <Label fx:id="lbl_status" styleClass="status-label" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="btn_license" mnemonicParsing="false" onAction="#onActionBtnLicensePressed" styleClass="flat" text="Lizenzen" />
-                  <Button fx:id="btn_otherStation" mnemonicParsing="false" onAction="#onActionBtnOtherStationPressed" text="Bahnhof wechseln" />
+                  <Button fx:id="btn_otherStation" mnemonicParsing="false" onAction="#onActionBtnOtherStationPressed" text="Bahnhof wechseln">
+                     <tooltip><Tooltip text="Anderen Bahnhof suchen (Esc oder Strg+F)" /></tooltip>
+                  </Button>
                   <Button fx:id="btn_back" mnemonicParsing="false" onAction="#onActionBtnBackPressed" text="Zurück zum Bahnhof" />
                </children>
             </HBox>

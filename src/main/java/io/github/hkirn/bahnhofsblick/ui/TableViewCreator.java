@@ -50,6 +50,18 @@ public class TableViewCreator {
         nameColumn.setMaxWidth(1f * Integer.MAX_VALUE * 42);
         districtColumn.setMaxWidth(1f * Integer.MAX_VALUE * 23);
         photoColumn.setMaxWidth(1f * Integer.MAX_VALUE * 10);
+        // a check mark instead of "Ja"/"Nein"; sorting still uses the text
+        photoColumn.setCellFactory(column -> new TableCell<>() {
+            {
+                getStyleClass().add("photo-check");
+            }
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(!empty && "Ja".equals(item) ? "✓" : null);
+            }
+        });
         // Some stations have no town in the dataset: list them after the others
         townColumn.setComparator((a, b) -> {
             boolean aEmpty = a == null || a.isBlank();

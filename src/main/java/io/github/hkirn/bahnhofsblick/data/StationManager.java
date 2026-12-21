@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
+import java.net.URLConnection;
+import java.time.Instant;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -37,6 +39,8 @@ public class StationManager {
   private final ArrayList<WegObject> wegObjects = new ArrayList<>();
   private final String urlNvbw = "https://www.nvbw.de/fileadmin/user_upload/service/open_data/haltestellen/SPNV/";
   public static int pseudoIdCounter;
+  // newest Last-Modified date of the CSV files loaded so far (0 = unknown)
+  private volatile long dataLastModified;
 
   public StationManager() {
     pseudoIdCounter = 1000;
@@ -560,13 +564,26 @@ public class StationManager {
   }
 
   private ArrayList<CsvRow> readCsv(String url) {
-    try (InputStream inputStream = new URL(url).openStream()) {
-      return parseCsv(inputStream);
+    try {
+      URLConnection connection = new URL(url).openConnection();
+      try (InputStream inputStream = connection.getInputStream()) {
+        dataLastModified = Math.max(dataLastModified, connection.getLastModified());
+        return parseCsv(inputStream);
+      }
     } catch (IOException e) {
       System.out.println("Datensatz konnte nicht geladen werden: " + url);
       e.printStackTrace();
       return new ArrayList<>();
     }
+  }
+
+  /**
+   * When the NVBW last changed the data: the newest Last-Modified date of the CSV files loaded so
+   * far, or null if the server did not send one.
+   */
+  public Instant getDataLastModified() {
+    long lastModified = dataLastModified;
+    return lastModified > 0 ? Instant.ofEpochMilli(lastModified) : null;
   }
 
   /** Parses an NVBW CSV file: the first line is the header, blank lines are skipped. */

@@ -3,6 +3,7 @@ package io.github.hkirn.bahnhofsblick.ui;
 import io.github.hkirn.bahnhofsblick.model.*;
 import io.github.hkirn.bahnhofsblick.data.*;
 import io.github.hkirn.bahnhofsblick.model.InfoObject;
+import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
@@ -19,6 +20,13 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.control.skin.VirtualFlow;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.TextInputControl;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -28,11 +36,16 @@ import javafx.scene.layout.VBox;
 import javafx.scene.web.WebView;
 
 import java.net.URL;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class MainController implements Initializable {
     protected StationManager manager;
@@ -45,6 +58,8 @@ public class MainController implements Initializable {
 
     @FXML
     private Label lbl_hstName;
+    @FXML
+    private Label lbl_hstPlace;
     @FXML
     private StackPane pane_pictureView;
     @FXML
@@ -112,11 +127,14 @@ public class MainController implements Initializable {
     // The station selection is built once and shown again on "Bahnhof wechseln"
     private TableView<InfoObject> stationTableView;
     private HBox stationSelectFooter;
+    private Label lblDataDate;
     private int stationListTopIndex;
     // Arrows on the picture: photos and positions of the selected object, see setLinkSequence
     private Button btnPicturePrev;
     private Button btnPictureNext;
     private Label lblPictureCaption;
+    private Button btnPictureOpen;
+    private HostServices hostServices;
     private List<LinkObject> pictureLinks = List.of();
     private ListView<LinkObject> pictureLinkListView;
     private String shownLink;
@@ -153,8 +171,8 @@ public class MainController implements Initializable {
 
     /** Arrows on the left and right of the picture and a caption with the name of the photo. */
     private void createPictureNavigation() {
-        btnPicturePrev = pictureNavButton("‹", "Vorheriges Foto bzw. vorherige Position", -1);
-        btnPictureNext = pictureNavButton("›", "Nächstes Foto bzw. nächste Position", +1);
+        btnPicturePrev = pictureNavButton("‹", "Vorheriges Foto bzw. vorherige Position (←)", -1);
+        btnPictureNext = pictureNavButton("›", "Nächstes Foto bzw. nächste Position (→)", +1);
         StackPane.setAlignment(btnPicturePrev, Pos.CENTER_LEFT);
         StackPane.setAlignment(btnPictureNext, Pos.CENTER_RIGHT);
         lblPictureCaption = new Label();
@@ -162,7 +180,14 @@ public class MainController implements Initializable {
         lblPictureCaption.setMouseTransparent(true);
         StackPane.setAlignment(lblPictureCaption, Pos.BOTTOM_CENTER);
         StackPane.setMargin(lblPictureCaption, new Insets(0, 0, 10, 0));
-        pane_pictureView.getChildren().addAll(btnPicturePrev, btnPictureNext, lblPictureCaption);
+        btnPictureOpen = new Button("Im Browser öffnen ↗");
+        btnPictureOpen.getStyleClass().add("picture-open");
+        btnPictureOpen.setTooltip(new Tooltip("Foto in voller Größe bzw. Position auf OpenStreetMap im Browser öffnen"));
+        btnPictureOpen.setFocusTraversable(false);
+        btnPictureOpen.setOnAction(event -> openShownLinkInBrowser());
+        StackPane.setAlignment(btnPictureOpen, Pos.TOP_RIGHT);
+        StackPane.setMargin(btnPictureOpen, new Insets(10, 10, 0, 0));
+        pane_pictureView.getChildren().addAll(btnPicturePrev, btnPictureNext, lblPictureCaption, btnPictureOpen);
         updatePictureNavigation();
     }
 
@@ -227,7 +252,66 @@ public class MainController implements Initializable {
         showLink(pictureLinks.get(index).getLink(), index);
     }
 
+    private static final KeyCombination SEARCH_KEY =
+            new KeyCodeCombination(KeyCode.F, KeyCombination.SHORTCUT_DOWN);
+
+    /**
+     * Keyboard shortcuts for the whole window:
+     * <ul>
+     *   <li>Ctrl+F (Cmd+F on macOS): station search,</li>
+     *   <li>Esc: clears the search text in the station list, otherwise "Bahnhof wechseln",</li>
+     *   <li>left/right arrow: previous/next photo or position, unless a text field or the map has
+     *       the focus (they use the arrows themselves).</li>
+     * </ul>
+     * Up/down in the object list are handled by the table itself.
+     */
+    void installShortcuts(Scene scene) {
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            Node focus = scene.getFocusOwner();
+            boolean inStationList = vboxRight.getChildren().contains(textFieldSearchStationByTown);
+            if (SEARCH_KEY.match(event)) {
+                if (!inStationList) {
+                    btn_otherStation.fire(); // does nothing while disabled (loading)
+                }
+                if (vboxRight.getChildren().contains(textFieldSearchStationByTown)) {
+                    textFieldSearchStationByTown.requestFocus();
+                    textFieldSearchStationByTown.selectAll();
+                }
+                event.consume();
+            } else if (event.getCode() == KeyCode.ESCAPE && !event.isShortcutDown()) {
+                if (inStationList) {
+                    if (!textFieldSearchStationByTown.getText().isEmpty()) {
+                        textFieldSearchStationByTown.clear();
+                        textFieldSearchStationByTown.requestFocus();
+                    }
+                } else {
+                    btn_otherStation.fire();
+                }
+                event.consume();
+            } else if ((event.getCode() == KeyCode.LEFT || event.getCode() == KeyCode.RIGHT)
+                    && !event.isShortcutDown() && !event.isAltDown() && !event.isShiftDown()
+                    && !(focus instanceof TextInputControl) && !(focus instanceof WebView)
+                    && pictureLinks.size() > 1) {
+                stepPicture(event.getCode() == KeyCode.RIGHT ? +1 : -1);
+                event.consume();
+            }
+        });
+    }
+
+    /** Set by the application: opens links in the system's web browser. */
+    void setHostServices(HostServices hostServices) {
+        this.hostServices = hostServices;
+    }
+
+    private void openShownLinkInBrowser() {
+        String url = ObjectLoader.toBrowserUrl(shownLink);
+        if (url != null && hostServices != null) {
+            hostServices.showDocument(url);
+        }
+    }
+
     private void updatePictureNavigation() {
+        btnPictureOpen.setVisible(ObjectLoader.toBrowserUrl(shownLink) != null);
         boolean canStep = pictureLinks.size() > 1;
         btnPicturePrev.setVisible(canStep);
         btnPictureNext.setVisible(canStep);
@@ -527,6 +611,7 @@ public class MainController implements Initializable {
         // Reuse the station list built before, so search text, sort order, selection and
         // scroll position are the same as when the user left it.
         vboxRight.getChildren().setAll(textFieldSearchStationByTown, stationTableView, stationSelectFooter);
+        lblDataDate.setText(dataDateText());
         infoObjectTableView = stationTableView;
         if (stationListTopIndex > 0) {
             int topIndex = stationListTopIndex;
@@ -541,6 +626,7 @@ public class MainController implements Initializable {
         textFieldSearchStationByTown = new TextField();
         textFieldSearchStationByTown.getStyleClass().add("search-field");
         textFieldSearchStationByTown.setPromptText("Ort oder Bahnhof suchen, z. B. Stuttgart oder Schwabstraße");
+        textFieldSearchStationByTown.setTooltip(new Tooltip("Suche (Strg+F), Eingabe löschen (Esc)"));
         container.getChildren().add(textFieldSearchStationByTown);
 
         stationTableView =
@@ -570,12 +656,35 @@ public class MainController implements Initializable {
         btnOk.getStyleClass().add("accent");
         btnOk.disableProperty().bind(stationTableView.getSelectionModel().selectedItemProperty().isNull());
         btnOk.setOnAction(event -> openSelectedStation());
-        Label hint = new Label("Bahnhof auswählen und anzeigen (oder doppelt anklicken)");
+        Label hint = new Label("Doppelklick öffnet den Bahnhof");
         hint.getStyleClass().add("status-label");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        stationSelectFooter = new HBox(8, hint, spacer, btnOk);
+        lblDataDate = new Label();
+        lblDataDate.getStyleClass().add("status-label");
+        // the hint may be shortened, the date and the button not
+        lblDataDate.setMinWidth(Region.USE_PREF_SIZE);
+        btnOk.setMinWidth(Region.USE_PREF_SIZE);
+        stationSelectFooter = new HBox(16, hint, lblDataDate, spacer, btnOk);
         stationSelectFooter.setAlignment(Pos.CENTER_LEFT);
+    }
+
+    /** Town and district of a station, e.g. "Lauffen (Neckar) · Heilbronn"; empty if unknown. */
+    static String placeOf(HaltestelleObject station) {
+        return Stream.of(station.getTown(), station.getDistrict())
+                .filter(part -> part != null && !part.isBlank())
+                .distinct()
+                .collect(Collectors.joining("  ·  "));
+    }
+
+    /** "Datenstand NVBW: 18.09.2026", or empty if the server did not send a date. */
+    private String dataDateText() {
+        Instant lastModified = manager.getDataLastModified();
+        if (lastModified == null) {
+            return "";
+        }
+        return "Datenstand NVBW: " + DateTimeFormatter.ofPattern("dd.MM.yyyy")
+                .format(lastModified.atZone(ZoneId.systemDefault()));
     }
 
     /** Index of the first row that is (at least partly) visible in the station list. */
@@ -612,6 +721,7 @@ public class MainController implements Initializable {
         btn_back.setDisable(true);
         vboxRight.setDisable(true);
         lbl_hstName.setText(station.getHST_Name());
+        lbl_hstPlace.setText(placeOf(station));
         showLoading("Daten werden geladen …");
 
         Task<Void> loadTask = new Task<>() {

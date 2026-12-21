@@ -26,6 +26,9 @@ public class BahnhofsblickApp extends Application {
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
         FXMLLoader fxmlLoader = new FXMLLoader(BahnhofsblickApp.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1500, 900);
+        MainController controller = fxmlLoader.getController();
+        controller.setHostServices(getHostServices());
+        controller.installShortcuts(scene);
         scene.getStylesheets().add(
                 BahnhofsblickApp.class.getResource("app.css").toExternalForm());
         stage.setTitle("Bahnhofsblick BW – Barrierefreiheit an BW-Bahnhöfen");

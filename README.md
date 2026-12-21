@@ -84,6 +84,9 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 3. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
    anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 
+Mit der Tastatur: ↑/↓ wechselt in der Liste rechts zum vorherigen/nächsten Objekt, ←/→ zum vorherigen/nächsten Foto
+bzw. zur Position, Strg+F (macOS: Cmd+F) springt in die Bahnhofssuche, Esc wechselt den Bahnhof bzw. leert die Suche.
+
 Nicht zu jedem Objekt enthält der Datensatz Fotos. Die Software zeigt dann eine Karte von OpenStreetMap mit der Position
 des gewählten Objekts an.
 

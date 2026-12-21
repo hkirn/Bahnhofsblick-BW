@@ -80,6 +80,28 @@ public class ObjectLoader {
         return link;
     }
 
+    /**
+     * Returns the URL to open a link of the data model in the web browser: photos directly, a
+     * position ("geo:lat,lon") on openstreetmap.org. Null if there is nothing to open.
+     */
+    static String toBrowserUrl(String link) {
+        if (link == null || link.isBlank()) {
+            return null;
+        }
+        if (link.startsWith("geo:")) {
+            String[] latLon = link.substring("geo:".length()).split(",");
+            if (latLon.length < 2) {
+                return null;
+            }
+            String lat = latLon[0].trim();
+            String lon = latLon[1].trim();
+            return "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lon
+                    + "#map=19/" + lat + "/" + lon;
+        }
+        String url = toWebViewUrl(link);
+        return url.startsWith("http://") || url.startsWith("https://") ? url : null;
+    }
+
     private void refreshHaltesteig(VBox infoDisplay, String id) {
         //System.out.println(id);
         HaltesteigObject foundObject =

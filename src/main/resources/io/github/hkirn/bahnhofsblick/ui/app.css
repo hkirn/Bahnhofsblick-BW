@@ -17,6 +17,11 @@
     -fx-font-weight: bold;
 }
 
+.station-place {
+    -fx-font-size: 1.2em;
+    -fx-text-fill: -color-fg-muted;
+}
+
 .section-label {
     -fx-font-weight: bold;
     -fx-text-fill: -color-fg-muted;
@@ -75,4 +80,24 @@
     -fx-background-radius: 12;
     -fx-text-fill: white;
     -fx-padding: 3 12 3 12;
+}
+
+/* opens the photo or position in the web browser */
+.picture-open {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-radius: 16;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 4 12 4 12;
+}
+
+.picture-open:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* check mark in the "Fotos" column of the station list */
+.photo-check {
+    -fx-alignment: center;
+    -fx-text-fill: -color-success-fg;
+    -fx-font-weight: bold;
 }
