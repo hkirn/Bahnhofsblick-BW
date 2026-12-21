@@ -51,3 +51,28 @@
 .object-buttons .button {
     -fx-padding: 6 4 6 4;
 }
+
+/* arrows and caption on top of the photo or map */
+.picture-nav {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-width: 44;
+    -fx-pref-height: 44;
+    -fx-padding: 0 0 4 0;
+}
+
+.picture-nav:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.65);
+}
+
+.picture-caption {
+    -fx-background-color: rgba(0, 0, 0, 0.55);
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-padding: 3 12 3 12;
+}

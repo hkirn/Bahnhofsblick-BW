@@ -8,13 +8,16 @@ import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.IndexedCell;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.skin.VirtualFlow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
@@ -27,6 +30,7 @@ import javafx.scene.web.WebView;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
@@ -109,6 +113,14 @@ public class MainController implements Initializable {
     private TableView<InfoObject> stationTableView;
     private HBox stationSelectFooter;
     private int stationListTopIndex;
+    // Arrows on the picture: photos and positions of the selected object, see setLinkSequence
+    private Button btnPicturePrev;
+    private Button btnPictureNext;
+    private Label lblPictureCaption;
+    private List<LinkObject> pictureLinks = List.of();
+    private ListView<LinkObject> pictureLinkListView;
+    private String shownLink;
+    private int linkIndex = -1;
 
 
     @Override
@@ -120,11 +132,12 @@ public class MainController implements Initializable {
         URL url = MainController.class.getResource("/startscreen.html");
         webView.getEngine().load(String.valueOf(url));
         pane_pictureView.getChildren().add(webView);
+        createPictureNavigation();
         onActionBtnOtherStationPressed();
         btn_back.setDisable(true);
         objectLoader =
                 new ObjectLoader(
-                        this, this.manager, vboxRight, lbl_hstName, webView);
+                        this, this.manager, vboxRight, lbl_hstName);
     }
 
     @FXML
@@ -133,6 +146,106 @@ public class MainController implements Initializable {
         URL url = MainController.class.getResource("/license.html");
         //System.out.println(url);
         webView.getEngine().load(String.valueOf(url));
+        shownLink = null;
+        linkIndex = -1;
+        updatePictureNavigation();
+    }
+
+    /** Arrows on the left and right of the picture and a caption with the name of the photo. */
+    private void createPictureNavigation() {
+        btnPicturePrev = pictureNavButton("‹", "Vorheriges Foto bzw. vorherige Position", -1);
+        btnPictureNext = pictureNavButton("›", "Nächstes Foto bzw. nächste Position", +1);
+        StackPane.setAlignment(btnPicturePrev, Pos.CENTER_LEFT);
+        StackPane.setAlignment(btnPictureNext, Pos.CENTER_RIGHT);
+        lblPictureCaption = new Label();
+        lblPictureCaption.getStyleClass().add("picture-caption");
+        lblPictureCaption.setMouseTransparent(true);
+        StackPane.setAlignment(lblPictureCaption, Pos.BOTTOM_CENTER);
+        StackPane.setMargin(lblPictureCaption, new Insets(0, 0, 10, 0));
+        pane_pictureView.getChildren().addAll(btnPicturePrev, btnPictureNext, lblPictureCaption);
+        updatePictureNavigation();
+    }
+
+    private Button pictureNavButton(String text, String tooltip, int step) {
+        Button button = new Button(text);
+        button.getStyleClass().add("picture-nav");
+        button.setTooltip(new Tooltip(tooltip));
+        button.setFocusTraversable(false);
+        button.setOnAction(event -> stepPicture(step));
+        StackPane.setMargin(button, new Insets(0, 10, 0, 10));
+        return button;
+    }
+
+    /** Shows a photo or position (geo link) of the data model in the picture area. */
+    void showLink(String link) {
+        showLink(link, indexOfLink(link));
+    }
+
+    private void showLink(String link, int index) {
+        shownLink = link;
+        linkIndex = index;
+        webView.getEngine().load(ObjectLoader.toWebViewUrl(link));
+        updatePictureNavigation();
+    }
+
+    /**
+     * Sets the photos and positions of the selected object, through which the arrows step. The
+     * list view shows them; the one in the picture area is selected there.
+     */
+    void setLinkSequence(List<LinkObject> links, ListView<LinkObject> listView) {
+        pictureLinks = links;
+        pictureLinkListView = listView;
+        linkIndex = indexOfLink(shownLink);
+        if (listView != null) {
+            // selecting a row (not only its button) shows the photo as well
+            listView.getSelectionModel().selectedIndexProperty().addListener((obs, oldIndex, newIndex) -> {
+                int index = newIndex.intValue();
+                if (index >= 0 && index != linkIndex && listView == pictureLinkListView) {
+                    showLink(pictureLinks.get(index).getLink(), index);
+                }
+            });
+        }
+        updatePictureNavigation();
+    }
+
+    private int indexOfLink(String link) {
+        for (int i = 0; i < pictureLinks.size(); i++) {
+            if (pictureLinks.get(i).getLink().equals(link)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** Shows the next (step +1) or previous (step -1) photo or position; wraps around. */
+    private void stepPicture(int step) {
+        int count = pictureLinks.size();
+        if (count == 0) {
+            return;
+        }
+        int index = linkIndex < 0 ? (step > 0 ? 0 : count - 1) : Math.floorMod(linkIndex + step, count);
+        showLink(pictureLinks.get(index).getLink(), index);
+    }
+
+    private void updatePictureNavigation() {
+        boolean canStep = pictureLinks.size() > 1;
+        btnPicturePrev.setVisible(canStep);
+        btnPictureNext.setVisible(canStep);
+        if (linkIndex >= 0) {
+            lblPictureCaption.setText(pictureLinks.get(linkIndex).getBezeichnung()
+                    + "  ·  " + (linkIndex + 1) + " / " + pictureLinks.size());
+            lblPictureCaption.setVisible(true);
+        } else {
+            lblPictureCaption.setVisible(false);
+        }
+        if (pictureLinkListView != null) {
+            if (linkIndex >= 0) {
+                pictureLinkListView.getSelectionModel().select(linkIndex);
+                pictureLinkListView.scrollTo(linkIndex);
+            } else {
+                pictureLinkListView.getSelectionModel().clearSelection();
+            }
+        }
     }
 
     @FXML
@@ -147,6 +260,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -161,6 +275,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -175,6 +290,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -189,6 +305,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -203,6 +320,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -217,6 +335,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -231,6 +350,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -245,6 +365,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -259,6 +380,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -273,6 +395,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -287,6 +410,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -301,6 +425,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -315,6 +440,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -329,6 +455,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -343,6 +470,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -357,6 +485,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -371,6 +500,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -385,6 +515,7 @@ public class MainController implements Initializable {
                         200,
                         vboxRight);
         createMenuFooter(null, null);
+        showFirstObject();
     }
 
     @FXML
@@ -519,6 +650,14 @@ public class MainController implements Initializable {
         progress_loading.setVisible(false);
         progress_loading.setManaged(false);
         lbl_status.setText("");
+    }
+
+    /** Selects and shows the first object of the list that an object type button opened. */
+    private void showFirstObject() {
+        if (!infoObjectTableView.getItems().isEmpty()) {
+            infoObjectTableView.getSelectionModel().select(0);
+            loadObject();
+        }
     }
 
     protected void loadObject() {

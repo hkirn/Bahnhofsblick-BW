@@ -3,7 +3,6 @@ package io.github.hkirn.bahnhofsblick.ui;
 import io.github.hkirn.bahnhofsblick.data.*;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.scene.web.WebView;
 
 import java.net.URL;
 
@@ -12,15 +11,13 @@ public class ObjectLoader {
     private final StationManager manager;
     private final VBox vboxRight;
     private final Label lbl_hstName;
-    private final WebView webView;
 
     public ObjectLoader(MainController controller, StationManager manager,
-                        VBox vboxRight, Label lbl_hstName, WebView webView){
+                        VBox vboxRight, Label lbl_hstName){
         this.controller = controller;
         this.manager = manager;
         this.vboxRight = vboxRight;
         this.lbl_hstName = lbl_hstName;
-        this.webView = webView;
     }
 
     protected void loadObject(VBox infoDisplay, String id) {
@@ -52,7 +49,7 @@ public class ObjectLoader {
     protected void refreshStation(HaltestelleObject haltestelleObject) {
         vboxRight.getChildren().clear();
         lbl_hstName.setText(haltestelleObject.getHST_Name());
-        webView.getEngine().load(toWebViewUrl(haltestelleObject.getFotoToShow()));
+        controller.showLink(haltestelleObject.getFotoToShow());
         controller.createMenuFooter(haltestelleObject.getInfo(), haltestelleObject.getLink());
     }
 
@@ -87,7 +84,7 @@ public class ObjectLoader {
         //System.out.println(id);
         HaltesteigObject foundObject =
                 manager.searchHaltesteigById(id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -97,7 +94,7 @@ public class ObjectLoader {
         AufzugObject foundObject =
                 manager.searchAufzugById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -107,7 +104,7 @@ public class ObjectLoader {
         EngstelleObject foundObject =
                 manager.searchEngstelleById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -117,7 +114,7 @@ public class ObjectLoader {
         FahrkartenautomatObject foundObject =
                 manager.searchFahrkartenautomatById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -127,7 +124,7 @@ public class ObjectLoader {
         FahrradanlageObject foundObject =
                 manager.searchFahrradanlageById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -137,7 +134,7 @@ public class ObjectLoader {
         GleisquerungObject foundObject =
                 manager.searchGleisquerungById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -147,9 +144,7 @@ public class ObjectLoader {
         InformationsstelleObject foundObject =
                 manager.searchInformationsstelleById(
                         id);
-        webView
-                .getEngine()
-                .load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -159,7 +154,7 @@ public class ObjectLoader {
         LeihradanlageObject foundObject =
                 manager.searchLeihradanlageById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -169,7 +164,7 @@ public class ObjectLoader {
         ParkplatzObject foundObject =
                 manager.searchParkplatzById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -179,7 +174,7 @@ public class ObjectLoader {
         RampeObject foundObject =
                 manager.searchRampeById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -189,7 +184,7 @@ public class ObjectLoader {
         RolltreppeObject foundObject =
                 manager.searchRolltreppeById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -199,7 +194,7 @@ public class ObjectLoader {
         StationsplanObject foundObject =
                 manager.searchStationsplanById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -209,7 +204,7 @@ public class ObjectLoader {
         TaxiObject foundObject =
                 manager.searchTaxiById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -219,7 +214,7 @@ public class ObjectLoader {
         ToiletteObject foundObject =
                 manager.searchToiletteById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -229,7 +224,7 @@ public class ObjectLoader {
         TreppeObject foundObject =
                 manager.searchTreppeById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -239,7 +234,7 @@ public class ObjectLoader {
         TuerObject foundObject =
                 manager.searchTuerById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -249,7 +244,7 @@ public class ObjectLoader {
         VerkaufsstelleObject foundObject =
                 manager.searchVerkaufsstelleById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }
@@ -259,7 +254,7 @@ public class ObjectLoader {
         WegObject foundObject =
                 manager.searchWegById(
                         id);
-        webView.getEngine().load(toWebViewUrl(foundObject.getFotoToShow()));
+        controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
         controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
     }

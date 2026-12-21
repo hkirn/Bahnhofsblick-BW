@@ -21,6 +21,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+import java.util.List;
+
 public class TableViewCreator {
     private final MainController controller;
 
@@ -196,13 +198,14 @@ public class TableViewCreator {
     }
 
     private void onActionShow(LinkObject item, MainController controller) {
-        controller.webView.getEngine().load(ObjectLoader.toWebViewUrl(item.getLink()));
+        controller.showLink(item.getLink());
     }
 
     protected void createLinkListView(
             ObservableList<LinkObject> linkObjects, VBox positionToDisplay) {
         if (linkObjects == null) {
-            return; // nothing selected yet
+            controller.setLinkSequence(List.of(), null); // nothing selected yet
+            return;
         }
         // Only photos and positions that exist; missing ones are not listed
         ObservableList<LinkObject> available = FXCollections.observableArrayList();
@@ -224,6 +227,8 @@ public class TableViewCreator {
         if (!available.isEmpty()) {
             positionToDisplay.getChildren().add(linkListView);
         }
+        // the arrows on the picture step through these links
+        controller.setLinkSequence(available, linkListView);
     }
 
     private ObservableList<InfoObject> createListWithoutEmptyLines(ObservableList<InfoObject> list2Convert) {
