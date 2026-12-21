@@ -24,7 +24,7 @@ mkdir -p "$DEST"
 
 # JDK modules needed by the app and JavaFX (controls, fxml, web, media).
 # jdk.crypto.ec is required for HTTPS connections to the NVBW and OSM servers.
-MODULES="java.base,java.desktop,java.logging,java.net.http,java.scripting,java.xml,jdk.crypto.ec,jdk.jsobject,jdk.unsupported,jdk.xml.dom"
+MODULES="java.base,java.desktop,java.logging,java.net.http,java.prefs,java.scripting,java.xml,jdk.crypto.ec,jdk.jsobject,jdk.unsupported,jdk.xml.dom"
 
 # options for building the application itself
 APP=(

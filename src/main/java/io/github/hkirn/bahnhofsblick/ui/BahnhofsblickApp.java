@@ -1,6 +1,5 @@
 package io.github.hkirn.bahnhofsblick.ui;
 
-import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -22,13 +21,14 @@ public class BahnhofsblickApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        // Flat, modern look for all controls (AtlantaFX theme instead of JavaFX's Modena)
-        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
+        // Flat, modern look for all controls (AtlantaFX theme instead of JavaFX's Modena),
+        // light or dark as saved by the user
+        MainController.applyTheme(MainController.isDarkThemeSaved());
         FXMLLoader fxmlLoader = new FXMLLoader(BahnhofsblickApp.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1500, 900);
         MainController controller = fxmlLoader.getController();
         controller.setHostServices(getHostServices());
-        controller.installShortcuts(scene);
+        controller.attachScene(scene);
         scene.getStylesheets().add(
                 BahnhofsblickApp.class.getResource("app.css").toExternalForm());
         stage.setTitle("Bahnhofsblick BW – Barrierefreiheit an BW-Bahnhöfen");

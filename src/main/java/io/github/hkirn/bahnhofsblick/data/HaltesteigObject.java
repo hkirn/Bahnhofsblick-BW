@@ -153,6 +153,11 @@ public class HaltesteigObject extends ObjectTemplate {
     }
   }
 
+  /** Platform height in cm, 0 if unknown. */
+  public int getSteighoeheCm() {
+    return steighoehe_cm;
+  }
+
   public String getDescription() {
     return Objects.requireNonNullElseGet(this.steig_Name, this::createHaltesteigName);
   }

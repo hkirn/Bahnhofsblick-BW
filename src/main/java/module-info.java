@@ -2,6 +2,8 @@ module io.github.hkirn.bahnhofsblick {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires java.net.http; // update check
+    requires java.prefs;    // settings
     requires atlantafx.base;
 
     // start class (Main) and JavaFX application

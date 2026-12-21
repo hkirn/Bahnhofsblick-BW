@@ -50,6 +50,7 @@ public class ObjectLoader {
         vboxRight.getChildren().clear();
         lbl_hstName.setText(haltestelleObject.getHST_Name());
         controller.showLink(haltestelleObject.getFotoToShow());
+        controller.showStationSummary(haltestelleObject);
         controller.createMenuFooter(haltestelleObject.getInfo(), haltestelleObject.getLink());
     }
 

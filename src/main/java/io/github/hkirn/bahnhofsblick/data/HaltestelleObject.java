@@ -90,6 +90,18 @@ public class HaltestelleObject extends ObjectTemplate {
     }
   }
 
+  public boolean hasAnsagen() {
+    return Ansagen_vorhanden;
+  }
+
+  public boolean hasAkustischeAnzeige() {
+    return Fahrplananzeigetafel_akustisch;
+  }
+
+  public boolean hasInduktiveHoeranlage() {
+    return InduktiveHoeranlage;
+  }
+
   public void setDistrict(String district) {
     this.district = district;
   }

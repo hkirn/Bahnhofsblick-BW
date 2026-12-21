@@ -53,6 +53,11 @@
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
+            <!-- version.properties: the app reads its own version (update check) -->
+            <resource>
+                <directory>src/main/resources-filtered</directory>
+                <filtering>true</filtering>
+            </resource>
             <!-- licence texts go into the JAR, so they are shipped with every download -->
             <resource>
                 <directory>${project.basedir}</directory>

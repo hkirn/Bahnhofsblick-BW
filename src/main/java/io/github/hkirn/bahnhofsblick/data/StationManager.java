@@ -12,6 +12,8 @@ import java.net.URLConnection;
 import java.time.Instant;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Locale;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -354,6 +356,16 @@ public class StationManager {
     }
   }
 
+  /** Platforms of a station; the Haltesteig file must have been loaded (getObjekteList). */
+  public List<HaltesteigObject> getHaltesteige(String dhid) {
+    return haltesteigList.stream().filter(o -> dhid.equals(o.getHST_ID())).collect(Collectors.toList());
+  }
+
+  /** Toilets of a station; the Toilette file must have been loaded (getObjekteList). */
+  public List<ToiletteObject> getToiletten(String dhid) {
+    return toiletteObjects.stream().filter(o -> dhid.equals(o.getHST_ID())).collect(Collectors.toList());
+  }
+
   public ObservableList<InfoObject> getHaltestelleList(String searchString) {
     ObservableList<InfoObject> info = FXCollections.observableArrayList();
     String search =
@@ -361,7 +373,8 @@ public class StationManager {
     for (HaltestelleObject foundObject : this.haltestelleList) {
       if (search.isEmpty()
           || containsIgnoreCase(foundObject.getTown(), search)
-          || containsIgnoreCase(foundObject.getHST_Name(), search)) {
+          || containsIgnoreCase(foundObject.getHST_Name(), search)
+          || containsIgnoreCase(foundObject.getDistrict(), search)) {
         info.add(new InfoObject(foundObject.getID(), foundObject.getHST_Name(),
             foundObject.getDistrict(), foundObject.getTown(), foundObject.getFotoStatus()));
       }

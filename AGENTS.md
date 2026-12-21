@@ -6,7 +6,7 @@ Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Ba
 ## Bauen und Testen
 
 - **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
-- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 29), baut
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 38), baut
   `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
 - `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
 - `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.
@@ -21,12 +21,13 @@ Ein Java-Modul `io.github.hkirn.bahnhofsblick` ([module-info.java](src/main/java
 | Paket | Inhalt |
 |---|---|
 | `io.github.hkirn.bahnhofsblick` | `Main` – Startklasse für das JAR (ruft `BahnhofsblickApp.main`) |
-| `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste) |
+| `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste), `Settings` (gespeicherte Einstellungen über `java.util.prefs`), `UpdateCheck` (fragt GitHub nach neuerem Release) |
 | `….model` | `InfoObject`, `LinkObject` – Zeilen für Tabellen/Listen (per `PropertyValueFactory` gelesen, daher exportiert) |
-| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
+| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `StationSummary` (Kurzübersicht „Auf einen Blick“), `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
 
 Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.fxml`, `app.css`),
-`startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte).
+`startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte). `src/main/resources-filtered/…/version.properties` wird von Maven mit der
+Projektversion gefüllt (für den Update-Hinweis).
 
 ## Wichtige Eigenheiten – nicht versehentlich "aufräumen"
 
@@ -48,6 +49,10 @@ Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.f
 - **Laden im Hintergrund:** `MainController.openStation` lädt alle Objektarten in einem `Task`. Währenddessen sind
   die Knöpfe gesperrt, weil `StationManager` nicht threadsicher ist. Nichts einbauen, was während des Ladens auf
   `StationManager` zugreift.
+- **Einstellungen in Tests und Testläufen:** `Settings` schreibt in die echten Benutzereinstellungen. Tests nutzen
+  ein `Preferences`-Objekt im Speicher; Testläufe der App mit `-Djava.util.prefs.userRoot=<tmp>` starten.
+- **Dunkles Design der HTML-Seiten:** `MainController.applyWebTheme` setzt nach jedem Laden die Klasse `dark` am
+  `html`-Element; die Farben dafür stehen in `page.css`.
 - `googlebb76cddcf05f88b3.html` im Wurzelverzeichnis ist eine Google-Verifikationsdatei – nicht löschen.
 
 ## Neue Objektart oder neues Feld

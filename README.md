@@ -38,15 +38,19 @@ sie in einer übersichtlichen Oberfläche durchsuchbar.
 
 **Funktionen:**
 
-- Suche nach Ort oder Bahnhof mit Filterung beim Tippen
+- Suche nach Ort, Bahnhof oder Landkreis mit Filterung beim Tippen; die zuletzt geöffneten Bahnhöfe stehen über der
+  Liste
+- Kurzübersicht „Auf einen Blick“ für jeden Bahnhof: Bahnsteige, Aufzüge, Rampen, Treppen, Toilette, Ansagen
 - Bahnsteige, Aufzüge, Rampen, Treppen, Zugänge, Toiletten, Fahrkartenautomaten, Parkplätze, Fahrradanlagen u. v. m.
   mit allen Angaben des Datensatzes
 - Fotos der NVBW, und für jedes Objekt die Position auf einer OpenStreetMap-Karte
 - Ort und Landkreis jeder Station aus dem NVBW-Haltestellendatensatz
+- Schriftgröße einstellbar (Strg + / Strg −) und dunkles Design, beides im Menü „Ansicht“
 
 Die Daten werden bei jedem Start aktuell direkt bei der NVBW abgerufen, Fotos bei Bedarf nachgeladen; eine
 Internetverbindung ist daher erforderlich. Die App benötigt keine Anmeldung und verwendet keine eigenen Server,
-Clouddienste oder Tracking.
+Clouddienste oder Tracking. Beim Start fragt sie bei GitHub nach, ob es eine neuere Version gibt; das lässt sich unter
+„Ansicht“ abschalten. Schriftgröße, Design und die zuletzt geöffneten Bahnhöfe speichert sie nur lokal.
 
 **Download:** https://github.com/hkirn/Bahnhofsblick-BW/releases – beim neuesten Release gibt es Installer, die Java
 bereits enthalten:
@@ -76,7 +80,7 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 
 **Bedienung:**
 
-1. Rechts im Suchfeld einen Ort oder Bahnhof eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
+1. Rechts im Suchfeld einen Ort, Bahnhof oder Landkreis eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
    gefiltert.
 2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Bahnhof lädt
    die Software die Daten herunter (ca. 2 MB); das dauert je nach Verbindung einige Sekunden, eine Ladeanzeige zeigt den
@@ -85,7 +89,8 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
    anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 
 Mit der Tastatur: ↑/↓ wechselt in der Liste rechts zum vorherigen/nächsten Objekt, ←/→ zum vorherigen/nächsten Foto
-bzw. zur Position, Strg+F (macOS: Cmd+F) springt in die Bahnhofssuche, Esc wechselt den Bahnhof bzw. leert die Suche.
+bzw. zur Position, Strg+F (macOS: Cmd+F) springt in die Bahnhofssuche, Esc wechselt den Bahnhof bzw. leert die Suche, Strg + / Strg − / Strg 0
+ändern die Schriftgröße.
 
 Nicht zu jedem Objekt enthält der Datensatz Fotos. Die Software zeigt dann eine Karte von OpenStreetMap mit der Position
 des gewählten Objekts an.

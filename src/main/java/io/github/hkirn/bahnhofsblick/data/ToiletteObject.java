@@ -40,6 +40,10 @@ public class ToiletteObject extends ObjectTemplate {
     this.fotoToShow = this.foto;
   }
 
+  public boolean isRollstuhltauglich() {
+    return rollstuhltauglich;
+  }
+
   public ObservableList<InfoObject> getInfo() {
     ObservableList<InfoObject> info = getInfoTemplate();
     info.add(new InfoObject("Rollstuhltauglich", boolToString(this.rollstuhltauglich)));

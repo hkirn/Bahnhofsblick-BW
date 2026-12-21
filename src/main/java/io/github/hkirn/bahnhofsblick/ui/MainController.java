@@ -7,11 +7,17 @@ import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
+import javafx.concurrent.Worker;
+import atlantafx.base.theme.PrimerDark;
+import atlantafx.base.theme.PrimerLight;
+import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.IndexedCell;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -60,6 +66,15 @@ public class MainController implements Initializable {
     private Label lbl_hstName;
     @FXML
     private Label lbl_hstPlace;
+    @FXML
+    private Hyperlink link_update;
+    @FXML
+    private CheckMenuItem menu_darkTheme;
+    @FXML
+    private CheckMenuItem menu_checkUpdates;
+    private final Settings settings = new Settings();
+    private Scene scene;
+    private HBox recentStationsBar;
     @FXML
     private StackPane pane_pictureView;
     @FXML
@@ -148,6 +163,11 @@ public class MainController implements Initializable {
         webView.getEngine().setUserAgent(webView.getEngine().getUserAgent()
                 + " Bahnhofsblick-BW (+https://github.com/hkirn/Bahnhofsblick-BW)");
         URL url = MainController.class.getResource("/startscreen.html");
+        webView.getEngine().getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
+            if (newState == Worker.State.SUCCEEDED) {
+                applyWebTheme();
+            }
+        });
         webView.getEngine().load(String.valueOf(url));
         pane_pictureView.getChildren().add(webView);
         createPictureNavigation();
@@ -256,18 +276,42 @@ public class MainController implements Initializable {
             new KeyCodeCombination(KeyCode.F, KeyCombination.SHORTCUT_DOWN);
 
     /**
-     * Keyboard shortcuts for the whole window:
+     * Called by the application once the scene exists. Keyboard shortcuts for the whole window:
      * <ul>
      *   <li>Ctrl+F (Cmd+F on macOS): station search,</li>
      *   <li>Esc: clears the search text in the station list, otherwise "Bahnhof wechseln",</li>
      *   <li>left/right arrow: previous/next photo or position, unless a text field or the map has
      *       the focus (they use the arrows themselves).</li>
      * </ul>
-     * Up/down in the object list are handled by the table itself.
+     * Up/down in the object list are handled by the table itself. Ctrl+Plus/Minus/0 change the
+     * font size. Also applies the saved settings and starts the update check.
      */
-    void installShortcuts(Scene scene) {
+    void attachScene(Scene scene) {
+        this.scene = scene;
+        applyFontSize();
+        menu_darkTheme.setSelected(settings.isDarkTheme());
+        menu_checkUpdates.setSelected(settings.isCheckForUpdates());
+        if (settings.isCheckForUpdates()) {
+            startUpdateCheck();
+        }
         scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             Node focus = scene.getFocusOwner();
+            if (event.isShortcutDown() && !event.isAltDown()) {
+                KeyCode code = event.getCode();
+                if (code == KeyCode.PLUS || code == KeyCode.ADD || code == KeyCode.EQUALS) {
+                    changeFontSize(+1);
+                    event.consume();
+                    return;
+                } else if (code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
+                    changeFontSize(-1);
+                    event.consume();
+                    return;
+                } else if (code == KeyCode.DIGIT0 || code == KeyCode.NUMPAD0) {
+                    onActionFontReset();
+                    event.consume();
+                    return;
+                }
+            }
             boolean inStationList = vboxRight.getChildren().contains(textFieldSearchStationByTown);
             if (SEARCH_KEY.match(event)) {
                 if (!inStationList) {
@@ -298,6 +342,115 @@ public class MainController implements Initializable {
         });
     }
 
+    /** AtlantaFX theme (light or dark) as saved in the settings; call before the window is shown. */
+    static void applyTheme(boolean dark) {
+        Application.setUserAgentStylesheet(dark
+                ? new PrimerDark().getUserAgentStylesheet()
+                : new PrimerLight().getUserAgentStylesheet());
+    }
+
+    static boolean isDarkThemeSaved() {
+        return new Settings().isDarkTheme();
+    }
+
+    @FXML
+    protected void onActionDarkTheme() {
+        settings.setDarkTheme(menu_darkTheme.isSelected());
+        applyTheme(menu_darkTheme.isSelected());
+        applyWebTheme();
+    }
+
+    /**
+     * The HTML pages (start page, licences) follow the theme through the class "dark" on their
+     * html element (see page.css); a photo gets a dark background around it.
+     */
+    private void applyWebTheme() {
+        boolean dark = settings.isDarkTheme();
+        try {
+            webView.getEngine().executeScript("(function(d){var r=d.documentElement;if(!r)return;"
+                    + "r.classList.toggle('dark'," + dark + ");"
+                    + "if(d.body&&d.contentType&&d.contentType.indexOf('image/')===0)"
+                    + "d.body.style.background=" + (dark ? "'#0d1117'" : "''") + ";})(document)");
+        } catch (RuntimeException e) {
+            // page without script support (e.g. about:blank): nothing to adjust
+        }
+    }
+
+    @FXML
+    protected void onActionFontLarger() {
+        changeFontSize(+1);
+    }
+
+    @FXML
+    protected void onActionFontSmaller() {
+        changeFontSize(-1);
+    }
+
+    @FXML
+    protected void onActionFontReset() {
+        settings.setFontSize(Settings.DEFAULT_FONT_SIZE);
+        applyFontSize();
+    }
+
+    private void changeFontSize(int step) {
+        settings.setFontSize(settings.getFontSize() + step);
+        applyFontSize();
+    }
+
+    /** Base font size of the window (all em sizes follow it) and of the HTML pages. */
+    private void applyFontSize() {
+        int size = settings.getFontSize();
+        if (scene != null) {
+            scene.getRoot().setStyle("-fx-font-size: " + size + "px;");
+        }
+        webView.setFontScale(size / (double) Settings.DEFAULT_FONT_SIZE);
+    }
+
+    @FXML
+    protected void onActionCheckUpdates() {
+        settings.setCheckForUpdates(menu_checkUpdates.isSelected());
+    }
+
+    /** Asks GitHub for a newer release in the background; shows a link if there is one. */
+    private void startUpdateCheck() {
+        Thread thread = new Thread(() -> UpdateCheck.findNewerRelease().ifPresent(release ->
+                Platform.runLater(() -> {
+                    link_update.setText("Neue Version " + release.version() + " verfügbar");
+                    link_update.setUserData(release.url());
+                    link_update.setVisible(true);
+                    link_update.setManaged(true);
+                })), "update-check");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    @FXML
+    protected void onActionUpdateLink() {
+        if (hostServices != null && link_update.getUserData() != null) {
+            hostServices.showDocument(link_update.getUserData().toString());
+        }
+    }
+
+    /** "Auf einen Blick": short overview of the station above its details. */
+    void showStationSummary(HaltestelleObject station) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (String type : OBJECT_TYPES) {
+            counts.put(type, manager.getObjekteList(station.getID(), type).size());
+        }
+        VBox box = new VBox();
+        box.getStyleClass().add("summary-box");
+        Label title = new Label("Auf einen Blick");
+        title.getStyleClass().add("summary-title");
+        box.getChildren().add(title);
+        for (String line : StationSummary.lines(station, manager.getHaltesteige(station.getID()),
+                manager.getToiletten(station.getID()), counts)) {
+            Label label = new Label(line);
+            label.setWrapText(true);
+            box.getChildren().add(label);
+        }
+        vboxRight.getChildren().add(box);
+    }
+
     /** Set by the application: opens links in the system's web browser. */
     void setHostServices(HostServices hostServices) {
         this.hostServices = hostServices;
@@ -312,7 +465,8 @@ public class MainController implements Initializable {
 
     private void updatePictureNavigation() {
         btnPictureOpen.setVisible(ObjectLoader.toBrowserUrl(shownLink) != null);
-        boolean canStep = pictureLinks.size() > 1;
+        // no arrows on the start and licence pages (they are not part of the sequence)
+        boolean canStep = pictureLinks.size() > 1 && shownLink != null;
         btnPicturePrev.setVisible(canStep);
         btnPictureNext.setVisible(canStep);
         if (linkIndex >= 0) {
@@ -610,7 +764,13 @@ public class MainController implements Initializable {
         }
         // Reuse the station list built before, so search text, sort order, selection and
         // scroll position are the same as when the user left it.
-        vboxRight.getChildren().setAll(textFieldSearchStationByTown, stationTableView, stationSelectFooter);
+        updateRecentStationsBar();
+        if (recentStationsBar.getChildren().isEmpty()) {
+            vboxRight.getChildren().setAll(textFieldSearchStationByTown, stationTableView, stationSelectFooter);
+        } else {
+            vboxRight.getChildren().setAll(
+                    textFieldSearchStationByTown, recentStationsBar, stationTableView, stationSelectFooter);
+        }
         lblDataDate.setText(dataDateText());
         infoObjectTableView = stationTableView;
         if (stationListTopIndex > 0) {
@@ -625,7 +785,7 @@ public class MainController implements Initializable {
 
         textFieldSearchStationByTown = new TextField();
         textFieldSearchStationByTown.getStyleClass().add("search-field");
-        textFieldSearchStationByTown.setPromptText("Ort oder Bahnhof suchen, z. B. Stuttgart oder Schwabstraße");
+        textFieldSearchStationByTown.setPromptText("Ort, Bahnhof oder Landkreis suchen, z. B. Stuttgart oder Schwabstraße");
         textFieldSearchStationByTown.setTooltip(new Tooltip("Suche (Strg+F), Eingabe löschen (Esc)"));
         container.getChildren().add(textFieldSearchStationByTown);
 
@@ -667,6 +827,40 @@ public class MainController implements Initializable {
         btnOk.setMinWidth(Region.USE_PREF_SIZE);
         stationSelectFooter = new HBox(16, hint, lblDataDate, spacer, btnOk);
         stationSelectFooter.setAlignment(Pos.CENTER_LEFT);
+    }
+
+    /** Buttons for the recently opened stations (newest first); empty if there are none. */
+    private void updateRecentStationsBar() {
+        if (recentStationsBar == null) {
+            recentStationsBar = new HBox(6);
+            recentStationsBar.setAlignment(Pos.CENTER_LEFT);
+            recentStationsBar.getStyleClass().add("recent-bar");
+        }
+        recentStationsBar.getChildren().clear();
+        for (String id : settings.getRecentStations()) {
+            HaltestelleObject station;
+            try {
+                station = manager.searchById(id);
+            } catch (java.util.NoSuchElementException e) {
+                settings.removeRecentStation(id); // no longer in the dataset
+                continue;
+            }
+            Button button = new Button(station.getHST_Name());
+            button.getStyleClass().add("small");
+            button.setMinWidth(0);
+            button.setTooltip(new Tooltip(station.getHST_Name() + "  ·  " + placeOf(station)));
+            button.setOnAction(event -> {
+                stationListTopIndex = firstVisibleStationIndex();
+                openStation(station);
+            });
+            recentStationsBar.getChildren().add(button);
+        }
+        if (!recentStationsBar.getChildren().isEmpty()) {
+            Label label = new Label("Zuletzt:");
+            label.getStyleClass().add("status-label");
+            label.setMinWidth(Region.USE_PREF_SIZE);
+            recentStationsBar.getChildren().add(0, label);
+        }
     }
 
     /** Town and district of a station, e.g. "Lauffen (Neckar) · Heilbronn"; empty if unknown. */
@@ -722,6 +916,7 @@ public class MainController implements Initializable {
         vboxRight.setDisable(true);
         lbl_hstName.setText(station.getHST_Name());
         lbl_hstPlace.setText(placeOf(station));
+        settings.addRecentStation(station.getID());
         showLoading("Daten werden geladen …");
 
         Task<Void> loadTask = new Task<>() {

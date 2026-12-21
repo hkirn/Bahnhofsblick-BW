@@ -45,7 +45,26 @@
 
 .search-field {
     -fx-font-size: 1.1em;
-    -fx-pref-height: 38;
+    -fx-padding: 8 10 8 10;
+}
+
+/* "Zuletzt geöffnet" above the station list */
+.recent-bar {
+    -fx-padding: 6 0 6 0;
+}
+
+/* "Auf einen Blick" above the details of a station */
+.summary-box {
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+    -fx-spacing: 2;
+}
+
+.summary-title {
+    -fx-font-weight: bold;
 }
 
 .link-list .list-cell {
