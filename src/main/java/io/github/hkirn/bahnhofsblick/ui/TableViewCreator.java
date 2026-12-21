@@ -2,17 +2,22 @@ package io.github.hkirn.bahnhofsblick.ui;
 
 import io.github.hkirn.bahnhofsblick.model.InfoObject;
 import io.github.hkirn.bahnhofsblick.model.LinkObject;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 public class TableViewCreator {
     private final MainController controller;
@@ -85,6 +90,8 @@ public class TableViewCreator {
         infoObjectTableView.setItems(listToShow);
         infoObjectTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
+        infoColumn.setCellFactory(column -> new WrappingCell());
+
         infoObjectTableView.getColumns().addAll(infoTypeColumn, infoColumn);
         infoObjectTableView.getSortOrder().add(infoTypeColumn);
         infoObjectTableView.sort();
@@ -121,10 +128,45 @@ public class TableViewCreator {
         infoTypeColumn.setMaxWidth(1f * Integer.MAX_VALUE * 40);
         infoColumn.setMaxWidth(1f * Integer.MAX_VALUE * 60);
 
+        // Long texts wrap onto several lines instead of being cut off with "..."
+        infoTypeColumn.setCellFactory(column -> new WrappingCell());
+        infoColumn.setCellFactory(column -> new WrappingCell());
+
         infoObjectTableView.getColumns().addAll(infoTypeColumn, infoColumn);
         VBox.setVgrow(infoObjectTableView, Priority.ALWAYS);
         positionToDisplay.getChildren().add(infoObjectTableView);
         return infoObjectTableView;
+    }
+
+    /**
+     * Table cell that wraps its text to the column width; the row grows with it. A Text node is
+     * used because a wrapping TableCell alone does not get taller.
+     */
+    static class WrappingCell extends TableCell<InfoObject, String> {
+        private final Text text = new Text();
+
+        WrappingCell() {
+            text.wrappingWidthProperty().bind(widthProperty().subtract(
+                    Bindings.createDoubleBinding(() -> snappedLeftInset() + snappedRightInset() + 2,
+                            paddingProperty())));
+            // follow the cell's text color, e.g. on a selected row
+            text.fillProperty().bind(textFillProperty());
+            text.fontProperty().bind(fontProperty());
+            setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+            setPrefHeight(Control.USE_COMPUTED_SIZE);
+        }
+
+        @Override
+        protected void updateItem(String item, boolean empty) {
+            super.updateItem(item, empty);
+            if (empty || item == null) {
+                text.setText(null);
+                setGraphic(null);
+            } else {
+                text.setText(item);
+                setGraphic(text);
+            }
+        }
     }
 
     class LinkCell extends ListCell<LinkObject> {
