@@ -33,8 +33,9 @@
     -fx-padding: 1;
 }
 
-.object-buttons .button {
-    -fx-min-width: 150;
+.object-buttons .group-label {
+    -fx-font-size: 0.9em;
+    -fx-text-fill: -color-fg-muted;
 }
 
 .search-field {
@@ -44,4 +45,9 @@
 
 .link-list .list-cell {
     -fx-padding: 4 8 4 8;
+}
+
+/* less side padding, so long labels like "Fahrkartenautomaten" fit at the minimum window width */
+.object-buttons .button {
+    -fx-padding: 6 4 6 4;
 }

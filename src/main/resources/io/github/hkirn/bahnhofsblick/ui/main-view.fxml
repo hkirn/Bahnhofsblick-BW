@@ -4,7 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressIndicator?>
-<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
@@ -35,28 +35,51 @@
                </children>
             </HBox>
             <Label styleClass="section-label" text="Ausstattung des Bahnhofs" />
-            <FlowPane fx:id="pane_objectButtons" hgap="8.0" vgap="8.0" styleClass="object-buttons">
+            <!-- object type buttons, grouped by topic; equal column widths -->
+            <HBox fx:id="pane_objectButtons" spacing="12.0" styleClass="object-buttons">
                <children>
-                  <Button fx:id="btn_displayHaltesteig" mnemonicParsing="false" onAction="#onActionBtnDisplayHaltesteig" text="Bahnsteige" />
-                  <Button fx:id="btn_displayGleisquerung" mnemonicParsing="false" onAction="#onActionBtnDisplayGleisquerung" text="Gleisquerungen" />
-                  <Button fx:id="btn_displayAufzug" mnemonicParsing="false" onAction="#onActionBtnDisplayAufzug" text="Aufzug" />
-                  <Button fx:id="btn_displayRolltreppe" mnemonicParsing="false" onAction="#onActionBtnDisplayRolltreppe" text="Rolltreppe" />
-                  <Button fx:id="btn_displayTreppe" mnemonicParsing="false" onAction="#onActionBtnDisplayTreppe" text="Treppe" />
-                  <Button fx:id="btn_displayRampe" mnemonicParsing="false" onAction="#onActionBtnDisplayRampe" text="Rampe" />
-                  <Button fx:id="btn_displayTuer" mnemonicParsing="false" onAction="#onActionBtnDisplayTuer" text="Tür" />
-                  <Button fx:id="btn_displayEngstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayEngstelle" text="Engstellen" />
-                  <Button fx:id="btn_displayWeg" mnemonicParsing="false" onAction="#onActionBtnDisplayWeg" text="Unterführung/Weg/Brücke" />
-                  <Button fx:id="btn_displayVerkaufsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayVerkaufsstelle" text="Verkaufsstelle" />
-                  <Button fx:id="btn_displayInformationsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayInformationsstelle" text="Informationsstelle" />
-                  <Button fx:id="btn_displayToilette" mnemonicParsing="false" onAction="#onActionBtnDisplayToilette" text="Toilette" />
-                  <Button fx:id="btn_displayStationsplan" mnemonicParsing="false" onAction="#onActionBtnDisplayStationsplan" text="Stationsplan" />
-                  <Button fx:id="btn_displayFahrkartenautomat" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrkartenautomat" text="Fahrkartenautomaten" />
-                  <Button fx:id="btn_displayParkplatz" mnemonicParsing="false" onAction="#onActionBtnDisplayParkplatz" text="Parkplatz" />
-                  <Button fx:id="btn_displayTaxi" mnemonicParsing="false" onAction="#onActionBtnDisplayTaxi" text="Taxi" />
-                  <Button fx:id="btn_displayLeihradanlage" mnemonicParsing="false" onAction="#onActionBtnDisplayLeihradanlage" text="Leihradanlage" />
-                  <Button fx:id="btn_displayFahrradanlage" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrradanlage" text="Fahrradanlagen" />
+                  <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0">
+                     <children>
+                        <Label styleClass="group-label" text="Bahnsteig und Wege" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayHaltesteig" mnemonicParsing="false" onAction="#onActionBtnDisplayHaltesteig" text="Bahnsteige" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayGleisquerung" mnemonicParsing="false" onAction="#onActionBtnDisplayGleisquerung" text="Gleisquerungen" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayWeg" mnemonicParsing="false" onAction="#onActionBtnDisplayWeg" text="Wege und Brücken">
+                           <tooltip><Tooltip text="Unterführungen, Wege und Brücken" /></tooltip>
+                        </Button>
+                        <Button maxWidth="Infinity" fx:id="btn_displayEngstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayEngstelle" text="Engstellen" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayTuer" mnemonicParsing="false" onAction="#onActionBtnDisplayTuer" text="Tür" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0">
+                     <children>
+                        <Label styleClass="group-label" text="Höhe überwinden" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayAufzug" mnemonicParsing="false" onAction="#onActionBtnDisplayAufzug" text="Aufzug" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayRolltreppe" mnemonicParsing="false" onAction="#onActionBtnDisplayRolltreppe" text="Rolltreppe" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayTreppe" mnemonicParsing="false" onAction="#onActionBtnDisplayTreppe" text="Treppe" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayRampe" mnemonicParsing="false" onAction="#onActionBtnDisplayRampe" text="Rampe" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0">
+                     <children>
+                        <Label styleClass="group-label" text="Service" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayVerkaufsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayVerkaufsstelle" text="Verkaufsstelle" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayFahrkartenautomat" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrkartenautomat" text="Fahrkartenautomaten" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayInformationsstelle" mnemonicParsing="false" onAction="#onActionBtnDisplayInformationsstelle" text="Informationsstelle" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayToilette" mnemonicParsing="false" onAction="#onActionBtnDisplayToilette" text="Toilette" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayStationsplan" mnemonicParsing="false" onAction="#onActionBtnDisplayStationsplan" text="Stationsplan" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0">
+                     <children>
+                        <Label styleClass="group-label" text="An- und Abreise" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayParkplatz" mnemonicParsing="false" onAction="#onActionBtnDisplayParkplatz" text="Parkplatz" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayTaxi" mnemonicParsing="false" onAction="#onActionBtnDisplayTaxi" text="Taxi" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayFahrradanlage" mnemonicParsing="false" onAction="#onActionBtnDisplayFahrradanlage" text="Fahrradanlagen" />
+                        <Button maxWidth="Infinity" fx:id="btn_displayLeihradanlage" mnemonicParsing="false" onAction="#onActionBtnDisplayLeihradanlage" text="Leihradanlage" />
+                     </children>
+                  </VBox>
                </children>
-            </FlowPane>
+            </HBox>
          </children>
       </VBox>
       <VBox fx:id="vboxRight" minWidth="480.0" prefWidth="640.0" spacing="8.0" HBox.hgrow="ALWAYS" />
