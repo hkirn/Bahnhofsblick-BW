@@ -168,7 +168,7 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 Starten:
 
 ```bash
-java -jar target/Bahnhofsblick-BW-1.1.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-1.2.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -227,13 +227,13 @@ führt die Tests aus und stellt eine Linux-JAR-Datei als Artefakt bereit.
 Ein Release entsteht automatisch über [release.yml](.github/workflows/release.yml), sobald ein Versions-Tag
 gepusht wird:
 
-1. Version in der `pom.xml` setzen, z. B. `1.1.0`.
-2. Release-Notes anlegen: `.github/release-notes/v1.1.0.md` (erste Zeile = Titel des Releases).
+1. Version in der `pom.xml` setzen, z. B. `1.2.0`.
+2. Release-Notes anlegen: `.github/release-notes/v1.2.0.md` (erste Zeile = Titel des Releases).
 3. Committen und pushen, dann den Tag setzen und pushen:
 
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.2.0
+   git push origin v1.2.0
    ```
 
 Der Workflow prüft, ob Tag und Version zusammenpassen, und führt die Tests aus. Dann baut er:
@@ -251,7 +251,7 @@ Installer lokal bauen (nur für das eigene System, mit JDK 17):
 
 ```bash
 mvn clean package
-packaging/build-installer.sh 1.1.0 installer
+packaging/build-installer.sh 1.2.0 installer
 ```
 
 ## Lizenzen
