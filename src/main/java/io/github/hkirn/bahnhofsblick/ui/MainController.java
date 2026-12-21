@@ -203,6 +203,7 @@ public class MainController implements Initializable {
         btnPictureOpen = new Button("Im Browser öffnen ↗");
         btnPictureOpen.getStyleClass().add("picture-open");
         btnPictureOpen.setTooltip(new Tooltip("Foto in voller Größe bzw. Position auf OpenStreetMap im Browser öffnen"));
+        btnPictureOpen.setAccessibleText("Foto bzw. Position im Browser öffnen");
         btnPictureOpen.setFocusTraversable(false);
         btnPictureOpen.setOnAction(event -> openShownLinkInBrowser());
         StackPane.setAlignment(btnPictureOpen, Pos.TOP_RIGHT);
@@ -215,6 +216,8 @@ public class MainController implements Initializable {
         Button button = new Button(text);
         button.getStyleClass().add("picture-nav");
         button.setTooltip(new Tooltip(tooltip));
+        // screen readers would only read the arrow character
+        button.setAccessibleText(tooltip.replaceAll(" \\(.\\)$", ""));
         button.setFocusTraversable(false);
         button.setOnAction(event -> stepPicture(step));
         StackPane.setMargin(button, new Insets(0, 10, 0, 10));
@@ -473,8 +476,11 @@ public class MainController implements Initializable {
             lblPictureCaption.setText(pictureLinks.get(linkIndex).getBezeichnung()
                     + "  ·  " + (linkIndex + 1) + " / " + pictureLinks.size());
             lblPictureCaption.setVisible(true);
+            // what is shown in the picture area, for screen readers
+            webView.setAccessibleText(lblPictureCaption.getText().replace("  ·  ", ", ").replace(" / ", " von "));
         } else {
             lblPictureCaption.setVisible(false);
+            webView.setAccessibleText("Bildbereich");
         }
         if (pictureLinkListView != null) {
             if (linkIndex >= 0) {
@@ -786,6 +792,7 @@ public class MainController implements Initializable {
         textFieldSearchStationByTown = new TextField();
         textFieldSearchStationByTown.getStyleClass().add("search-field");
         textFieldSearchStationByTown.setPromptText("Ort, Bahnhof oder Landkreis suchen, z. B. Stuttgart oder Schwabstraße");
+        textFieldSearchStationByTown.setAccessibleText("Bahnhofssuche: Ort, Bahnhof oder Landkreis");
         textFieldSearchStationByTown.setTooltip(new Tooltip("Suche (Strg+F), Eingabe löschen (Esc)"));
         container.getChildren().add(textFieldSearchStationByTown);
 
@@ -849,6 +856,7 @@ public class MainController implements Initializable {
             button.getStyleClass().add("small");
             button.setMinWidth(0);
             button.setTooltip(new Tooltip(station.getHST_Name() + "  ·  " + placeOf(station)));
+            button.setAccessibleText("Zuletzt geöffnet: " + station.getHST_Name());
             button.setOnAction(event -> {
                 stationListTopIndex = firstVisibleStationIndex();
                 openStation(station);
@@ -1069,6 +1077,8 @@ public class MainController implements Initializable {
         objectTypeButtons().forEach((type, button) -> {
             int count = manager.getObjekteList(haltestelleObject.getID(), type).size();
             button.setText(count > 0 ? baseText(button) + " (" + count + ")" : baseText(button));
+            button.setAccessibleText(baseText(button) + ", "
+                    + (count == 1 ? "1 Eintrag" : (count == 0 ? "keine" : count) + " Einträge"));
             button.setDisable(count == 0 && !type.equals("Haltesteig"));
         });
         btn_otherStation.setDisable(false);

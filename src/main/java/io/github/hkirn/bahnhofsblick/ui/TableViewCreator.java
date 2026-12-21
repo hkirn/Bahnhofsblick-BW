@@ -59,7 +59,9 @@ public class TableViewCreator {
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(!empty && "Ja".equals(item) ? "✓" : null);
+                boolean photos = !empty && "Ja".equals(item);
+                setText(photos ? "✓" : null);
+                setAccessibleText(empty ? null : (photos ? "Fotos vorhanden" : "keine Fotos"));
             }
         });
         // Some stations have no town in the dataset: list them after the others
@@ -99,7 +101,7 @@ public class TableViewCreator {
         TableColumn<InfoObject, String> infoColumn = new TableColumn<>(description2ndColumn);
         // coded values of the dataset (e.g. Anlagentyp of a Fahrradanlage) as readable text
         infoColumn.setCellValueFactory(
-                cell -> new SimpleStringProperty(ValueLabels.readable(cell.getValue().getInfo())));
+                cell -> new SimpleStringProperty(ValueLabels.display(cell.getValue().getInfo())));
 
         infoObjectTableView = new TableView<>();
         infoObjectTableView.setPrefHeight(hight);
@@ -206,6 +208,7 @@ public class TableViewCreator {
                 Button showButton = new Button("Anzeigen");
                 showButton.getStyleClass().add("small");
                 showButton.setOnAction((event) -> onActionShow(item, controller));
+                showButton.setAccessibleText(item.getBezeichnung() + " anzeigen");
                 setText(item.getBezeichnung());
                 setGraphic(showButton);
             }
@@ -252,9 +255,11 @@ public class TableViewCreator {
             return null;
         }
         for (InfoObject infoObject : list2Convert) {
-            if ((infoObject.getInfo() != null) && (!infoObject.getInfo().trim().equals("")) && (!infoObject.getInfo().trim().equals("0"))) {
-                // coded values of the dataset (e.g. "keine_Beleuchtung") as readable text
-                listToReturn.add(new InfoObject(infoObject.getInfoType(), ValueLabels.readable(infoObject.getInfo())));
+            // empty values and 0 (missing numbers) are not shown
+            if (!ValueLabels.isMissing(infoObject.getInfo())) {
+                // coded values of the dataset (e.g. "keine_Beleuchtung") as readable text,
+                // numbers in German format
+                listToReturn.add(new InfoObject(infoObject.getInfoType(), ValueLabels.display(infoObject.getInfo())));
             }
         }
         return listToReturn;
