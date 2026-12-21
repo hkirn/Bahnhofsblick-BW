@@ -652,11 +652,14 @@ public class MainController implements Initializable {
         lbl_status.setText("");
     }
 
-    /** Selects and shows the first object of the list that an object type button opened. */
+    /**
+     * Selects the first object of the list that an object type button opened; selecting shows it.
+     * The list gets the focus, so the arrow keys step through the objects right away.
+     */
     private void showFirstObject() {
         if (!infoObjectTableView.getItems().isEmpty()) {
             infoObjectTableView.getSelectionModel().select(0);
-            loadObject();
+            infoObjectTableView.requestFocus();
         }
     }
 

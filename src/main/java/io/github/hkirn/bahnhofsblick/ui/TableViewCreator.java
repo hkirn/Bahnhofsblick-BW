@@ -101,9 +101,12 @@ public class TableViewCreator {
         infoObjectTableView.getSortOrder().add(infoTypeColumn);
         infoObjectTableView.sort();
 
-        infoObjectTableView.setOnMouseClicked(
-                event -> {
-                    controller.loadObject();
+        // show the object as soon as it is selected, by mouse or with the arrow keys
+        infoObjectTableView.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldItem, newItem) -> {
+                    if (newItem != null) {
+                        controller.loadObject();
+                    }
                 });
 
         positionToDisplay.getChildren().add(infoObjectTableView);
