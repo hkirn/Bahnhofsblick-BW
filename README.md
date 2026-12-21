@@ -157,7 +157,7 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 Starten:
 
 ```bash
-java -jar target/Bahnhofsblick-BW-1.0.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-1.1.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -240,7 +240,7 @@ Installer lokal bauen (nur für das eigene System, mit JDK 17):
 
 ```bash
 mvn clean package
-packaging/build-installer.sh 1.0.0 installer
+packaging/build-installer.sh 1.1.0 installer
 ```
 
 ## Lizenzen
