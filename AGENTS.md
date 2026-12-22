@@ -6,7 +6,7 @@ Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Ba
 ## Bauen und Testen
 
 - **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
-- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 54), baut
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 57), baut
   `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
 - `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
 - `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.

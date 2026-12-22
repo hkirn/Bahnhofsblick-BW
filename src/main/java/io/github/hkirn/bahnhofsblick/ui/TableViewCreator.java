@@ -111,6 +111,10 @@ public class TableViewCreator {
 
         infoColumn.setCellFactory(column -> new WrappingCell());
 
+        // numbers in ids and names by value: TREPPE-2 before TREPPE-10, Steig 2 before Steig 10
+        infoTypeColumn.setComparator(TableViewCreator::naturalCompare);
+        infoColumn.setComparator(TableViewCreator::naturalCompare);
+
         infoObjectTableView.getColumns().addAll(infoTypeColumn, infoColumn);
         infoObjectTableView.getSortOrder().add(infoTypeColumn);
         infoObjectTableView.sort();
@@ -263,5 +267,44 @@ public class TableViewCreator {
             }
         }
         return listToReturn;
+    }
+
+    /** Compares texts case-insensitively, but runs of digits by their numeric value. */
+    static int naturalCompare(String a, String b) {
+        if (a == null || b == null) {
+            return a == null ? (b == null ? 0 : -1) : 1;
+        }
+        int i = 0;
+        int j = 0;
+        while (i < a.length() && j < b.length()) {
+            char ca = a.charAt(i);
+            char cb = b.charAt(j);
+            if (Character.isDigit(ca) && Character.isDigit(cb)) {
+                int startA = i;
+                int startB = j;
+                while (i < a.length() && Character.isDigit(a.charAt(i))) {
+                    i++;
+                }
+                while (j < b.length() && Character.isDigit(b.charAt(j))) {
+                    j++;
+                }
+                String numA = a.substring(startA, i).replaceFirst("^0+(?=.)", "");
+                String numB = b.substring(startB, j).replaceFirst("^0+(?=.)", "");
+                int result = numA.length() != numB.length()
+                        ? Integer.compare(numA.length(), numB.length())
+                        : numA.compareTo(numB);
+                if (result != 0) {
+                    return result;
+                }
+            } else {
+                int result = Character.compare(Character.toLowerCase(ca), Character.toLowerCase(cb));
+                if (result != 0) {
+                    return result;
+                }
+                i++;
+                j++;
+            }
+        }
+        return Integer.compare(a.length() - i, b.length() - j);
     }
 }

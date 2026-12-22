@@ -21,7 +21,7 @@ public class ObjectTemplate {
   /** Reads the columns that every NVBW object dataset has. */
   protected void setCommonVariables(CsvRow row) {
     this.ID = convertToNull(row.get("ID"));
-    this.HST_DHID = convertToNull(row.get("HST_DHID"));
+    this.HST_DHID = convertToNull(row.get("HST_DHID", "HST_ID")); // HST_ID in Bahnsteigelement
     this.HST_Name = convertToNull(row.get("HST_Name"));
     this.Datenquelle = convertToNull(row.get("Datenquelle"));
     this.Datenstatus = convertToNull(row.get("Datenstatus"));

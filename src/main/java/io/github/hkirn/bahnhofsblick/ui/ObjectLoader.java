@@ -1,6 +1,9 @@
 package io.github.hkirn.bahnhofsblick.ui;
 
 import io.github.hkirn.bahnhofsblick.data.*;
+import io.github.hkirn.bahnhofsblick.model.InfoObject;
+import io.github.hkirn.bahnhofsblick.model.LinkObject;
+import javafx.collections.ObservableList;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
@@ -109,7 +112,17 @@ public class ObjectLoader {
                 manager.searchHaltesteigById(id);
         controller.showLink(foundObject.getFotoToShow());
         infoDisplay.getChildren().clear();
-        controller.createMenuFooter(foundObject.getInfo(), foundObject.getLink());
+        // elements along the platform (stop signs, stairs, roof ...) after the platform's own data
+        ObservableList<InfoObject> info = foundObject.getInfo();
+        ObservableList<LinkObject> links = foundObject.getLink();
+        for (BahnsteigelementObject element : manager.getBahnsteigelemente(foundObject)) {
+            info.add(element.getPlatformInfo());
+            LinkObject photo = element.getPlatformPhoto();
+            if (photo != null) {
+                links.add(photo);
+            }
+        }
+        controller.createMenuFooter(info, links);
     }
 
     private void refreshAufzug(VBox infoDisplay, String id) {

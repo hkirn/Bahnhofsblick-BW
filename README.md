@@ -42,6 +42,8 @@ sie in einer übersichtlichen Oberfläche durchsuchbar.
   Liste
 - Kurzübersicht „Auf einen Blick“ für jeden Bahnhof: Bahnsteige, Aufzüge, Rampen, Treppen, Toilette, Ansagen
 - Bahnsteige, Aufzüge, Rampen, Treppen, Zugänge, Toiletten, Fahrkartenautomaten, Parkplätze, Fahrradanlagen u. v. m.
+- Bei jedem Bahnsteig die Elemente entlang der Kante: Haltepunkte (H-Tafeln), Abschnitte, Treppenzugänge, Überdachung
+  und Höhenwechsel in ihrer Reihenfolge, meist mit Foto und teils mit Abstand vom Bahnsteiganfang
   mit allen Angaben des Datensatzes
 - Fotos der NVBW, und für jedes Objekt die Position auf einer OpenStreetMap-Karte
 - Ort und Landkreis jeder Station (Ort aus dem Datensatz, Landkreis aus dem Kreisschlüssel der Stations-ID)

@@ -204,4 +204,23 @@ public class DatasetParsingTest {
     assertEquals("0", info(aufzug.getInfo(), "Türweite in cm"));
     assertEquals("0", info(aufzug.getInfo(), "Kabinenbreite in cm"));
   }
+
+  @Test
+  public void bahnsteigelement() throws IOException {
+    List<CsvRow> rows = load("Bahnsteigelement.csv");
+    BahnsteigelementObject stairs = new BahnsteigelementObject(rows.get(3));
+    // the station id is in column HST_ID here, not HST_DHID
+    assertEquals("de:08125:1438", stairs.getHST_ID());
+    assertEquals("de:08125:1438:3:2", stairs.getSteigId());
+    assertEquals(4, stairs.getNummer());
+    assertEquals("Treppenzugang (227,7 m)", stairs.getDescription());
+    assertEquals("Am Bahnsteig, Nr. 4", stairs.getPlatformInfo().getInfoType());
+    assertEquals("Treppenzugang (227,7 m)", stairs.getPlatformInfo().getInfo());
+    assertEquals("Foto Nr. 4: Treppenzugang", stairs.getPlatformPhoto().getBezeichnung());
+    assertTrue(stairs.getPlatformPhoto().getLink().endsWith(".jpg"));
+
+    BahnsteigelementObject start = new BahnsteigelementObject(rows.get(0));
+    assertEquals("Bahnsteiganfang (0 m)", start.getDescription());
+  }
+
 }

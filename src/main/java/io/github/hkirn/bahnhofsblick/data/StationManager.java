@@ -11,6 +11,7 @@ import java.io.InputStreamReader;
 import java.time.Instant;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.Locale;
@@ -34,6 +35,7 @@ public class StationManager {
   private final ArrayList<StationsplanObject> stationsplanObjects = new ArrayList<>();
   private final ArrayList<TaxiObject> taxiObjects = new ArrayList<>();
   private final ArrayList<ToiletteObject> toiletteObjects = new ArrayList<>();
+  private final ArrayList<BahnsteigelementObject> bahnsteigelementObjects = new ArrayList<>();
   private final ArrayList<TreppeObject> treppeObjects = new ArrayList<>();
   private final ArrayList<TuerObject> tuerObjects = new ArrayList<>();
   private final ArrayList<VerkaufsstelleObject> verkaufsstelleObjects = new ArrayList<>();
@@ -56,7 +58,7 @@ public class StationManager {
 
   public HaltestelleObject searchById(String id) {
     for (HaltestelleObject haltestelleObject : haltestelleList) {
-      if (haltestelleObject.getID().equals(id)) {
+      if (id.equals(haltestelleObject.getID())) {
         //System.out.println("Haltestelle found");
         return haltestelleObject;
       }
@@ -66,7 +68,7 @@ public class StationManager {
 
   public HaltesteigObject searchHaltesteigById(String id) {
     for (HaltesteigObject haltesteigObject : haltesteigList) {
-      if (haltesteigObject.getID().equals(id)) {
+      if (id.equals(haltesteigObject.getID())) {
         return haltesteigObject;
       }
     }
@@ -75,7 +77,7 @@ public class StationManager {
 
   public AufzugObject searchAufzugById(String id) {
     for (AufzugObject aufzugObject : aufzugObjectList) {
-      if (aufzugObject.getID().equals(id)) {
+      if (id.equals(aufzugObject.getID())) {
         return aufzugObject;
       }
     }
@@ -84,7 +86,7 @@ public class StationManager {
 
   public EngstelleObject searchEngstelleById(String id) {
     for (EngstelleObject engstelleObject : engstelleObjectList) {
-      if (engstelleObject.getID().equals(id)) {
+      if (id.equals(engstelleObject.getID())) {
         return engstelleObject;
       }
     }
@@ -93,7 +95,7 @@ public class StationManager {
 
   public FahrkartenautomatObject searchFahrkartenautomatById(String id) {
     for (FahrkartenautomatObject foundObject : fahrkartenautomatObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -102,7 +104,7 @@ public class StationManager {
 
   public FahrradanlageObject searchFahrradanlageById(String id) {
     for (FahrradanlageObject foundObject : fahrradanlageObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -111,7 +113,7 @@ public class StationManager {
 
   public GleisquerungObject searchGleisquerungById(String id) {
     for (GleisquerungObject foundObject : gleisquerungObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -120,7 +122,7 @@ public class StationManager {
 
   public InformationsstelleObject searchInformationsstelleById(String id) {
     for (InformationsstelleObject foundObject : informationsstelleObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -129,7 +131,7 @@ public class StationManager {
 
   public LeihradanlageObject searchLeihradanlageById(String id) {
     for (LeihradanlageObject foundObject : leihradanlageObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -138,7 +140,7 @@ public class StationManager {
 
   public ParkplatzObject searchParkplatzById(String id) {
     for (ParkplatzObject foundObject : parkplatzObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -147,7 +149,7 @@ public class StationManager {
 
   public RampeObject searchRampeById(String id) {
     for (RampeObject foundObject : rampeObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -156,7 +158,7 @@ public class StationManager {
 
   public RolltreppeObject searchRolltreppeById(String id) {
     for (RolltreppeObject foundObject : rolltreppeObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -165,7 +167,7 @@ public class StationManager {
 
   public StationsplanObject searchStationsplanById(String id) {
     for (StationsplanObject foundObject : stationsplanObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -174,7 +176,7 @@ public class StationManager {
 
   public TaxiObject searchTaxiById(String id) {
     for (TaxiObject foundObject : taxiObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -183,7 +185,7 @@ public class StationManager {
 
   public ToiletteObject searchToiletteById(String id) {
     for (ToiletteObject foundObject : toiletteObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -192,7 +194,7 @@ public class StationManager {
 
   public TreppeObject searchTreppeById(String id) {
     for (TreppeObject foundObject : treppeObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -201,7 +203,7 @@ public class StationManager {
 
   public TuerObject searchTuerById(String id) {
     for (TuerObject foundObject : tuerObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -210,7 +212,7 @@ public class StationManager {
 
   public VerkaufsstelleObject searchVerkaufsstelleById(String id) {
     for (VerkaufsstelleObject foundObject : verkaufsstelleObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -219,7 +221,7 @@ public class StationManager {
 
   public WegObject searchWegById(String id) {
     for (WegObject foundObject : wegObjects) {
-      if (foundObject.getID().equals(id)) {
+      if (id.equals(foundObject.getID())) {
         return foundObject;
       }
     }
@@ -324,6 +326,12 @@ public class StationManager {
     }
   }
 
+  private void createBahnsteigelement(ArrayList<CsvRow> list) {
+    for (CsvRow row : list) {
+      this.bahnsteigelementObjects.add(new BahnsteigelementObject(row));
+    }
+  }
+
   private void createToilette(ArrayList<CsvRow> list) {
     for (CsvRow row : list) {
       ToiletteObject createdObject = new ToiletteObject(row);
@@ -364,6 +372,28 @@ public class StationManager {
     return haltesteigList.stream().filter(o -> dhid.equals(o.getHST_ID())).collect(Collectors.toList());
   }
 
+  /**
+   * Elements along a platform (stop signs, sections, stairs, roof ...), ordered from the start of
+   * the platform; loaded with the platforms (getObjekteList "Haltesteig"). A few elements in the
+   * dataset name no platform: they are shown if the station has only this one platform and the
+   * platform has no elements of its own.
+   */
+  public List<BahnsteigelementObject> getBahnsteigelemente(HaltesteigObject platform) {
+    String station = platform.getHST_ID();
+    List<BahnsteigelementObject> elements = bahnsteigelementObjects.stream()
+        .filter(e -> platform.getID().equals(e.getSteigId()))
+        .collect(Collectors.toList());
+    boolean onlyPlatform = station != null
+        && haltesteigList.stream().filter(o -> station.equals(o.getHST_ID())).count() == 1;
+    if (elements.isEmpty() && onlyPlatform) {
+      elements = bahnsteigelementObjects.stream()
+          .filter(e -> e.getSteigId() == null && station.equals(e.getHST_ID()))
+          .collect(Collectors.toList());
+    }
+    elements.sort(Comparator.comparingInt(BahnsteigelementObject::getNummer));
+    return elements;
+  }
+
   /** Toilets of a station; the Toilette file must have been loaded (getObjekteList). */
   public List<ToiletteObject> getToiletten(String dhid) {
     return toiletteObjects.stream().filter(o -> dhid.equals(o.getHST_ID())).collect(Collectors.toList());
@@ -397,8 +427,12 @@ public class StationManager {
         if (haltesteigList.isEmpty()) {
           createHaltesteig(readCsv("BFRK_Haltesteig.csv"));
         }
+        if (bahnsteigelementObjects.isEmpty()) {
+          // shown with their platform, see getBahnsteigelemente
+          createBahnsteigelement(readCsv("BFRK_Bahnsteigelement.csv"));
+        }
         for (HaltesteigObject foundObject : this.haltesteigList) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -408,7 +442,7 @@ public class StationManager {
           createAufzug(readCsv("BFRK_Aufzug.csv"));
         }
         for (AufzugObject foundObject : this.aufzugObjectList) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -418,7 +452,7 @@ public class StationManager {
           createEngstelle(readCsv("BFRK_Engstelle.csv"));
         }
         for (EngstelleObject foundObject : this.engstelleObjectList) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -428,7 +462,7 @@ public class StationManager {
           createFahrkartenautomat(readCsv("BFRK_Fahrkartenautomat.csv"));
         }
         for (FahrkartenautomatObject foundObject : this.fahrkartenautomatObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -438,7 +472,7 @@ public class StationManager {
           createFahrradanlage(readCsv("BFRK_Fahrradanlage.csv"));
         }
         for (FahrradanlageObject foundObject : this.fahrradanlageObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -448,7 +482,7 @@ public class StationManager {
           createGleisquerung(readCsv("BFRK_Gleisquerung.csv"));
         }
         for (GleisquerungObject foundObject : this.gleisquerungObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -458,7 +492,7 @@ public class StationManager {
           createInformationsstelle(readCsv("BFRK_Informationsstelle.csv"));
         }
         for (InformationsstelleObject foundObject : this.informationsstelleObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -468,7 +502,7 @@ public class StationManager {
           createLeihradanlage(readCsv("BFRK_Leihradanlage.csv"));
         }
         for (LeihradanlageObject foundObject : this.leihradanlageObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -478,7 +512,7 @@ public class StationManager {
           createParkplatz(readCsv("BFRK_Parkplatz.csv"));
         }
         for (ParkplatzObject foundObject : this.parkplatzObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -488,7 +522,7 @@ public class StationManager {
           createRampe(readCsv("BFRK_Rampe.csv"));
         }
         for (RampeObject foundObject : this.rampeObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -498,7 +532,7 @@ public class StationManager {
           createRollteppe(readCsv("BFRK_Rolltreppe.csv"));
         }
         for (RolltreppeObject foundObject : this.rolltreppeObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -508,7 +542,7 @@ public class StationManager {
           createStationsplan(readCsv("BFRK_Stationsplan.csv"));
         }
         for (StationsplanObject foundObject : this.stationsplanObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -518,7 +552,7 @@ public class StationManager {
           createTaxi(readCsv("BFRK_Taxi.csv"));
         }
         for (TaxiObject foundObject : this.taxiObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -528,7 +562,7 @@ public class StationManager {
           createToilette(readCsv("BFRK_Toilette.csv"));
         }
         for (ToiletteObject foundObject : this.toiletteObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -538,7 +572,7 @@ public class StationManager {
           createTreppe(readCsv("BFRK_Treppe.csv"));
         }
         for (TreppeObject foundObject : this.treppeObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -548,7 +582,7 @@ public class StationManager {
           createTuer(readCsv("BFRK_Tuer.csv"));
         }
         for (TuerObject foundObject : this.tuerObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -558,7 +592,7 @@ public class StationManager {
           createVerkaufsstelle(readCsv("BFRK_Verkaufsstelle.csv"));
         }
         for (VerkaufsstelleObject foundObject : this.verkaufsstelleObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
@@ -568,7 +602,7 @@ public class StationManager {
           createWeg(readCsv("BFRK_Weg.csv"));
         }
         for (WegObject foundObject : this.wegObjects) {
-          if (foundObject.getHST_ID().equals(dhid)) {
+          if (dhid.equals(foundObject.getHST_ID())) {
             info.add(createInfoObject(foundObject.getID(), foundObject.getDescription()));
           }
         }
