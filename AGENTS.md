@@ -1,17 +1,17 @@
 # AGENTS.md – Hinweise für KI-Agenten und neue Entwickler
 
 Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Barrierefreiheit an BW-Bahnhöfen"
-(CSV-Dateien, zur Laufzeit von nvbw.de geladen) anzeigt. Nutzerdoku: [README.md](README.md).
+(CSV-Dateien in einer ZIP-Datei, zur Laufzeit von nvbw.de geladen) anzeigt. Nutzerdoku: [README.md](README.md).
 
 ## Bauen und Testen
 
 - **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
-- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 47), baut
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 52), baut
   `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
 - `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
 - `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.
-- Die App lädt beim Start und bei der ersten Bahnhofswahl Daten aus dem Internet und speichert sie lokal
-  (`DatasetCache`); danach fragt sie nur per `If-Modified-Since` nach Änderungen, ohne Netz nimmt sie die gespeicherten
+- Die App lädt beim Start die ZIP-Datei mit allen CSV-Dateien des Datensatzes (`NvbwDataset`, ca. 3 MB; fehlt sie
+  oder eine Datei darin, werden die Dateien einzeln geladen) und speichert sie lokal (`DatasetCache`); danach fragt sie nur per `If-Modified-Since` nach Änderungen, ohne Netz nimmt sie die gespeicherten
   Daten. Ohne Netz und ohne gespeicherte Daten bleibt die Liste leer.
 - Tests brauchen kein Netz und keine Anzeige. Änderungen an der Oberfläche zusätzlich durch Starten der App prüfen –
   am besten mit JDK 17 und einem kleinen Skript, das die Szene per `Scene.snapshot` als PNG speichert.
@@ -25,7 +25,7 @@ Ein Java-Modul `io.github.hkirn.bahnhofsblick` ([module-info.java](src/main/java
 | `io.github.hkirn.bahnhofsblick` | `Main` – Startklasse für das JAR (ruft `BahnhofsblickApp.main`) |
 | `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste), `Settings` (gespeicherte Einstellungen über `java.util.prefs`), `UpdateCheck` (fragt GitHub nach neuerem Release) |
 | `….model` | `InfoObject`, `LinkObject` – Zeilen für Tabellen/Listen (per `PropertyValueFactory` gelesen, daher exportiert) |
-| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `StationSummary` (Kurzübersicht „Auf einen Blick“), `DatasetCache` (CSV-Dateien lokal speichern), `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
+| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `StationSummary` (Kurzübersicht „Auf einen Blick“), `NvbwDataset` (CSV-Dateien aus der ZIP-Datei, sonst einzeln), `DatasetCache` (Downloads lokal speichern), `HaltestelleDataAdder` (Ort/Landkreis aus `haltestellen-2.csv`) |
 
 Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.fxml`, `app.css`),
 `startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte). `src/main/resources-filtered/…/version.properties` wird von Maven mit der

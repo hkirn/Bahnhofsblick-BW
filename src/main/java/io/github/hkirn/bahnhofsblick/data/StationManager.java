@@ -38,17 +38,20 @@ public class StationManager {
   private final ArrayList<TuerObject> tuerObjects = new ArrayList<>();
   private final ArrayList<VerkaufsstelleObject> verkaufsstelleObjects = new ArrayList<>();
   private final ArrayList<WegObject> wegObjects = new ArrayList<>();
-  private final String urlNvbw = "https://www.nvbw.de/fileadmin/user_upload/service/open_data/haltestellen/SPNV/";
+  private static final String URL_NVBW =
+      "https://www.nvbw.de/fileadmin/user_upload/service/open_data/haltestellen/";
+  // all CSV files in one ZIP file; the single files are the fallback
+  private final NvbwDataset dataset = new NvbwDataset(DatasetCache.createDefault(),
+      URL_NVBW + "BFRK-Barrierefreiheit_an_BW_Bahnhoefen.zip", URL_NVBW + "SPNV/");
   public static int pseudoIdCounter;
   // newest Last-Modified date of the CSV files loaded so far (0 = unknown)
   private volatile long dataLastModified;
   // true if at least one file came from the local copy because the download failed
   private volatile boolean offline;
-  private final DatasetCache cache = DatasetCache.createDefault();
 
   public StationManager() {
     pseudoIdCounter = 1000;
-    createHaltestellen(readCsv(urlNvbw + "BFRK_Haltestelle.csv"));
+    createHaltestellen(readCsv("BFRK_Haltestelle.csv"));
     HaltestelleDataAdder haltesteigDataAdder = new HaltestelleDataAdder(haltestelleList);
     haltesteigDataAdder.addInformation();
   }
@@ -393,7 +396,7 @@ public class StationManager {
     switch (type) {
       case "Haltesteig" -> {
         if (haltesteigList.isEmpty()) {
-          createHaltesteig(readCsv(urlNvbw + "BFRK_Haltesteig.csv"));
+          createHaltesteig(readCsv("BFRK_Haltesteig.csv"));
         }
         for (HaltesteigObject foundObject : this.haltesteigList) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -403,7 +406,7 @@ public class StationManager {
       }
       case "Aufzug" -> {
         if (aufzugObjectList.isEmpty()) {
-          createAufzug(readCsv(urlNvbw + "BFRK_Aufzug.csv"));
+          createAufzug(readCsv("BFRK_Aufzug.csv"));
         }
         for (AufzugObject foundObject : this.aufzugObjectList) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -413,7 +416,7 @@ public class StationManager {
       }
       case "Engstelle" -> {
         if (engstelleObjectList.isEmpty()) {
-          createEngstelle(readCsv(urlNvbw + "BFRK_Engstelle.csv"));
+          createEngstelle(readCsv("BFRK_Engstelle.csv"));
         }
         for (EngstelleObject foundObject : this.engstelleObjectList) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -423,7 +426,7 @@ public class StationManager {
       }
       case "Fahrkartenautomat" -> {
         if (fahrkartenautomatObjects.isEmpty()) {
-          createFahrkartenautomat(readCsv(urlNvbw + "BFRK_Fahrkartenautomat.csv"));
+          createFahrkartenautomat(readCsv("BFRK_Fahrkartenautomat.csv"));
         }
         for (FahrkartenautomatObject foundObject : this.fahrkartenautomatObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -433,7 +436,7 @@ public class StationManager {
       }
       case "Fahrradanlage" -> {
         if (fahrradanlageObjects.isEmpty()) {
-          createFahrradanlage(readCsv(urlNvbw + "BFRK_Fahrradanlage.csv"));
+          createFahrradanlage(readCsv("BFRK_Fahrradanlage.csv"));
         }
         for (FahrradanlageObject foundObject : this.fahrradanlageObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -443,7 +446,7 @@ public class StationManager {
       }
       case "Gleisquerung" -> {
         if (gleisquerungObjects.isEmpty()) {
-          createGleisquerung(readCsv(urlNvbw + "BFRK_Gleisquerung.csv"));
+          createGleisquerung(readCsv("BFRK_Gleisquerung.csv"));
         }
         for (GleisquerungObject foundObject : this.gleisquerungObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -453,7 +456,7 @@ public class StationManager {
       }
       case "Informationsstelle" -> {
         if (informationsstelleObjects.isEmpty()) {
-          createInformationsstelle(readCsv(urlNvbw + "BFRK_Informationsstelle.csv"));
+          createInformationsstelle(readCsv("BFRK_Informationsstelle.csv"));
         }
         for (InformationsstelleObject foundObject : this.informationsstelleObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -463,7 +466,7 @@ public class StationManager {
       }
       case "Leihradanlage" -> {
         if (leihradanlageObjects.isEmpty()) {
-          createLeihradanlage(readCsv(urlNvbw + "BFRK_Leihradanlage.csv"));
+          createLeihradanlage(readCsv("BFRK_Leihradanlage.csv"));
         }
         for (LeihradanlageObject foundObject : this.leihradanlageObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -473,7 +476,7 @@ public class StationManager {
       }
       case "Parkplatz" -> {
         if (parkplatzObjects.isEmpty()) {
-          createParkplatz(readCsv(urlNvbw + "BFRK_Parkplatz.csv"));
+          createParkplatz(readCsv("BFRK_Parkplatz.csv"));
         }
         for (ParkplatzObject foundObject : this.parkplatzObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -483,7 +486,7 @@ public class StationManager {
       }
       case "Rampe" -> {
         if (rampeObjects.isEmpty()) {
-          createRampe(readCsv(urlNvbw + "BFRK_Rampe.csv"));
+          createRampe(readCsv("BFRK_Rampe.csv"));
         }
         for (RampeObject foundObject : this.rampeObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -493,7 +496,7 @@ public class StationManager {
       }
       case "Rolltreppe" -> {
         if (rolltreppeObjects.isEmpty()) {
-          createRollteppe(readCsv(urlNvbw + "BFRK_Rolltreppe.csv"));
+          createRollteppe(readCsv("BFRK_Rolltreppe.csv"));
         }
         for (RolltreppeObject foundObject : this.rolltreppeObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -503,7 +506,7 @@ public class StationManager {
       }
       case "Stationsplan" -> {
         if (stationsplanObjects.isEmpty()) {
-          createStationsplan(readCsv(urlNvbw + "BFRK_Stationsplan.csv"));
+          createStationsplan(readCsv("BFRK_Stationsplan.csv"));
         }
         for (StationsplanObject foundObject : this.stationsplanObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -513,7 +516,7 @@ public class StationManager {
       }
       case "Taxi" -> {
         if (taxiObjects.isEmpty()) {
-          createTaxi(readCsv(urlNvbw + "BFRK_Taxi.csv"));
+          createTaxi(readCsv("BFRK_Taxi.csv"));
         }
         for (TaxiObject foundObject : this.taxiObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -523,7 +526,7 @@ public class StationManager {
       }
       case "Toilette" -> {
         if (toiletteObjects.isEmpty()) {
-          createToilette(readCsv(urlNvbw + "BFRK_Toilette.csv"));
+          createToilette(readCsv("BFRK_Toilette.csv"));
         }
         for (ToiletteObject foundObject : this.toiletteObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -533,7 +536,7 @@ public class StationManager {
       }
       case "Treppe" -> {
         if (treppeObjects.isEmpty()) {
-          createTreppe(readCsv(urlNvbw + "BFRK_Treppe.csv"));
+          createTreppe(readCsv("BFRK_Treppe.csv"));
         }
         for (TreppeObject foundObject : this.treppeObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -543,7 +546,7 @@ public class StationManager {
       }
       case "Tuer" -> {
         if (tuerObjects.isEmpty()) {
-          createTuer(readCsv(urlNvbw + "BFRK_Tuer.csv"));
+          createTuer(readCsv("BFRK_Tuer.csv"));
         }
         for (TuerObject foundObject : this.tuerObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -553,7 +556,7 @@ public class StationManager {
       }
       case "Verkaufsstelle" -> {
         if (verkaufsstelleObjects.isEmpty()) {
-          createVerkaufsstelle(readCsv(urlNvbw + "BFRK_Verkaufsstelle.csv"));
+          createVerkaufsstelle(readCsv("BFRK_Verkaufsstelle.csv"));
         }
         for (VerkaufsstelleObject foundObject : this.verkaufsstelleObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -563,7 +566,7 @@ public class StationManager {
       }
       case "Weg" -> {
         if (wegObjects.isEmpty()) {
-          createWeg(readCsv(urlNvbw + "BFRK_Weg.csv"));
+          createWeg(readCsv("BFRK_Weg.csv"));
         }
         for (WegObject foundObject : this.wegObjects) {
           if (foundObject.getHST_ID().equals(dhid)) {
@@ -578,16 +581,17 @@ public class StationManager {
     return info;
   }
 
-  private ArrayList<CsvRow> readCsv(String url) {
+  /** Reads a CSV file of the dataset, e.g. "BFRK_Aufzug.csv"; empty if it is not available. */
+  private ArrayList<CsvRow> readCsv(String fileName) {
     try {
-      DatasetCache.Result result = cache.load(url);
+      DatasetCache.Result result = dataset.read(fileName);
       dataLastModified = Math.max(dataLastModified, result.lastModified());
       if (result.offline()) {
         offline = true;
       }
       return parseCsv(new ByteArrayInputStream(result.content()));
     } catch (IOException e) {
-      System.out.println("Datensatz konnte nicht geladen werden: " + url);
+      System.out.println("Datensatz konnte nicht geladen werden: " + fileName);
       e.printStackTrace();
       return new ArrayList<>();
     }

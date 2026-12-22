@@ -85,9 +85,8 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 
 1. Rechts im Suchfeld einen Ort, Bahnhof oder Landkreis eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
    gefiltert.
-2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Bahnhof lädt
-   die Software die Daten herunter (ca. 11 MB) und speichert sie; das dauert je nach Verbindung einige Sekunden, eine
-   Ladeanzeige zeigt den Fortschritt.
+2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Start lädt
+   die Software die Daten herunter (ca. 3 MB) und speichert sie; das dauert je nach Verbindung einige Sekunden.
 3. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
    anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 
