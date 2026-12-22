@@ -50,22 +50,15 @@ installiert sein. Nur für die Tests verwendet und nicht ausgeliefert wird
 - Datensatz: <https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-bahnhoefen>
 - Lizenz: [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) (dl-de/by-2-0)
 - Laut Datensatzbeschreibung gehört das Bildmaterial zum offenen Datensatz.
-- Verwendung: Die CSV-Dateien und Fotos werden zur Laufzeit direkt vom Server der NVBW bzw.
-  von MobiData BW geladen und unverändert angezeigt. Die App wählt Felder aus, filtert nach
-  Bahnhof und bereitet sie für die Anzeige auf.
-
-### Haltestellen Baden-Württemberg
-
-- Bereitsteller: NVBW – Nahverkehrsgesellschaft Baden-Württemberg mbH
-- Datensatz: <https://www.nvbw.de/open-data/haltestellen>
-- Lizenz: [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0)
-- **Verändert:** Die Datei `src/main/resources/haltestellen-2.csv` ist ein Auszug (nicht
-  benötigte Spalten und Zeilen entfernt). Sie wird nur genutzt, um Bahnhöfen Ort und
-  Landkreis zuzuordnen.
+- Verwendung: Die CSV-Dateien (als ZIP-Datei) und Fotos werden zur Laufzeit vom Server der
+  NVBW bzw. von MobiData BW geladen; die CSV-Dateien werden lokal gespeichert. Die App wählt
+  Felder aus, filtert nach Bahnhof und bereitet sie für die Anzeige auf (lesbare Bezeichnungen,
+  Zahlen im deutschen Format). Den Landkreis ermittelt sie aus dem amtlichen Kreisschlüssel
+  in der Kennung der Station.
 
 ### Testdaten
 
-`src/test/resources/com/prog/station/nvbwobjectcreator/` enthält kurze Auszüge aus den
+`src/test/resources/io/github/hkirn/bahnhofsblick/data/` enthält kurze Auszüge aus den
 BFRK-Dateien (siehe oben, dl-de/by-2-0, NVBW). **Verändert:** Es sind jeweils nur wenige
 Zeilen; `Aufzug_ohne_Pseudoobjekt.csv` ist zusätzlich künstlich in ein älteres Format
 umgebaut (Spalte entfernt, Spalte umbenannt, Windows-Zeilenenden).

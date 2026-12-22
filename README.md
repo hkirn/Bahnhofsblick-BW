@@ -44,7 +44,7 @@ sie in einer übersichtlichen Oberfläche durchsuchbar.
 - Bahnsteige, Aufzüge, Rampen, Treppen, Zugänge, Toiletten, Fahrkartenautomaten, Parkplätze, Fahrradanlagen u. v. m.
   mit allen Angaben des Datensatzes
 - Fotos der NVBW, und für jedes Objekt die Position auf einer OpenStreetMap-Karte
-- Ort und Landkreis jeder Station aus dem NVBW-Haltestellendatensatz
+- Ort und Landkreis jeder Station (Ort aus dem Datensatz, Landkreis aus dem Kreisschlüssel der Stations-ID)
 - Schriftgröße einstellbar (Strg + / Strg −) und dunkles Design, beides im Menü „Ansicht“
 
 Die Daten kommen direkt von der NVBW. Nach dem ersten Download speichert die App sie lokal und fragt bei späteren
@@ -263,7 +263,7 @@ Lizenztexten steht in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); dieselbe
 
 | Was | Lizenz |
 |---|---|
-| Datensätze "Barrierefreiheit an BW-Bahnhöfen" und "Haltestellen" der NVBW (inkl. Bildmaterial) | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) |
+| Datensatz "Barrierefreiheit an BW-Bahnhöfen" der NVBW (inkl. Bildmaterial) | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) |
 | Kartendaten © OpenStreetMap-Mitwirkende | [ODbL](https://opendatacommons.org/licenses/odbl/) |
 | OpenJFX / JavaFX 17.0.2 (im JAR enthalten) | GPL-2.0 mit Classpath Exception; enthaltene Komponenten u. a. LGPL-2.1 |
 | Leaflet 1.9.4 (im JAR enthalten) | BSD-2-Clause |

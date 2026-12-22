@@ -121,10 +121,17 @@ public class DatasetParsingTest {
     assertEquals("de:08126:11951", haltestelle.getID());
     assertEquals("Waldenburg Bahnhof", haltestelle.getHST_Name());
     assertArrayEquals(new double[] {49.2025622, 9.6585521}, haltestelle.getPos(), DELTA);
+    // town from the dataset, district from the key in the id
+    assertEquals("Waldenburg", haltestelle.getTown());
+    assertEquals("Waldenburg (Württ)", haltestelle.getOrtsteil());
+    assertEquals("Hohenlohekreis", haltestelle.getDistrict());
 
     List<InfoObject> infos = haltestelle.getInfo();
     assertEquals("Nein", info(infos, "Sitzplätze"));
     assertEquals("Nein", info(infos, "Defibrillator vorhanden"));
+    assertEquals("Waldenburg", info(infos, "Gemeinde"));
+    assertEquals("Waldenburg (Württ)", info(infos, "Ortsteil"));
+    assertEquals("Hohenlohekreis", info(infos, "Landkreis"));
     assertTrue(
         link(haltestelle.getLink(), "Haltestelle Foto")
             .endsWith("2ef73185-1a2c-4ec5-9283-a8a133759bad.jpg"));

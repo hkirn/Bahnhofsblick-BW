@@ -52,8 +52,6 @@ public class StationManager {
   public StationManager() {
     pseudoIdCounter = 1000;
     createHaltestellen(readCsv("BFRK_Haltestelle.csv"));
-    HaltestelleDataAdder haltesteigDataAdder = new HaltestelleDataAdder(haltestelleList);
-    haltesteigDataAdder.addInformation();
   }
 
   public HaltestelleObject searchById(String id) {
@@ -378,6 +376,7 @@ public class StationManager {
     for (HaltestelleObject foundObject : this.haltestelleList) {
       if (search.isEmpty()
           || containsIgnoreCase(foundObject.getTown(), search)
+          || containsIgnoreCase(foundObject.getOrtsteil(), search)
           || containsIgnoreCase(foundObject.getHST_Name(), search)
           || containsIgnoreCase(foundObject.getDistrict(), search)) {
         info.add(new InfoObject(foundObject.getID(), foundObject.getHST_Name(),

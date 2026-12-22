@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 public class HaltestelleObject extends ObjectTemplate {
   private String district;
   private String town;
+  private String ortsteil;
   private boolean Sitzplaetze;
   private boolean Unterstand;
   private boolean RollstuhlflaecheImUnterstand;
@@ -71,6 +72,10 @@ public class HaltestelleObject extends ObjectTemplate {
     this.WeitereBilder2_Foto = convertToNull(row.get("WeitereBilder2_Foto"));
     this.WeitereBilder3_Foto = convertToNull(row.get("WeitereBilder3_Foto"));
     this.fotoToShow = this.HaltestelleTotale_Foto;
+    // town from the dataset (since 2025), district from the official key in the id
+    this.town = convertToNull(row.get("Gemeinde"));
+    this.ortsteil = convertToNull(row.get("Ortsteil"));
+    this.district = Landkreise.fromId(getID());
   }
 
   public String getDistrict() {
@@ -79,6 +84,11 @@ public class HaltestelleObject extends ObjectTemplate {
 
   public String getTown() {
     return town;
+  }
+
+  /** Part of the town, often the railway's spelling, e.g. "Höfingen (Württ)" in Leonberg. */
+  public String getOrtsteil() {
+    return ortsteil;
   }
 
   public String getFotoStatus(){
@@ -102,18 +112,13 @@ public class HaltestelleObject extends ObjectTemplate {
     return InduktiveHoeranlage;
   }
 
-  public void setDistrict(String district) {
-    this.district = district;
-  }
-
-  public void setTown(String town) {
-    this.town = town;
-  }
-
   public ObservableList<InfoObject> getInfo() {
     ObservableList<InfoObject> info = getInfoTemplate();
     info.add(new InfoObject("Landkreis", this.district));
-    info.add(new InfoObject("Stadt", this.town));
+    info.add(new InfoObject("Gemeinde", this.town));
+    if (this.ortsteil != null && !this.ortsteil.equals(this.town)) {
+      info.add(new InfoObject("Ortsteil", this.ortsteil));
+    }
     info.add(new InfoObject("Sitzplätze", boolToString(Sitzplaetze)));
     info.add(new InfoObject("Unterstand", boolToString(Unterstand)));
     info.add(
