@@ -2,6 +2,7 @@ package io.github.hkirn.bahnhofsblick.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import io.github.hkirn.bahnhofsblick.data.Dataset;
 import io.github.hkirn.bahnhofsblick.data.JUnitModuleAccess;
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +32,21 @@ public class SettingsTest {
     @Override protected AbstractPreferences childSpi(String name) { return null; }
     @Override protected void syncSpi() { }
     @Override protected void flushSpi() { }
+  }
+
+  @Test
+  public void datasetAndRecentStationsPerDataset() {
+    Settings settings = new Settings(new MemoryPreferences());
+    assertEquals(Dataset.BAHNHOEFE, settings.getDataset());
+    settings.setDataset(Dataset.HALTESTELLEN);
+    assertEquals(Dataset.HALTESTELLEN, settings.getDataset());
+
+    settings.addRecentStation(Dataset.BAHNHOEFE, "de:08125:1438");
+    settings.addRecentStation(Dataset.HALTESTELLEN, "de:08125:5000");
+    assertEquals(List.of("de:08125:1438"), settings.getRecentStations(Dataset.BAHNHOEFE));
+    assertEquals(List.of("de:08125:5000"), settings.getRecentStations(Dataset.HALTESTELLEN));
+    // stations keep the list of older versions
+    assertEquals(List.of("de:08125:1438"), settings.getRecentStations());
   }
 
   @Test

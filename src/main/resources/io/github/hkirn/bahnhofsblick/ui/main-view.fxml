@@ -24,7 +24,7 @@
          <children>
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
-                  <Label styleClass="station-caption" text="Bahnhof" />
+                  <Label fx:id="lbl_stationCaption" styleClass="station-caption" text="Bahnhof" />
                   <Label fx:id="lbl_hstName" styleClass="station-name" text="Bitte auswählen" />
                   <Label fx:id="lbl_hstPlace" styleClass="station-place" />
                </children>
@@ -53,13 +53,13 @@
                   <Button fx:id="btn_back" mnemonicParsing="false" onAction="#onActionBtnBackPressed" text="Zurück zum Bahnhof" />
                </children>
             </HBox>
-            <Label styleClass="section-label" text="Ausstattung des Bahnhofs" />
+            <Label fx:id="lbl_equipment" styleClass="section-label" text="Ausstattung des Bahnhofs" />
             <!-- object type buttons, grouped by topic; equal column widths -->
             <HBox fx:id="pane_objectButtons" spacing="12.0" styleClass="object-buttons">
                <children>
                   <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0">
                      <children>
-                        <Label styleClass="group-label" text="Bahnsteig und Wege" />
+                        <Label fx:id="lbl_platformGroup" styleClass="group-label" text="Bahnsteig und Wege" />
                         <Button maxWidth="Infinity" fx:id="btn_displayHaltesteig" mnemonicParsing="false" onAction="#onActionBtnDisplayHaltesteig" text="Bahnsteige" />
                         <Button maxWidth="Infinity" fx:id="btn_displayGleisquerung" mnemonicParsing="false" onAction="#onActionBtnDisplayGleisquerung" text="Gleisquerungen" />
                         <Button maxWidth="Infinity" fx:id="btn_displayWeg" mnemonicParsing="false" onAction="#onActionBtnDisplayWeg" text="Wege und Brücken">

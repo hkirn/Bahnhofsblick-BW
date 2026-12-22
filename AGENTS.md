@@ -1,12 +1,13 @@
 # AGENTS.md – Hinweise für KI-Agenten und neue Entwickler
 
-Bahnhofsblick BW ist eine JavaFX-Desktop-App, die den offenen NVBW-Datensatz "Barrierefreiheit an BW-Bahnhöfen"
-(CSV-Dateien in einer ZIP-Datei, zur Laufzeit von nvbw.de geladen) anzeigt. Nutzerdoku: [README.md](README.md).
+Bahnhofsblick BW ist eine JavaFX-Desktop-App, die die offenen NVBW-Datensätze "Barrierefreiheit an BW-Bahnhöfen" und
+"Barrierefreiheit an BW-Haltestellen" (umschaltbar)
+(je eine ZIP-Datei mit CSV-Dateien, zur Laufzeit von nvbw.de geladen) anzeigt. Nutzerdoku: [README.md](README.md).
 
 ## Bauen und Testen
 
 - **JDK 17** verwenden (Zielplattform; neuere JDKs bauen auch, verdecken aber Java-17-Inkompatibilitäten).
-- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 57), baut
+- `mvn clean package` – kompiliert, führt alle Tests aus (aktuell 61), baut
   `target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` (lauffähig, inkl. JavaFX für die aktuelle Plattform).
 - `mvn test` – nur Tests. `mvn javafx:run` – App auf dem Modulpfad starten (so wie IntelliJ).
 - `java -jar target/Bahnhofsblick-BW-<Version>-jar-with-dependencies.jar` – App auf dem Classpath starten.
@@ -25,7 +26,7 @@ Ein Java-Modul `io.github.hkirn.bahnhofsblick` ([module-info.java](src/main/java
 | `io.github.hkirn.bahnhofsblick` | `Main` – Startklasse für das JAR (ruft `BahnhofsblickApp.main`) |
 | `….ui` | `BahnhofsblickApp` (Theme, Fenster), `MainController` (FXML-Controller, Laden im Hintergrund), `ObjectLoader` (Detailanzeige, `toWebViewUrl`), `TableViewCreator` (Tabellen, Linkliste), `Settings` (gespeicherte Einstellungen über `java.util.prefs`), `UpdateCheck` (fragt GitHub nach neuerem Release) |
 | `….model` | `InfoObject`, `LinkObject` – Zeilen für Tabellen/Listen (per `PropertyValueFactory` gelesen, daher exportiert) |
-| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `StationSummary` (Kurzübersicht „Auf einen Blick“), `NvbwDataset` (CSV-Dateien aus der ZIP-Datei, sonst einzeln), `DatasetCache` (Downloads lokal speichern), `Landkreise` (Landkreis aus dem Kreisschlüssel der Stations-ID, z. B. `de:08125:…`) |
+| `….data` | `CsvRow` (CSV-Parser), `StationManager` (lädt und hält alle Objekte), `ObjectTemplate` + je eine `*Object`-Klasse pro Objektart, `ValueLabels` (Rohwerte lesbar machen), `StationSummary` (Kurzübersicht „Auf einen Blick“), `Dataset` (die zwei NVBW-Datensätze: Bahnhöfe und Haltestellen, mit URLs und Bezeichnungen), `NvbwDataset` (CSV-Dateien aus der ZIP-Datei, sonst einzeln), `DatasetCache` (Downloads lokal speichern), `Landkreise` (Landkreis aus dem Kreisschlüssel der Stations-ID, z. B. `de:08125:…`) |
 
 Ressourcen: `src/main/resources/io/github/hkirn/bahnhofsblick/ui/` (`main-view.fxml`, `app.css`),
 `startscreen.html`, `license.html`, `page.css` (Stil beider HTML-Seiten), `map/` (Leaflet-Karte). `src/main/resources-filtered/…/version.properties` wird von Maven mit der
@@ -48,6 +49,10 @@ Projektversion gefüllt (für den Update-Hinweis).
 - **User-Agent:** `MainController` hängt einen App-Namen mit Repo-URL an (OSM Tile Usage Policy) – beibehalten.
 - **Theme:** AtlantaFX **2.0.1** ist die letzte Version für Java 17 (2.1+ braucht Java 21). Farben in `app.css` über
   die Theme-Variablen (`-color-fg-muted`, `-color-border-default`, …).
+- **Zwei Datensätze:** Beide haben dasselbe Dateiformat. Die App hält pro Datensatz einen `StationManager`
+  (`MainController.managers`); der Haltestellen-Datensatz wird erst beim ersten Umschalten geladen. Dateien, die ein
+  Datensatz nicht hat (z. B. Rolltreppen bei Haltestellen), stehen in `Dataset` und werden nicht angefragt.
+  Texte wie „Bahnhof“/„Haltestelle“ setzt `MainController.applyDatasetTexts`.
 - **Laden im Hintergrund:** `MainController.openStation` lädt alle Objektarten in einem `Task`. Währenddessen sind
   die Knöpfe gesperrt, weil `StationManager` nicht threadsicher ist. Nichts einbauen, was während des Ladens auf
   `StationManager` zugreift.

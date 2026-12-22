@@ -223,4 +223,16 @@ public class DatasetParsingTest {
     assertEquals("Bahnsteiganfang (0 m)", start.getDescription());
   }
 
+
+  @Test
+  public void stationSearchWithSeveralWords() throws IOException {
+    HaltestelleObject station = new HaltestelleObject(load("Haltestelle.csv").get(0));
+    assertTrue(StationManager.matchesAllWords(station, "waldenburg bahnhof",
+        new String[] {"waldenburg", "bahnhof"}));
+    // words in different fields: name and district
+    assertTrue(StationManager.matchesAllWords(station, "bahnhof hohenlohe",
+        new String[] {"bahnhof", "hohenlohe"}));
+    assertTrue(!StationManager.matchesAllWords(station, "bahnhof heilbronn",
+        new String[] {"bahnhof", "heilbronn"}));
+  }
 }

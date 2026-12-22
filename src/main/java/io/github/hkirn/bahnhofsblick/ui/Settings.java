@@ -1,5 +1,7 @@
 package io.github.hkirn.bahnhofsblick.ui;
 
+import io.github.hkirn.bahnhofsblick.data.Dataset;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
@@ -18,6 +20,7 @@ final class Settings {
     private static final String FONT_SIZE = "fontSize";
     private static final String DARK_THEME = "darkTheme";
     private static final String RECENT_STATIONS = "recentStations";
+    private static final String DATASET = "dataset";
     private static final String CHECK_FOR_UPDATES = "checkForUpdates";
 
     private final Preferences preferences;
@@ -58,9 +61,36 @@ final class Settings {
         preferences.putBoolean(CHECK_FOR_UPDATES, check);
     }
 
+    /** The dataset shown last: stations or bus and light rail stops. */
+    Dataset getDataset() {
+        return Dataset.fromName(preferences.get(DATASET, Dataset.BAHNHOEFE.name()));
+    }
+
+    void setDataset(Dataset dataset) {
+        preferences.put(DATASET, dataset.name());
+    }
+
+    // stations keep the key of older versions; each dataset has its own list
+    private static String recentKey(Dataset dataset) {
+        return dataset == Dataset.BAHNHOEFE ? RECENT_STATIONS : RECENT_STATIONS + "." + dataset.name();
+    }
+
     /** Ids of the recently opened stations, newest first. */
     List<String> getRecentStations() {
-        String value = preferences.get(RECENT_STATIONS, "");
+        return getRecentStations(Dataset.BAHNHOEFE);
+    }
+
+    void addRecentStation(String id) {
+        addRecentStation(Dataset.BAHNHOEFE, id);
+    }
+
+    void removeRecentStation(String id) {
+        removeRecentStation(Dataset.BAHNHOEFE, id);
+    }
+
+    /** Ids of the recently opened stations of the dataset, newest first. */
+    List<String> getRecentStations(Dataset dataset) {
+        String value = preferences.get(recentKey(dataset), "");
         List<String> ids = new ArrayList<>();
         for (String id : value.split("\n")) {
             if (!id.isBlank() && !ids.contains(id) && ids.size() < MAX_RECENT_STATIONS) {
@@ -70,21 +100,21 @@ final class Settings {
         return ids;
     }
 
-    /** Moves the station to the front of the recently opened ones. */
-    void addRecentStation(String id) {
-        List<String> ids = new ArrayList<>(getRecentStations());
+    /** Moves the station to the front of the recently opened ones of its dataset. */
+    void addRecentStation(Dataset dataset, String id) {
+        List<String> ids = new ArrayList<>(getRecentStations(dataset));
         ids.remove(id);
         ids.add(0, id);
         if (ids.size() > MAX_RECENT_STATIONS) {
             ids = ids.subList(0, MAX_RECENT_STATIONS);
         }
-        preferences.put(RECENT_STATIONS, String.join("\n", ids));
+        preferences.put(recentKey(dataset), String.join("\n", ids));
     }
 
-    void removeRecentStation(String id) {
-        List<String> ids = new ArrayList<>(getRecentStations());
+    void removeRecentStation(Dataset dataset, String id) {
+        List<String> ids = new ArrayList<>(getRecentStations(dataset));
         if (ids.remove(id)) {
-            preferences.put(RECENT_STATIONS, String.join("\n", ids));
+            preferences.put(recentKey(dataset), String.join("\n", ids));
         }
     }
 }

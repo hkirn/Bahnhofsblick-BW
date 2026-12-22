@@ -38,13 +38,15 @@ sie in einer übersichtlichen Oberfläche durchsuchbar.
 
 **Funktionen:**
 
+- Umschalter über der Liste: **Bahnhöfe** (rund 1.100) oder **Haltestellen (Bus, Stadtbahn)** (rund 14.000, aus dem
+  NVBW-Datensatz „Barrierefreiheit an BW-Haltestellen“)
 - Suche nach Ort, Bahnhof oder Landkreis mit Filterung beim Tippen; die zuletzt geöffneten Bahnhöfe stehen über der
   Liste
 - Kurzübersicht „Auf einen Blick“ für jeden Bahnhof: Bahnsteige, Aufzüge, Rampen, Treppen, Toilette, Ansagen
 - Bahnsteige, Aufzüge, Rampen, Treppen, Zugänge, Toiletten, Fahrkartenautomaten, Parkplätze, Fahrradanlagen u. v. m.
+  mit allen Angaben des Datensatzes
 - Bei jedem Bahnsteig die Elemente entlang der Kante: Haltepunkte (H-Tafeln), Abschnitte, Treppenzugänge, Überdachung
   und Höhenwechsel in ihrer Reihenfolge, meist mit Foto und teils mit Abstand vom Bahnsteiganfang
-  mit allen Angaben des Datensatzes
 - Fotos der NVBW, und für jedes Objekt die Position auf einer OpenStreetMap-Karte
 - Ort und Landkreis jeder Station (Ort aus dem Datensatz, Landkreis aus dem Kreisschlüssel der Stations-ID)
 - Schriftgröße einstellbar (Strg + / Strg −) und dunkles Design, beides im Menü „Ansicht“
@@ -85,11 +87,13 @@ Die Versionen bis 0.8.0 (2022) können die aktuellen Datensätze der NVBW nicht 
 
 **Bedienung:**
 
-1. Rechts im Suchfeld einen Ort, Bahnhof oder Landkreis eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
+1. Oben rechts "Bahnhöfe" oder "Haltestellen (Bus, Stadtbahn)" wählen. Die Haltestellen werden beim ersten Umschalten
+   geladen (ca. 4,5 MB) und danach ebenfalls lokal gespeichert.
+2. Rechts im Suchfeld einen Ort, Bahnhof oder Landkreis eingeben, z. B. "Stuttgart" oder "Schwabstraße". Die Liste wird beim Tippen
    gefiltert.
-2. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Start lädt
+3. Den Bahnhof auswählen und "Bahnhof anzeigen" klicken (oder den Bahnhof doppelt anklicken). Beim ersten Start lädt
    die Software die Daten herunter (ca. 3 MB) und speichert sie; das dauert je nach Verbindung einige Sekunden.
-3. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
+4. Unter "Ausstattung des Bahnhofs" die gewünschte Kategorie wählen, z. B. Aufzug oder Parkplatz, und rechts einen Eintrag
    anklicken. Links erscheint das Foto, rechts die Angaben und die Liste der verfügbaren Fotos und Positionen.
 
 Mit der Tastatur: ↑/↓ wechselt in der Liste rechts zum vorherigen/nächsten Objekt, ←/→ zum vorherigen/nächsten Foto
@@ -265,7 +269,7 @@ Lizenztexten steht in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); dieselbe
 
 | Was | Lizenz |
 |---|---|
-| Datensatz "Barrierefreiheit an BW-Bahnhöfen" der NVBW (inkl. Bildmaterial) | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) |
+| Datensätze "Barrierefreiheit an BW-Bahnhöfen" und "Barrierefreiheit an BW-Haltestellen" der NVBW (inkl. Bildmaterial) | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) |
 | Kartendaten © OpenStreetMap-Mitwirkende | [ODbL](https://opendatacommons.org/licenses/odbl/) |
 | OpenJFX / JavaFX 17.0.2 (im JAR enthalten) | GPL-2.0 mit Classpath Exception; enthaltene Komponenten u. a. LGPL-2.1 |
 | Leaflet 1.9.4 (im JAR enthalten) | BSD-2-Clause |

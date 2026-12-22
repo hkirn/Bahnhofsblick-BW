@@ -11,7 +11,7 @@ import java.net.URL;
 
 public class ObjectLoader {
     private final MainController controller;
-    private final StationManager manager;
+    private StationManager manager;
     private final VBox vboxRight;
     private final Label lbl_hstName;
 
@@ -21,6 +21,11 @@ public class ObjectLoader {
         this.manager = manager;
         this.vboxRight = vboxRight;
         this.lbl_hstName = lbl_hstName;
+    }
+
+    /** After switching between stations and bus stops. */
+    void setManager(StationManager manager) {
+        this.manager = manager;
     }
 
     protected void loadObject(VBox infoDisplay, String id) {

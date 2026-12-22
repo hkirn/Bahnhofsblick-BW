@@ -40,20 +40,30 @@ public class StationManager {
   private final ArrayList<TuerObject> tuerObjects = new ArrayList<>();
   private final ArrayList<VerkaufsstelleObject> verkaufsstelleObjects = new ArrayList<>();
   private final ArrayList<WegObject> wegObjects = new ArrayList<>();
-  private static final String URL_NVBW =
-      "https://www.nvbw.de/fileadmin/user_upload/service/open_data/haltestellen/";
+  private final Dataset kind;
   // all CSV files in one ZIP file; the single files are the fallback
-  private final NvbwDataset dataset = new NvbwDataset(DatasetCache.createDefault(),
-      URL_NVBW + "BFRK-Barrierefreiheit_an_BW_Bahnhoefen.zip", URL_NVBW + "SPNV/");
+  private final NvbwDataset dataset;
   public static int pseudoIdCounter;
   // newest Last-Modified date of the CSV files loaded so far (0 = unknown)
   private volatile long dataLastModified;
   // true if at least one file came from the local copy because the download failed
   private volatile boolean offline;
 
+  /** Railway stations. */
   public StationManager() {
+    this(Dataset.BAHNHOEFE);
+  }
+
+  /** Loads the stations of the dataset; the other files are loaded on first use. */
+  public StationManager(Dataset kind) {
+    this.kind = kind;
+    this.dataset = new NvbwDataset(DatasetCache.createDefault(), kind.zipUrl(), kind.csvBaseUrl());
     pseudoIdCounter = 1000;
     createHaltestellen(readCsv("BFRK_Haltestelle.csv"));
+  }
+
+  public Dataset getDataset() {
+    return kind;
   }
 
   public HaltestelleObject searchById(String id) {
@@ -403,17 +413,41 @@ public class StationManager {
     ObservableList<InfoObject> info = FXCollections.observableArrayList();
     String search =
         searchString == null ? "" : searchString.replaceAll("\\p{C}", "").trim().toLowerCase();
+    // several words narrow the search: "Lauffen Rathaus" finds the stop Rathaus in Lauffen
+    String[] words = search.isEmpty() ? new String[0] : search.split("\\s+");
     for (HaltestelleObject foundObject : this.haltestelleList) {
-      if (search.isEmpty()
-          || containsIgnoreCase(foundObject.getTown(), search)
-          || containsIgnoreCase(foundObject.getOrtsteil(), search)
-          || containsIgnoreCase(foundObject.getHST_Name(), search)
-          || containsIgnoreCase(foundObject.getDistrict(), search)) {
+      if (matchesAllWords(foundObject, search, words)) {
         info.add(new InfoObject(foundObject.getID(), foundObject.getHST_Name(),
             foundObject.getDistrict(), foundObject.getTown(), foundObject.getFotoStatus()));
       }
     }
     return info;
+  }
+
+  /**
+   * True if the whole search text, or else each of its words, is found in the name, town, part
+   * of town or district of the station.
+   */
+  static boolean matchesAllWords(HaltestelleObject station, String search, String[] words) {
+    if (search.isEmpty() || matches(station, search)) {
+      return true;
+    }
+    if (words.length < 2) {
+      return false;
+    }
+    for (String word : words) {
+      if (!matches(station, word)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private static boolean matches(HaltestelleObject station, String lowerCaseSearch) {
+    return containsIgnoreCase(station.getTown(), lowerCaseSearch)
+        || containsIgnoreCase(station.getOrtsteil(), lowerCaseSearch)
+        || containsIgnoreCase(station.getHST_Name(), lowerCaseSearch)
+        || containsIgnoreCase(station.getDistrict(), lowerCaseSearch);
   }
 
   private static boolean containsIgnoreCase(String text, String lowerCaseSearch) {
@@ -616,6 +650,9 @@ public class StationManager {
 
   /** Reads a CSV file of the dataset, e.g. "BFRK_Aufzug.csv"; empty if it is not available. */
   private ArrayList<CsvRow> readCsv(String fileName) {
+    if (!kind.hasFile(fileName)) {
+      return new ArrayList<>();
+    }
     try {
       DatasetCache.Result result = dataset.read(fileName);
       dataLastModified = Math.max(dataLastModified, result.lastModified());

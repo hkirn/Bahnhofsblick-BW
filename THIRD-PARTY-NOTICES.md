@@ -56,6 +56,16 @@ installiert sein. Nur für die Tests verwendet und nicht ausgeliefert wird
   Zahlen im deutschen Format). Den Landkreis ermittelt sie aus dem amtlichen Kreisschlüssel
   in der Kennung der Station.
 
+### Barrierefreiheit an BW-Haltestellen (BFRK, ÖPNV)
+
+- Bereitsteller: NVBW – Nahverkehrsgesellschaft Baden-Württemberg mbH, über
+  [MobiData BW](https://www.mobidata-bw.de)
+- Datensatz: <https://www.mobidata-bw.de/dataset/bfrk-barrierefreiheit-an-bw-haltestellen>
+- Lizenz: [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) (dl-de/by-2-0)
+- Laut Datensatzbeschreibung gehört das Bildmaterial zum offenen Datensatz.
+- Verwendung: wie beim Datensatz für die Bahnhöfe; geladen wird er erst, wenn in der App auf
+  „Haltestellen (Bus, Stadtbahn)“ umgeschaltet wird.
+
 ### Testdaten
 
 `src/test/resources/io/github/hkirn/bahnhofsblick/data/` enthält kurze Auszüge aus den

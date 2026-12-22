@@ -10,6 +10,7 @@ import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
+import atlantafx.base.theme.Styles;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -24,6 +25,8 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
 import javafx.scene.control.skin.VirtualFlow;
 import javafx.scene.Node;
@@ -46,6 +49,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,10 +62,20 @@ public class MainController implements Initializable {
     private HaltestelleObject haltestelleObject;
     private final TableViewCreator tableViewCreator = new TableViewCreator(this);
 
+    // one StationManager per dataset, created when the dataset is first shown
+    private final Map<Dataset, StationManager> managers = new EnumMap<>(Dataset.class);
+
     public MainController() {
-        this.manager = new StationManager();
+        this.manager = new StationManager(settings.getDataset());
+        managers.put(manager.getDataset(), manager);
     }
 
+    @FXML
+    private Label lbl_stationCaption;
+    @FXML
+    private Label lbl_equipment;
+    @FXML
+    private Label lbl_platformGroup;
     @FXML
     private Label lbl_hstName;
     @FXML
@@ -142,6 +156,11 @@ public class MainController implements Initializable {
     // The station selection is built once and shown again on "Bahnhof wechseln"
     private TableView<InfoObject> stationTableView;
     private HBox stationSelectFooter;
+    private Button btnOk;
+    private Label hint;
+    // "Bahnhöfe / Haltestellen (Bus, Stadtbahn)" above the station list
+    private HBox datasetSwitch;
+    private final Map<Dataset, ToggleButton> datasetButtons = new EnumMap<>(Dataset.class);
     private Label lblDataDate;
     private int stationListTopIndex;
     // Arrows on the picture: photos and positions of the selected object, see setLinkSequence
@@ -172,6 +191,7 @@ public class MainController implements Initializable {
         pane_pictureView.getChildren().add(webView);
         createPictureNavigation();
         onActionBtnOtherStationPressed();
+        applyDatasetTexts();
         btn_back.setDisable(true);
         objectLoader =
                 new ObjectLoader(
@@ -445,7 +465,7 @@ public class MainController implements Initializable {
         Label title = new Label("Auf einen Blick");
         title.getStyleClass().add("summary-title");
         box.getChildren().add(title);
-        for (String line : StationSummary.lines(station, manager.getHaltesteige(station.getID()),
+        for (String line : StationSummary.lines(manager.getDataset(), station, manager.getHaltesteige(station.getID()),
                 manager.getToiletten(station.getID()), counts)) {
             Label label = new Label(line);
             label.setWrapText(true);
@@ -772,10 +792,11 @@ public class MainController implements Initializable {
         // scroll position are the same as when the user left it.
         updateRecentStationsBar();
         if (recentStationsBar.getChildren().isEmpty()) {
-            vboxRight.getChildren().setAll(textFieldSearchStationByTown, stationTableView, stationSelectFooter);
-        } else {
             vboxRight.getChildren().setAll(
-                    textFieldSearchStationByTown, recentStationsBar, stationTableView, stationSelectFooter);
+                    datasetSwitch, textFieldSearchStationByTown, stationTableView, stationSelectFooter);
+        } else {
+            vboxRight.getChildren().setAll(datasetSwitch, textFieldSearchStationByTown,
+                    recentStationsBar, stationTableView, stationSelectFooter);
         }
         lblDataDate.setText(dataDateText());
         infoObjectTableView = stationTableView;
@@ -788,11 +809,10 @@ public class MainController implements Initializable {
 
     private void createStationSelection() {
         VBox container = new VBox();
+        createDatasetSwitch();
 
         textFieldSearchStationByTown = new TextField();
         textFieldSearchStationByTown.getStyleClass().add("search-field");
-        textFieldSearchStationByTown.setPromptText("Ort, Bahnhof oder Landkreis suchen, z. B. Stuttgart oder Schwabstraße");
-        textFieldSearchStationByTown.setAccessibleText("Bahnhofssuche: Ort, Bahnhof oder Landkreis");
         textFieldSearchStationByTown.setTooltip(new Tooltip("Suche (Strg+F), Eingabe löschen (Esc)"));
         container.getChildren().add(textFieldSearchStationByTown);
 
@@ -819,11 +839,11 @@ public class MainController implements Initializable {
             openSelectedStation();
         });
 
-        Button btnOk = new Button("Bahnhof anzeigen");
+        btnOk = new Button();
         btnOk.getStyleClass().add("accent");
         btnOk.disableProperty().bind(stationTableView.getSelectionModel().selectedItemProperty().isNull());
         btnOk.setOnAction(event -> openSelectedStation());
-        Label hint = new Label("Doppelklick öffnet den Bahnhof");
+        hint = new Label();
         hint.getStyleClass().add("status-label");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -836,6 +856,121 @@ public class MainController implements Initializable {
         stationSelectFooter.setAlignment(Pos.CENTER_LEFT);
     }
 
+    /** Two buttons side by side to switch between the datasets; the current one is selected. */
+    private void createDatasetSwitch() {
+        ToggleGroup group = new ToggleGroup();
+        datasetSwitch = new HBox();
+        datasetSwitch.getStyleClass().add("dataset-switch");
+        Dataset[] datasets = Dataset.values();
+        for (int i = 0; i < datasets.length; i++) {
+            Dataset dataset = datasets[i];
+            ToggleButton button = new ToggleButton(dataset.label());
+            button.setToggleGroup(group);
+            button.setMinWidth(Region.USE_PREF_SIZE);
+            button.getStyleClass().add(i == 0 ? Styles.LEFT_PILL : Styles.RIGHT_PILL);
+            button.setSelected(dataset == manager.getDataset());
+            // a selected button stays selected; clicking it again changes nothing
+            button.addEventFilter(javafx.scene.input.MouseEvent.MOUSE_RELEASED, event -> {
+                if (button.isSelected()) {
+                    event.consume();
+                }
+            });
+            button.setOnAction(event -> switchDataset(dataset));
+            datasetButtons.put(dataset, button);
+            datasetSwitch.getChildren().add(button);
+        }
+        datasetSwitch.setAccessibleText("Datensatz: Bahnhöfe oder Haltestellen (Bus, Stadtbahn)");
+    }
+
+    /**
+     * Shows the stations of the other dataset. On first use its station list is loaded in the
+     * background (download on the very first time, later from the local copy).
+     */
+    private void switchDataset(Dataset dataset) {
+        datasetButtons.get(dataset).setSelected(true);
+        if (dataset == manager.getDataset()) {
+            return;
+        }
+        settings.setDataset(dataset);
+        StationManager loaded = managers.get(dataset);
+        if (loaded != null) {
+            showDataset(loaded);
+            return;
+        }
+        vboxRight.setDisable(true);
+        btn_otherStation.setDisable(true);
+        showLoading(dataset.label() + " werden geladen …");
+        Task<StationManager> loadTask = new Task<>() {
+            @Override
+            protected StationManager call() {
+                return new StationManager(dataset);
+            }
+        };
+        loadTask.setOnSucceeded(event -> {
+            hideLoading();
+            vboxRight.setDisable(false);
+            StationManager result = loadTask.getValue();
+            managers.put(dataset, result);
+            showDataset(result);
+        });
+        loadTask.setOnFailed(event -> {
+            hideLoading();
+            vboxRight.setDisable(false);
+            Dataset previous = manager.getDataset();
+            datasetButtons.get(previous).setSelected(true);
+            settings.setDataset(previous);
+            lbl_status.setText("Die Daten konnten nicht geladen werden.");
+            loadTask.getException().printStackTrace();
+        });
+        Thread loader = new Thread(loadTask, "dataset-loader");
+        loader.setDaemon(true);
+        loader.start();
+    }
+
+    /** Puts the station list of the given dataset in place of the current one. */
+    private void showDataset(StationManager newManager) {
+        manager = newManager;
+        objectLoader.setManager(newManager);
+        // the shown station belongs to the other dataset: no way back to it
+        haltestelleObject = null;
+        lbl_hstName.setText("Bitte auswählen");
+        lbl_hstPlace.setText("");
+        stationListTopIndex = 0;
+        stationTableView.setItems(manager.getHaltestelleList(textFieldSearchStationByTown.getText()));
+        stationTableView.sort();
+        applyDatasetTexts();
+        onActionBtnOtherStationPressed();
+        btn_back.setDisable(true);
+        lbl_status.setText("");
+    }
+
+    /** Texts that name the kind of station: "Bahnhof" or "Haltestelle", "Bahnsteige" or "Steige". */
+    private void applyDatasetTexts() {
+        Dataset dataset = manager.getDataset();
+        boolean stations = dataset == Dataset.BAHNHOEFE;
+        String station = dataset.station();
+        lbl_stationCaption.setText(station);
+        lbl_equipment.setText(stations ? "Ausstattung des Bahnhofs" : "Ausstattung der Haltestelle");
+        lbl_platformGroup.setText(dataset.platform() + " und Wege");
+        btn_displayHaltesteig.getProperties().put("baseText", dataset.platforms());
+        btn_displayHaltesteig.setText(dataset.platforms());
+        btn_otherStation.setText(station + " wechseln");
+        btn_otherStation.getTooltip().setText(
+                (stations ? "Anderen Bahnhof" : "Andere Haltestelle") + " suchen (Esc oder Strg+F)");
+        btn_back.setText("Zurück zur" + (stations ? "m Bahnhof" : " Haltestelle"));
+        if (textFieldSearchStationByTown != null) {
+            textFieldSearchStationByTown.setPromptText(stations
+                    ? "Ort, Bahnhof oder Landkreis suchen, z. B. Stuttgart oder Schwabstraße"
+                    : "Ort, Haltestelle oder Landkreis suchen, z. B. Lauffen Postplatz");
+            textFieldSearchStationByTown.setAccessibleText(
+                    (stations ? "Bahnhofssuche" : "Haltestellensuche") + ": Ort, " + station + " oder Landkreis");
+            btnOk.setText(station + " anzeigen");
+            hint.setText("Doppelklick öffnet " + (stations ? "den Bahnhof" : "die Haltestelle"));
+            stationTableView.setPlaceholder(new Label(stations ? "Kein Bahnhof gefunden" : "Keine Haltestelle gefunden"));
+            datasetButtons.forEach((d, button) -> button.setSelected(d == dataset));
+        }
+    }
+
     /** Buttons for the recently opened stations (newest first); empty if there are none. */
     private void updateRecentStationsBar() {
         if (recentStationsBar == null) {
@@ -844,12 +979,12 @@ public class MainController implements Initializable {
             recentStationsBar.getStyleClass().add("recent-bar");
         }
         recentStationsBar.getChildren().clear();
-        for (String id : settings.getRecentStations()) {
+        for (String id : settings.getRecentStations(manager.getDataset())) {
             HaltestelleObject station;
             try {
                 station = manager.searchById(id);
             } catch (java.util.NoSuchElementException e) {
-                settings.removeRecentStation(id); // no longer in the dataset
+                settings.removeRecentStation(manager.getDataset(), id); // no longer in the dataset
                 continue;
             }
             Button button = new Button(station.getHST_Name());
@@ -930,7 +1065,7 @@ public class MainController implements Initializable {
         vboxRight.setDisable(true);
         lbl_hstName.setText(station.getHST_Name());
         lbl_hstPlace.setText(placeOf(station));
-        settings.addRecentStation(station.getID());
+        settings.addRecentStation(manager.getDataset(), station.getID());
         showLoading("Daten werden geladen …");
 
         Task<Void> loadTask = new Task<>() {

@@ -23,8 +23,18 @@ public final class StationSummary {
       List<HaltesteigObject> platforms,
       List<ToiletteObject> toilets,
       Map<String, Integer> counts) {
+    return lines(Dataset.BAHNHOEFE, station, platforms, toilets, counts);
+  }
+
+  /** As above, with the words of the dataset ("Bahnsteige" or "Steige"). */
+  public static List<String> lines(
+      Dataset dataset,
+      HaltestelleObject station,
+      List<HaltesteigObject> platforms,
+      List<ToiletteObject> toilets,
+      Map<String, Integer> counts) {
     List<String> lines = new ArrayList<>();
-    lines.add(platformLine(platforms));
+    lines.add(platformLine(dataset, platforms));
     lines.add(levelChangeLine(counts));
     if (!toilets.isEmpty()) {
       boolean wheelchair = toilets.stream().anyMatch(ToiletteObject::isRollstuhltauglich);
@@ -39,8 +49,12 @@ public final class StationSummary {
   }
 
   static String platformLine(List<HaltesteigObject> platforms) {
+    return platformLine(Dataset.BAHNHOEFE, platforms);
+  }
+
+  static String platformLine(Dataset dataset, List<HaltesteigObject> platforms) {
     if (platforms.isEmpty()) {
-      return "Bahnsteige: keine Angaben";
+      return dataset.platforms() + ": keine Angaben";
     }
     TreeSet<Integer> heights = new TreeSet<>();
     for (HaltesteigObject platform : platforms) {
@@ -48,7 +62,8 @@ public final class StationSummary {
         heights.add(platform.getSteighoeheCm());
       }
     }
-    String line = platforms.size() == 1 ? "1 Bahnsteig" : platforms.size() + " Bahnsteige";
+    String line = platforms.size() == 1
+        ? "1 " + dataset.platform() : platforms.size() + " " + dataset.platforms();
     if (!heights.isEmpty()) {
       line += ", Höhe " + joinGerman(heights.stream().map(String::valueOf).toList()) + " cm";
     }

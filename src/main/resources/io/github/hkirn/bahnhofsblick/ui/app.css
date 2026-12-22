@@ -120,3 +120,8 @@
     -fx-text-fill: -color-success-fg;
     -fx-font-weight: bold;
 }
+
+/* "Bahnhöfe / Haltestellen (Bus, Stadtbahn)" above the station list */
+.dataset-switch {
+    -fx-padding: 0 0 4 0;
+}
