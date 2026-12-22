@@ -119,7 +119,7 @@ public class ObjectLoader {
         infoDisplay.getChildren().clear();
         // elements along the platform (stop signs, stairs, roof ...) after the platform's own data
         ObservableList<InfoObject> info = foundObject.getInfo();
-        ObservableList<LinkObject> links = foundObject.getLink();
+        ObservableList<LinkObject> links = foundObject.getLink(manager.getDataset());
         for (BahnsteigelementObject element : manager.getBahnsteigelemente(foundObject)) {
             info.add(element.getPlatformInfo());
             LinkObject photo = element.getPlatformPhoto();

@@ -235,4 +235,18 @@ public class DatasetParsingTest {
     assertTrue(!StationManager.matchesAllWords(station, "bahnhof heilbronn",
         new String[] {"bahnhof", "heilbronn"}));
   }
+
+  @Test
+  public void platformLinksUseTheWordsOfTheDataset() throws IOException {
+    HaltesteigObject steig = new HaltesteigObject(load("Haltesteig.csv").get(0));
+    List<String> rail = steig.getLink(Dataset.BAHNHOEFE).stream()
+        .map(LinkObject::getBezeichnung).toList();
+    List<String> bus = steig.getLink(Dataset.HALTESTELLEN).stream()
+        .map(LinkObject::getBezeichnung).toList();
+    assertTrue(rail.contains("Bahnsteigposition OpenStreetMap"));
+    assertTrue(rail.contains("Foto Bahnsteig Richtung 1"));
+    assertTrue(bus.contains("Steigposition OpenStreetMap"));
+    assertTrue(bus.contains("Foto Steig Richtung 1"));
+    assertTrue(bus.contains("Foto Haltestellenmast (H-Schild)"));
+  }
 }

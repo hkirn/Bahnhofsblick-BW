@@ -218,14 +218,20 @@ public class HaltesteigObject extends ObjectTemplate {
   }
 
   public ObservableList<LinkObject> getLink() {
-    ObservableList<LinkObject> link = FXCollections.observableArrayList();
+    return getLink(Dataset.BAHNHOEFE);
+  }
 
-    link.add(new LinkObject("Haltesteigposition OpenStreetMap", getPosLink(getPos())));
+  /** Photos and positions, named with the words of the dataset ("Bahnsteig" or "Steig"). */
+  public ObservableList<LinkObject> getLink(Dataset dataset) {
+    ObservableList<LinkObject> link = FXCollections.observableArrayList();
+    String platform = dataset.platform();
+
+    link.add(new LinkObject(platform + "position OpenStreetMap", getPosLink(getPos())));
     link.add(
         new LinkObject(
             "Position Fahrkartenautomat OpenStreetMap", getPosLink(posFahrkartenautomat)));
-    link.add(new LinkObject("Foto Bahnsteig Richtung 1", fotoSteig));
-    link.add(new LinkObject("Foto Bahnsteig Richtung 2", fotoSteig2));
+    link.add(new LinkObject("Foto " + platform + " Richtung 1", fotoSteig));
+    link.add(new LinkObject("Foto " + platform + " Richtung 2", fotoSteig2));
     link.add(new LinkObject("Foto vom Steig gegenüber", fotoSteigGegenueber));
     link.add(new LinkObject("Foto sonstiger Steigtyp", fotoSonstigerSteigtyp));
     link.add(new LinkObject("Foto Hochbordart sonstiges", fotoHochboardartSonstiges));
@@ -241,7 +247,8 @@ public class HaltesteigObject extends ObjectTemplate {
             "Foto Bodenindikatoren Auffindestreifen", fotoBodenindikatorenAuffindestreifen));
     link.add(new LinkObject("Foto Unterstand", fotoUnterstand));
     link.add(new LinkObject("Foto Uhr", fotoUhr));
-    link.add(new LinkObject("Foto Haltesteigmast", fotoHaltesteigmast));
+    link.add(new LinkObject(dataset == Dataset.BAHNHOEFE
+        ? "Foto Haltesteigmast" : "Foto Haltestellenmast (H-Schild)", fotoHaltesteigmast));
     link.add(new LinkObject("Foto Fahrkartenautomat", fotoFahrkartenautomat));
     link.add(new LinkObject("Foto Fahrzielanzeiger", fotoFahrzielanzeiger));
     link.add(
