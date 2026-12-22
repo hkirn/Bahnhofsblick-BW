@@ -957,7 +957,7 @@ public class MainController implements Initializable {
         btn_otherStation.setText(station + " wechseln");
         btn_otherStation.getTooltip().setText(
                 (stations ? "Anderen Bahnhof" : "Andere Haltestelle") + " suchen (Esc oder Strg+F)");
-        btn_back.setText("Zurück zur" + (stations ? "m Bahnhof" : " Haltestelle"));
+        btn_back.setText(stations ? "Zurück zum Bahnhof" : "Zurück zur Haltestelle");
         if (textFieldSearchStationByTown != null) {
             textFieldSearchStationByTown.setPromptText(stations
                     ? "Ort, Bahnhof oder Landkreis suchen, z. B. Stuttgart oder Schwabstraße"

@@ -129,9 +129,13 @@ Bahnhof gewählt (hier Lauffen (Neckar)):
 
 ![Bahnhof Lauffen (Neckar) mit Foto und Angaben](Screenshots/bahnhofSelected.png)
 
-Bahnsteig mit Foto:
+Bahnsteig mit Foto und den Elementen entlang der Bahnsteigkante:
 
 ![Bahnsteig mit Foto und Angaben](Screenshots/haltesteigSelected.png)
+
+Bushaltestelle (Umschalter „Haltestellen (Bus, Stadtbahn)“) mit Foto des Steigs:
+
+![Bushaltestelle mit Foto und Angaben](Screenshots/haltestelleSelected.png)
 
 Aufzug mit Foto:
 
@@ -145,7 +149,8 @@ Fahrradabstellanlage (B+R):
 
 ![Fahrradabstellanlage mit Foto und Angaben](Screenshots/BuRSelected.png)
 
-Fotos: NVBW, Datensatz "Barrierefreiheit an BW-Bahnhöfen" (dl-de/by-2-0); Karte © OpenStreetMap-Mitwirkende.
+Fotos: NVBW, Datensätze "Barrierefreiheit an BW-Bahnhöfen" und "Barrierefreiheit an BW-Haltestellen" (dl-de/by-2-0);
+Karte © OpenStreetMap-Mitwirkende.
 
 ## Build aus dem Quellcode
 
@@ -173,7 +178,7 @@ Das führt alle Tests aus und erzeugt zwei Dateien in `target/`:
 Starten:
 
 ```bash
-java -jar target/Bahnhofsblick-BW-1.2.0-jar-with-dependencies.jar
+java -jar target/Bahnhofsblick-BW-1.3.0-jar-with-dependencies.jar
 ```
 
 Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei dieser
@@ -232,13 +237,13 @@ führt die Tests aus und stellt eine Linux-JAR-Datei als Artefakt bereit.
 Ein Release entsteht automatisch über [release.yml](.github/workflows/release.yml), sobald ein Versions-Tag
 gepusht wird:
 
-1. Version in der `pom.xml` setzen, z. B. `1.2.0`.
-2. Release-Notes anlegen: `.github/release-notes/v1.2.0.md` (erste Zeile = Titel des Releases).
+1. Version in der `pom.xml` setzen, z. B. `1.3.0`.
+2. Release-Notes anlegen: `.github/release-notes/v1.3.0.md` (erste Zeile = Titel des Releases).
 3. Committen und pushen, dann den Tag setzen und pushen:
 
    ```bash
-   git tag v1.2.0
-   git push origin v1.2.0
+   git tag v1.3.0
+   git push origin v1.3.0
    ```
 
 Der Workflow prüft, ob Tag und Version zusammenpassen, und führt die Tests aus. Dann baut er:
@@ -256,7 +261,7 @@ Installer lokal bauen (nur für das eigene System, mit JDK 17):
 
 ```bash
 mvn clean package
-packaging/build-installer.sh 1.2.0 installer
+packaging/build-installer.sh 1.3.0 installer
 ```
 
 ## Lizenzen
