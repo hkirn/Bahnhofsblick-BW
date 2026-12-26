@@ -96,5 +96,7 @@ Projektversion gefüllt (für den Update-Hinweis).
   damit die Paketabhängigkeiten auch auf älteren Systemen passen; die `--win-upgrade-uuid` nie ändern (sonst
   installieren Updates doppelt). Braucht die App ein weiteres JDK-Modul, muss es in `MODULES` im Skript ergänzt
   werden – sonst fehlt es nur in den Installern, nicht beim Start per JAR.
+- **Installationsanleitung:** [INSTALLATION.md](INSTALLATION.md) (Schritte, Gründe für die Warnungen, Screenshots
+  `Screenshots/install-*.png`). README und Release-Notes enthalten nur die Kurzfassung und verlinken darauf.
 - Icon: `packaging/icon.{png,ico,icns}`, Fenster-Icon unter `src/main/resources/…/ui/icon-*.png`.
 - Windows- und macOS-Dateien werden nur gebaut, nicht automatisch getestet.

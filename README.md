@@ -69,16 +69,15 @@ bereits enthalten:
 | Linux (Debian, Ubuntu) | `…-linux.deb` | `sudo apt install ./<Datei>.deb` |
 | Linux (Fedora, openSUSE) | `…-linux.rpm` | `sudo dnf install ./<Datei>.rpm` |
 
-Die Installer sind nicht signiert. Deshalb warnen Windows und macOS beim Download bzw. ersten Start:
+**Windows und macOS warnen beim ersten Start.** Das heißt nicht, dass Schadsoftware gefunden wurde: Die Installer sind
+nicht signiert, deshalb kennt das System den Herausgeber nicht. Kurz gefasst:
 
-- **Download mit Microsoft Edge:** Edge blockiert die `.msi` mit dem Hinweis, dass sie selten heruntergeladen wird,
-  und bietet zunächst nur *Löschen* an. Abhilfe: in der Download-Liste auf die drei Punkte (*…*) neben der Datei
-  klicken, *Beibehalten* wählen, dann *Mehr anzeigen* und *Trotzdem beibehalten*. Mit einem anderen Browser
-  (z. B. Firefox) tritt das nicht auf.
-- **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf *Weitere Informationen* und dann
-  *Trotzdem ausführen* klicken.
-- **macOS:** Die App einmal öffnen; wenn sie blockiert wird, unter *Systemeinstellungen → Datenschutz & Sicherheit*
-  auf *Trotzdem öffnen* klicken.
+- **Mac:** App öffnen, die Meldung mit *Fertig* schließen, dann unter *Systemeinstellungen → Datenschutz & Sicherheit*
+  ganz unten auf *Dennoch öffnen* klicken und bestätigen.
+- **Windows:** auf *Weitere Informationen* und dann *Trotzdem ausführen* klicken.
+
+**[Ausführliche Installationsanleitung](INSTALLATION.md)** – Schritt für Schritt mit Bildern, Gründen für die Warnungen
+und Hilfe bei blockierten Downloads in Edge.
 
 Alternativ gibt es für jedes System (auch Macs mit Intel-Prozessor) eine JAR-Datei. Dafür muss Java 17 oder neuer
 installiert sein; starten mit `java -jar <Dateiname>.jar`.
