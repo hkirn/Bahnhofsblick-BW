@@ -55,13 +55,28 @@ Danach startet die App normal. Nach einem Update kann macOS noch einmal nachfrag
 
 ## Windows
 
-1. Die `.msi`-Datei laden. **Microsoft Edge** blockiert sie eventuell mit dem Hinweis, dass sie selten heruntergeladen
-   wird, und bietet zunächst nur *Löschen* an. Dann in der Download-Liste auf die drei Punkte (*…*) neben der Datei
-   klicken, **Beibehalten** wählen, danach *Mehr anzeigen* und **Trotzdem beibehalten**.
-2. Die Datei per Doppelklick öffnen.
-3. Erscheint „Der Computer wurde durch Windows geschützt“, auf **Weitere Informationen** und dann auf
-   **Trotzdem ausführen** klicken. Der zweite Knopf ist erst nach dem Klick auf „Weitere Informationen“ zu sehen.
-4. Dem Installationsprogramm folgen. Administratorrechte sind nicht nötig.
+1. Die `.msi`-Datei laden. Andere Browser als Microsoft Edge zeigen die Warnung aus Schritt 2 und 3 eventuell nicht,
+   dann weiter mit Schritt 4.
+2. **Microsoft Edge** meldet, dass die Datei nicht häufig heruntergeladen wird. In der Download-Liste mit der Maus auf
+   die Datei zeigen, auf die drei Punkte (**…**) klicken und **Beibehalten** wählen:
+
+   <img src="Screenshots/install-windows-edge-beibehalten.png" width="560" alt="Download-Liste in Edge: Menü der drei Punkte mit den Einträgen Löschen und Beibehalten">
+
+3. Im nächsten Fenster auf den kleinen **Pfeil neben „Löschen“** klicken und **Trotzdem beibehalten** wählen:
+
+   <img src="Screenshots/install-windows-edge-trotzdem-beibehalten.png" width="340" alt="Edge-Rückfrage: aufgeklapptes Menü neben dem Knopf Löschen mit dem Eintrag Trotzdem beibehalten">
+
+4. Die Datei per Doppelklick öffnen. Erscheint „Der Computer wurde durch Windows geschützt“, auf
+   **Weitere Informationen** klicken:
+
+   <img src="Screenshots/install-windows-smartscreen-weitere-informationen.png" width="400" alt="Meldung „Der Computer wurde durch Windows geschützt“ mit dem Link Weitere Informationen">
+
+5. Erst jetzt erscheint der Knopf **Trotzdem ausführen**. „Unbekannter Herausgeber“ steht dort, weil die App
+   [nicht signiert](#warum-warnen-windows-und-macos) ist:
+
+   <img src="Screenshots/install-windows-smartscreen-trotzdem-ausfuehren.png" width="400" alt="Dieselbe Meldung mit App-Name, unbekanntem Herausgeber und dem Knopf Trotzdem ausführen">
+
+6. Dem Installationsprogramm folgen. Administratorrechte sind nicht nötig.
 
 Danach steht **Bahnhofsblick BW** im Startmenü und auf dem Desktop.
 
